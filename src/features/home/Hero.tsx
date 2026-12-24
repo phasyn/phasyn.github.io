@@ -83,7 +83,7 @@ function HeroCopy({ fullBleed, badge }: { fullBleed: boolean; badge: AiBadgeVari
           {t.works}
           <ArrowRight aria-hidden />
         </ButtonLink>
-        {badge === 'relay' && INTRO_FILM_READY ? (
+        {badge === 'ltx' && INTRO_FILM_READY ? (
           <a href="#film" className={buttonClass('secondary', 'lg')}>
             <Play aria-hidden /> {t.watchFilm}
           </a>
@@ -174,8 +174,8 @@ function HeroVideo({ work }: { work: Work }) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [playing, setPlaying] = useState(false);
   const live = hydrated && !reduced && !saveData;
-  // Match the harbor shot's face across the poster-to-video handoff, including shallow crops.
-  const focus = workBadge(work) === 'relay' ? '55% 24%' : '50% 50%';
+  // Keep the cat’s eyes in frame when the backdrop is cropped.
+  const focus = work.slug === 'summer-bloom' ? '36% 44%' : '50% 50%';
 
   useEffect(() => {
     const video = videoRef.current;

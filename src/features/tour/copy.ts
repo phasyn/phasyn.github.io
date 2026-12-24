@@ -200,13 +200,15 @@ export const TOUR: Copy<TourCopy> = {
       'export-dialog': '範圍、尺寸、畫質',
     },
     videos: {
-      'character-to-shot': '從專案素材庫進入「構圖預演」，把第二張原畫延後兩格，再播放七個場景，檢查新的節奏。',
-      'pick-take': '切換到第二個版本，拖動 A/B 分隔線，讓兩版在同一時間點並排播放，再選用其中一版。',
-      edit: '在來源監看器預覽日晷藏書殿，對照節目畫面。用剃刀切開晨港的片段，再調高飽和度。',
-      export: '設定入點與出點，選擇 1080p、標準畫質和快速編碼，查看專案可攜檔選項後取消。',
-      'image-studio': '在素材庫查看新原畫，畫一筆遮罩再復原，切換分塊解碼，最後預覽星庭。',
+      'character-to-shot': '在分鏡預演中，把第三張〈The First Beat〉提前兩格。從頭播放七張分鏡，看看太鼓出場的時機。',
+      'pick-take': '同步播放〈The Invitation〉的兩個版本，停在同一格比較回眸的表情，選用第二個 take。',
+      edit: '在時間軸切開〈The Invitation〉，把前半段的飽和度調到零。回放時，回眸的少女從黑白變回彩色。',
+      export:
+        '選到最後一鏡〈Bloom〉，將整段序列設為 1080p、高畫質。在進階設定選擇快速編碼和 −16 LUFS，再回到基本設定。',
+      'image-studio':
+        '在〈Wind Bells〉的金魚風鈴上畫遮罩，復原後以 1:1 查看細節。把這張圖送到影片鏡頭，當作 @Image1 參考圖。',
     },
-    video: { note: '傳星 · v1.2.0 實機錄影 · 英文介面 · 示範專案', playWithSound: '有聲播放' },
+    video: { note: '花火之前 · v1.2.0 實機錄影 · 英文介面 · 示範專案', playWithSound: '有聲播放' },
     faqTitle: '常見問題',
     closing: { title: '這就是它的工作方式', about: '為什麼要做它' },
   },
@@ -390,15 +392,16 @@ export const TOUR: Copy<TourCopy> = {
     },
     videos: {
       'character-to-shot':
-        '素材ライブラリを確認し、プレビズで 2 枚目の原画を 2 フレーム遅らせて、7 つの場面を続けて再生します。',
-      'pick-take': '2 つ目のテイクを選び、A/B 比較の境界線を動かします。2 画面を同期再生して採用するテイクを決めます。',
-      edit: 'ソースモニターで日時計の図書館を確認し、プログラムモニターと見比べます。港のクリップを分割して彩度を上げます。',
+        'プレビズで 3 枚目の「The First Beat」を 2 コマ早めます。絵コンテ 7 枚を最初から再生して、太鼓の出番を確かめます。',
+      'pick-take':
+        '「The Invitation」の 2 テイクを同期再生します。同じフレームで止めて振り返る表情を比べ、テイク 2 を採用します。',
+      edit: 'タイムラインで「The Invitation」を分割して、前半の彩度をゼロにします。再生すると、振り向いた少女が白黒からカラーに変わります。',
       export:
-        'イン点とアウト点を打ち、1080p、標準画質、高速エンコードを選択。ポータブルアーカイブの設定を確認してキャンセルします。',
+        '最後のカット「Bloom」を選び、シーケンス全体を 1080p、高画質に設定します。詳細設定で高速エンコードと −16 LUFS を選び、基本設定に戻ります。',
       'image-studio':
-        '新しい原画を選び、マスクを描いて元に戻します。タイルデコードに切り替え、星の庭をプレビューします。',
+        '「Wind Bells」の金魚の風鈴にマスクを描き、元に戻してから等倍で細部を確認します。同じ画像を @Image1 として動画のショットに送ります。',
     },
-    video: { note: '星のリレー · v1.2.0 実機録画 · 英語 UI · サンプルプロジェクト', playWithSound: '音声付きで再生' },
+    video: { note: '花火の前に · v1.2.0 実機録画 · 英語 UI · サンプルプロジェクト', playWithSound: '音声付きで再生' },
     faqTitle: 'よくある質問',
     closing: { title: 'これが使い方のすべて', about: 'なぜ作ったのか' },
   },
@@ -581,17 +584,17 @@ export const TOUR: Copy<TourCopy> = {
     },
     videos: {
       'character-to-shot':
-        'Open the project library and Shot previsualization. Move the second drawing two frames later, then play all seven scenes to check the rhythm.',
+        'Move the third storyboard panel, The First Beat, two frames earlier in previsualization. Play all seven panels from the start to check the timing of the drum.',
       'pick-take':
-        'Switch to the second take. Drag the A/B divider, play both versions in sync and choose the one to use.',
-      edit: 'Preview the sun library in Source beside the Program monitor. Split the harbor clip with the razor and raise its saturation.',
+        'Play both takes of The Invitation in sync. Pause on the same frame to compare expressions as the maid turns, then choose take 2.',
+      edit: 'Split The Invitation on the timeline and set saturation to zero in the first half. Play it back to see the shot go from black and white to color.',
       export:
-        'Mark In and Out, choose 1080p, standard quality and fast encoding, then inspect the portable archive options and cancel.',
+        'Select the last shot, Bloom. Set the full sequence to 1080p and high quality. Choose fast encoding and −16 LUFS in the advanced settings, then return to the basics.',
       'image-studio':
-        'Browse the new artwork, paint and undo a mask stroke, switch to tiled decoding and preview the star garden.',
+        'Paint a mask over the goldfish chime in Wind Bells. Undo the stroke, check the detail at 1:1 and send the same image to the video shot as @Image1.',
     },
     video: {
-      note: 'Star Relay · v1.2.0 screen recording · English UI · Sample project',
+      note: 'Before the Fireworks · v1.2.0 screen recording · English UI · Sample project',
       playWithSound: 'Play with sound',
     },
     faqTitle: 'Questions',

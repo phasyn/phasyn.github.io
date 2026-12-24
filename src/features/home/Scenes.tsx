@@ -306,7 +306,7 @@ export function CtaScene() {
 }
 
 // Chapter starts are frame numbers on the shared 24 fps edit.
-const CHAPTERS = [0, 84, 228, 342, 468] as const;
+const CHAPTERS = [0, 96, 204, 265, 312] as const;
 
 export function FilmScene() {
   const t = useCopy(HOME).film;
@@ -315,7 +315,7 @@ export function FilmScene() {
   return (
     <section id="film" aria-label={t.videoTitle} className="home-scene relative">
       <figure className="site-container reveal relative mx-auto grid w-full max-w-[60rem] gap-3">
-        <HudFrame label="STAR RELAY">
+        <HudFrame label="BEFORE THE FIREWORKS">
           <FilmPlayer
             ref={playerRef}
             preload="none"
@@ -323,13 +323,13 @@ export function FilmScene() {
               setChapter(CHAPTERS.findLastIndex((frame) => frame <= seconds * 24));
             }}
             src={{
-              'zh-hant': 'films/star-relay.zh-hant.mp4',
-              ja: 'films/star-relay.ja.mp4',
-              en: 'films/star-relay.en.mp4',
+              'zh-hant': 'films/fireworks.zh-hant.mp4',
+              ja: 'films/fireworks.ja.mp4',
+              en: 'films/fireworks.en.mp4',
             }}
             poster="/images/home/film-poster.webp"
             title={t.videoTitle}
-            badge="relay"
+            badge="ltx"
           />
         </HudFrame>
         <ol className="flex flex-wrap gap-2">

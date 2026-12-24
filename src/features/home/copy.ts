@@ -53,7 +53,7 @@ export const HOME: Copy<HomeCopy> = {
       lead: '寫下鏡頭，挑出最好的版本，在時間軸剪成片。開源，免費。',
       works: '看操作導覽',
       github: '在 GitHub 取得',
-      watchFilm: '看短片《傳星》',
+      watchFilm: '看短片《花火之前》',
       captureAlt: 'Phasyn Studio 的鏡頭工作區：左邊是鏡頭清單，中間播放生成的 take，右邊寫 Prompt，下面是時間軸。',
     },
     stepsLabel: '看畫面的哪個部分',
@@ -62,7 +62,7 @@ export const HOME: Copy<HomeCopy> = {
       lead: '選用 H3，就能從同一段描述生成畫面和聲音。',
       alt: '鏡頭工作區：右邊是這個鏡頭的 Prompt，中間是生成出來的 take。',
       steps: ['在這裡寫 Prompt', '生成的 take 在這裡播放'],
-      workLabel: '《傳星》片段，動畫與聲音分開製作。',
+      workLabel: '《花火之前》片段，動畫與聲音分開製作。',
     },
     reference: {
       title: '同一個角色，換到任何場景。',
@@ -119,8 +119,8 @@ export const HOME: Copy<HomeCopy> = {
       license: '模型有各自的授權和地區限制',
     },
     works: {
-      title: '一顆星，七段旅程。',
-      lead: '七位角色接力，把一顆金星從晨港的浪尖送到星庭的掌心。選一幕，看看星光藏在哪裡。',
+      title: '七個人，一場夏祭。',
+      lead: '風鈴一響，她回過頭。太鼓一敲，誰還睡得著？選一幕，聽聽夏祭的聲音。',
       seeAll: '看作品與製作方式',
     },
     cta: {
@@ -131,10 +131,10 @@ export const HOME: Copy<HomeCopy> = {
       requirements: 'Linux · NVIDIA 顯示卡 · 實測 RTX 3060、RTX 5080、DGX Spark',
     },
     film: {
-      videoTitle: '動畫短片《傳星》',
-      chapters: ['晨港', '延後兩格', '同步比較', '時間軸剪輯', '星庭'],
-      timing: '26 秒短片，6.88 秒匯出',
-      note: '在 Phasyn Studio 1.2.0 剪輯七段外部動畫與操作錄影。i9-13900K 實測 1080p、24 fps 匯出，不含生成與混音。',
+      videoTitle: '動畫短片《花火之前》',
+      chapters: ['風鈴', '鼓聲', '夏祭之舞', '白龍', '花火'],
+      timing: '24 秒短片，7.77 秒匯出',
+      note: '用 i9-13900K CPU 從 Phasyn Studio v1.2.0 時間軸匯出 1080p、24 fps 影片。實測只計匯出時間，不含動畫生成、聲音製作與混音。',
     },
   },
 
@@ -144,7 +144,7 @@ export const HOME: Copy<HomeCopy> = {
       lead: 'カットを書いて、いちばんいいテイクを選び、タイムラインで仕上げる。オープンソースで無料です。',
       works: '使い方を見る',
       github: 'GitHub で入手',
-      watchFilm: '短編『星のリレー』を見る',
+      watchFilm: '短編『花火の前に』を見る',
       captureAlt:
         'Phasyn Studio のショット画面。左にショット一覧、中央に生成したテイク、右にプロンプト、下にタイムラインがあります。',
     },
@@ -154,7 +154,7 @@ export const HOME: Copy<HomeCopy> = {
       lead: 'H3 を選ぶと、ひとつのプロンプトから映像と音を同時に生成できます。',
       alt: 'ショット画面。右にこのショットのプロンプト、中央に生成されたテイクがあります。',
       steps: ['ここにプロンプトを書く', '生成したテイクをここで再生'],
-      workLabel: '『星のリレー』の一場面。映像と音は別々に制作しました。',
+      workLabel: '『花火の前に』の一場面。映像と音は別々に制作しました。',
     },
     reference: {
       title: '同じキャラクターを、どんな場面にも。',
@@ -211,8 +211,8 @@ export const HOME: Copy<HomeCopy> = {
       license: '各モデルのライセンスと地域の制限',
     },
     works: {
-      title: 'ひとつの星を、七人で。',
-      lead: '夜明けの港の波頭から、星の庭で待つ手のひらへ。七つの場面で金色の星を探してみてください。',
+      title: '七人の夏祭り。',
+      lead: '風鈴が鳴ると、彼女が振り返る。太鼓が響くと、誰が目を覚ます？ 好きな場面を選んで、夏祭りの音に耳を澄ませてみてください。',
       seeAll: '作品と制作工程を見る',
     },
     cta: {
@@ -223,10 +223,10 @@ export const HOME: Copy<HomeCopy> = {
       requirements: 'Linux · NVIDIA の GPU · RTX 3060、RTX 5080、DGX Spark で確認済み',
     },
     film: {
-      videoTitle: '短編アニメ『星のリレー』',
-      chapters: ['朝の港', '2コマ後ろへ', '同期比較', 'カット編集', '星の庭'],
-      timing: '26 秒の短編を 6.93 秒で書き出し',
-      note: '外部で制作した七つのアニメーションと操作映像、ミックス済みの音を Phasyn Studio 1.2.0 のマルチトラックタイムラインで編集。i9-13900K で 1080p、24 fps の書き出しを計測しました。素材の生成とミックスは含みません。',
+      videoTitle: '短編アニメ『花火の前に』',
+      chapters: ['風鈴', '太鼓', '祭りの舞', '白い竜', '花火'],
+      timing: '24 秒の短編を 7.52 秒で書き出し',
+      note: 'Phasyn Studio v1.2.0 のタイムラインを CPU（i9-13900K）で 1080p、24 fps に書き出した実測値です。映像と音の生成、ミックスの時間は含みません。',
     },
   },
 
@@ -236,7 +236,7 @@ export const HOME: Copy<HomeCopy> = {
       lead: 'Write the shot, pick the best take, cut it on a timeline. Open source and free.',
       works: 'Take the Tour',
       github: 'Get It on GitHub',
-      watchFilm: 'Watch Star Relay',
+      watchFilm: 'Watch Before the Fireworks',
       captureAlt:
         'The Phasyn Studio Shot workspace: the shot list on the left, a generated take in the middle, the prompt on the right and the timeline below.',
     },
@@ -246,7 +246,7 @@ export const HOME: Copy<HomeCopy> = {
       lead: 'Choose H3 to generate picture and sound together from the same prompt.',
       alt: 'The Shot workspace: the shot’s prompt on the right, the generated take in the middle.',
       steps: ['Write the prompt here', 'The generated take plays here'],
-      workLabel: 'A scene from Star Relay, with animation and sound produced separately.',
+      workLabel: 'A scene from Before the Fireworks, with animation and sound produced separately.',
     },
     reference: {
       title: 'One character. Any scene.',
@@ -303,8 +303,8 @@ export const HOME: Copy<HomeCopy> = {
       license: 'Each model has its own license and region limits',
     },
     works: {
-      title: 'One star, seven journeys.',
-      lead: 'Seven characters pass a golden star from a wave at dawn to an open palm in a garden of stars. Can you spot it in each shot?',
+      title: 'Seven faces at the summer festival.',
+      lead: 'A wind chime rings. She turns to look. Who wakes up when the drum sounds? Pick a shot to hear the festival.',
       seeAll: 'Explore the Scenes and Credits',
     },
     cta: {
@@ -315,10 +315,10 @@ export const HOME: Copy<HomeCopy> = {
       requirements: 'Linux · NVIDIA GPU · tested on RTX 3060, RTX 5080, DGX Spark',
     },
     film: {
-      videoTitle: 'Star Relay, an animated short',
-      chapters: ['Dawn harbor', 'Shift two frames', 'Compare', 'Timeline edit', 'Star garden'],
-      timing: '26 seconds of film, exported in 6.70 seconds',
-      note: 'I cut seven externally animated shots, screen recordings and a separate sound mix on the multitrack timeline in Phasyn Studio 1.2.0. I timed the 1080p, 24 fps export on an i9-13900K, excluding generation and mixing.',
+      videoTitle: 'Before the Fireworks, an animated short',
+      chapters: ['Wind chime', 'Taiko', 'Dance', 'Flight', 'Fireworks'],
+      timing: '24 seconds of film, exported in 7.37 seconds',
+      note: 'I timed the 1080p, 24 fps timeline export in Phasyn Studio v1.2.0 on an i9-13900K CPU. The clock started after animation, audio generation and mixing.',
     },
   },
 };

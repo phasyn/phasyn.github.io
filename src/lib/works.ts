@@ -8,8 +8,8 @@ export const MIN_PUBLISHED = 6;
 export type WallEntry = { kind: 'work'; work: Work } | { kind: 'slate'; entry: SlateEntry };
 
 /** Keep the original H3 disclosure on earlier works when mixing collections. */
-export function workBadge(work: Work): 'relay' | 'h3' {
-  return work.features.includes('animation') ? 'relay' : 'h3';
+export function workBadge(work: Work): 'ltx' | 'h3' {
+  return work.features.includes('animation') ? 'ltx' : 'h3';
 }
 
 /** Featured works first (by rank), then the rest in importer order. */

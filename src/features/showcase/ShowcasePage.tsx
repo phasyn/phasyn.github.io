@@ -141,7 +141,10 @@ function Gallery() {
   const portrait = shown.filter((entry) => orientationOf(entry) === 'portrait');
   const filters: { id: Filter; label: string }[] = [
     { id: 'all', label: copy.all },
-    ...WORK_CATEGORIES.map((id) => ({ id, label: labels[id] })),
+    ...WORK_CATEGORIES.filter((id) => WALL.some((entry) => categoryOf(entry) === id)).map((id) => ({
+      id,
+      label: labels[id],
+    })),
   ];
 
   return (

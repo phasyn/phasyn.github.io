@@ -3,16 +3,16 @@ import type { Work } from './works.ts';
 
 export const WORKS: readonly Work[] = [
   {
-    "slug": "star-harbor",
+    "slug": "summer-chime",
     "title": {
-      "zh-hant": "晨港追光",
-      "ja": "朝の港を駆けて",
-      "en": "Chasing the Dawn"
+      "zh-hant": "金魚風鈴",
+      "ja": "金魚の風鈴",
+      "en": "Wind Bells"
     },
     "jaFallback": false,
     "category": "daily",
     "orientation": "landscape",
-    "seconds": 4,
+    "seconds": 2.5,
     "fps": 24,
     "width": 2560,
     "height": 1472,
@@ -21,14 +21,14 @@ export const WORKS: readonly Work[] = [
       "characterRef",
       "postSound"
     ],
-    "run": "5a1eb207",
-    "seed": 8135083,
+    "run": "1b5d61bc",
+    "seed": 787957,
     "media": {
-      "web": "works/star-harbor.web.mp4",
-      "hd": "works/star-harbor.hd.mp4",
+      "web": "works/summer-chime.web.mp4",
+      "hd": "works/summer-chime.hd.mp4",
       "poster": {
-        "src": "/images/works/star-harbor-poster-1920.webp",
-        "srcSet": "/images/works/star-harbor-poster-1920.webp 1920w, /images/works/star-harbor-poster-1280.webp 1280w, /images/works/star-harbor-poster-640.webp 640w",
+        "src": "/images/works/summer-chime-poster-1920.webp",
+        "srcSet": "/images/works/summer-chime-poster-1920.webp 1920w, /images/works/summer-chime-poster-1280.webp 1280w, /images/works/summer-chime-poster-640.webp 640w",
         "width": 1920,
         "height": 1104
       }
@@ -36,16 +36,16 @@ export const WORKS: readonly Work[] = [
     "featured": 1
   },
   {
-    "slug": "star-archive",
+    "slug": "summer-invitation",
     "title": {
-      "zh-hant": "日晷藏書殿",
-      "ja": "日時計の書庫",
-      "en": "The Solar Archive"
+      "zh-hant": "回眸",
+      "ja": "振り返って",
+      "en": "The Invitation"
     },
     "jaFallback": false,
-    "category": "fantasy",
+    "category": "daily",
     "orientation": "landscape",
-    "seconds": 5,
+    "seconds": 1.5,
     "fps": 24,
     "width": 2560,
     "height": 1472,
@@ -54,14 +54,14 @@ export const WORKS: readonly Work[] = [
       "characterRef",
       "postSound"
     ],
-    "run": "282e8a9c",
-    "seed": 8134231,
+    "run": "6c3b8bcc",
+    "seed": 785637,
     "media": {
-      "web": "works/star-archive.web.mp4",
-      "hd": "works/star-archive.hd.mp4",
+      "web": "works/summer-invitation.web.mp4",
+      "hd": "works/summer-invitation.hd.mp4",
       "poster": {
-        "src": "/images/works/star-archive-poster-1920.webp",
-        "srcSet": "/images/works/star-archive-poster-1920.webp 1920w, /images/works/star-archive-poster-1280.webp 1280w, /images/works/star-archive-poster-640.webp 640w",
+        "src": "/images/works/summer-invitation-poster-1920.webp",
+        "srcSet": "/images/works/summer-invitation-poster-1920.webp 1920w, /images/works/summer-invitation-poster-1280.webp 1280w, /images/works/summer-invitation-poster-640.webp 640w",
         "width": 1920,
         "height": 1104
       }
@@ -69,16 +69,16 @@ export const WORKS: readonly Work[] = [
     "featured": 2
   },
   {
-    "slug": "star-lake",
+    "slug": "summer-drum",
     "title": {
-      "zh-hant": "水鏡扇舞",
-      "ja": "水鏡の舞",
-      "en": "The Mirror Lake Dance"
+      "zh-hant": "第一聲鼓",
+      "ja": "最初の一打",
+      "en": "The First Beat"
     },
     "jaFallback": false,
-    "category": "fantasy",
+    "category": "daily",
     "orientation": "landscape",
-    "seconds": 1.63,
+    "seconds": 2.13,
     "fps": 24,
     "width": 2560,
     "height": 1472,
@@ -87,14 +87,14 @@ export const WORKS: readonly Work[] = [
       "characterRef",
       "postSound"
     ],
-    "run": "48271f08",
-    "seed": 8137663,
+    "run": "f226e2ac",
+    "seed": 784266,
     "media": {
-      "web": "works/star-lake.web.mp4",
-      "hd": "works/star-lake.hd.mp4",
+      "web": "works/summer-drum.web.mp4",
+      "hd": "works/summer-drum.hd.mp4",
       "poster": {
-        "src": "/images/works/star-lake-poster-1920.webp",
-        "srcSet": "/images/works/star-lake-poster-1920.webp 1920w, /images/works/star-lake-poster-1280.webp 1280w, /images/works/star-lake-poster-640.webp 640w",
+        "src": "/images/works/summer-drum-poster-1920.webp",
+        "srcSet": "/images/works/summer-drum-poster-1920.webp 1920w, /images/works/summer-drum-poster-1280.webp 1280w, /images/works/summer-drum-poster-640.webp 640w",
         "width": 1920,
         "height": 1104
       }
@@ -102,16 +102,16 @@ export const WORKS: readonly Work[] = [
     "featured": 3
   },
   {
-    "slug": "star-express",
+    "slug": "summer-dream",
     "title": {
-      "zh-hant": "雨夜列車",
-      "ja": "雨の夜行列車",
-      "en": "Rain on the Night Express"
+      "zh-hant": "睡意全消",
+      "ja": "目が覚めた",
+      "en": "Wide Awake"
     },
     "jaFallback": false,
-    "category": "daily",
+    "category": "fantasy",
     "orientation": "landscape",
-    "seconds": 5,
+    "seconds": 2.38,
     "fps": 24,
     "width": 2560,
     "height": 1472,
@@ -120,14 +120,14 @@ export const WORKS: readonly Work[] = [
       "characterRef",
       "postSound"
     ],
-    "run": "96595def",
-    "seed": 8134293,
+    "run": "7de84465",
+    "seed": 788782,
     "media": {
-      "web": "works/star-express.web.mp4",
-      "hd": "works/star-express.hd.mp4",
+      "web": "works/summer-dream.web.mp4",
+      "hd": "works/summer-dream.hd.mp4",
       "poster": {
-        "src": "/images/works/star-express-poster-1920.webp",
-        "srcSet": "/images/works/star-express-poster-1920.webp 1920w, /images/works/star-express-poster-1280.webp 1280w, /images/works/star-express-poster-640.webp 640w",
+        "src": "/images/works/summer-dream-poster-1920.webp",
+        "srcSet": "/images/works/summer-dream-poster-1920.webp 1920w, /images/works/summer-dream-poster-1280.webp 1280w, /images/works/summer-dream-poster-640.webp 640w",
         "width": 1920,
         "height": 1104
       }
@@ -135,16 +135,16 @@ export const WORKS: readonly Work[] = [
     "featured": 4
   },
   {
-    "slug": "star-ice",
+    "slug": "summer-dance",
     "title": {
-      "zh-hant": "極光彼端",
-      "ja": "極光の彼方",
-      "en": "Beyond the Aurora"
+      "zh-hant": "流袖之舞",
+      "ja": "袖の舞",
+      "en": "Ribbon Dance"
     },
     "jaFallback": false,
     "category": "fantasy",
     "orientation": "landscape",
-    "seconds": 5,
+    "seconds": 2.54,
     "fps": 24,
     "width": 2560,
     "height": 1472,
@@ -153,14 +153,14 @@ export const WORKS: readonly Work[] = [
       "characterRef",
       "postSound"
     ],
-    "run": "09a8acb5",
-    "seed": 8134324,
+    "run": "ef0703e1",
+    "seed": 785699,
     "media": {
-      "web": "works/star-ice.web.mp4",
-      "hd": "works/star-ice.hd.mp4",
+      "web": "works/summer-dance.web.mp4",
+      "hd": "works/summer-dance.hd.mp4",
       "poster": {
-        "src": "/images/works/star-ice-poster-1920.webp",
-        "srcSet": "/images/works/star-ice-poster-1920.webp 1920w, /images/works/star-ice-poster-1280.webp 1280w, /images/works/star-ice-poster-640.webp 640w",
+        "src": "/images/works/summer-dance-poster-1920.webp",
+        "srcSet": "/images/works/summer-dance-poster-1920.webp 1920w, /images/works/summer-dance-poster-1280.webp 1280w, /images/works/summer-dance-poster-640.webp 640w",
         "width": 1920,
         "height": 1104
       }
@@ -168,16 +168,16 @@ export const WORKS: readonly Work[] = [
     "featured": 5
   },
   {
-    "slug": "star-eclipse",
+    "slug": "summer-flight",
     "title": {
-      "zh-hant": "月蝕之刃",
-      "ja": "月蝕の刃",
-      "en": "Eclipse Blade"
+      "zh-hant": "飛越河岸",
+      "ja": "川を越えて",
+      "en": "Above the River"
     },
     "jaFallback": false,
-    "category": "battle",
+    "category": "fantasy",
     "orientation": "landscape",
-    "seconds": 4,
+    "seconds": 1.96,
     "fps": 24,
     "width": 2560,
     "height": 1472,
@@ -186,14 +186,14 @@ export const WORKS: readonly Work[] = [
       "characterRef",
       "postSound"
     ],
-    "run": "e00b4a22",
-    "seed": 8136469,
+    "run": "3c5f3a18",
+    "seed": 788999,
     "media": {
-      "web": "works/star-eclipse.web.mp4",
-      "hd": "works/star-eclipse.hd.mp4",
+      "web": "works/summer-flight.web.mp4",
+      "hd": "works/summer-flight.hd.mp4",
       "poster": {
-        "src": "/images/works/star-eclipse-poster-1920.webp",
-        "srcSet": "/images/works/star-eclipse-poster-1920.webp 1920w, /images/works/star-eclipse-poster-1280.webp 1280w, /images/works/star-eclipse-poster-640.webp 640w",
+        "src": "/images/works/summer-flight-poster-1920.webp",
+        "srcSet": "/images/works/summer-flight-poster-1920.webp 1920w, /images/works/summer-flight-poster-1280.webp 1280w, /images/works/summer-flight-poster-640.webp 640w",
         "width": 1920,
         "height": 1104
       }
@@ -201,16 +201,16 @@ export const WORKS: readonly Work[] = [
     "featured": 6
   },
   {
-    "slug": "star-garden",
+    "slug": "summer-bloom",
     "title": {
-      "zh-hant": "掌心星庭",
-      "ja": "手のひらの星庭",
-      "en": "A Garden of Stars"
+      "zh-hant": "花火綻放",
+      "ja": "花ひらく",
+      "en": "Bloom"
     },
     "jaFallback": false,
     "category": "fantasy",
     "orientation": "landscape",
-    "seconds": 5,
+    "seconds": 2.71,
     "fps": 24,
     "width": 2560,
     "height": 1472,
@@ -219,14 +219,14 @@ export const WORKS: readonly Work[] = [
       "characterRef",
       "postSound"
     ],
-    "run": "f9e71ea5",
-    "seed": 8134386,
+    "run": "6e1de29d",
+    "seed": 785823,
     "media": {
-      "web": "works/star-garden.web.mp4",
-      "hd": "works/star-garden.hd.mp4",
+      "web": "works/summer-bloom.web.mp4",
+      "hd": "works/summer-bloom.hd.mp4",
       "poster": {
-        "src": "/images/works/star-garden-poster-1920.webp",
-        "srcSet": "/images/works/star-garden-poster-1920.webp 1920w, /images/works/star-garden-poster-1280.webp 1280w, /images/works/star-garden-poster-640.webp 640w",
+        "src": "/images/works/summer-bloom-poster-1920.webp",
+        "srcSet": "/images/works/summer-bloom-poster-1920.webp 1920w, /images/works/summer-bloom-poster-1280.webp 1280w, /images/works/summer-bloom-poster-640.webp 640w",
         "width": 1920,
         "height": 1104
       }

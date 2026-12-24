@@ -65,7 +65,7 @@ export function tourVideo(key: TourVideoKey): TourVideo | undefined {
   if (!size) return undefined;
   const src = `/images/tour/${key}-poster.webp`;
   return {
-    path: `tour/star-relay-${key}.mp4`,
+    path: `tour/summer-${key}.mp4`,
     poster: { ...size, src, srcSet: `${src} ${String(size.width)}w, /images/tour/${key}-poster-960.webp 960w` },
   };
 }

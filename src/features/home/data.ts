@@ -12,7 +12,7 @@ import { WORKS } from '../../site/works.gen.ts';
  */
 export const INTRO_FILM_READY = true as boolean;
 
-// Preserve the film's shot order across genres, with the opening harbor scene first.
+// Keep story order in the gallery, independently of the backdrop.
 const LANDSCAPE = rankedWorks(WORKS).filter((work) => work.orientation === 'landscape');
 
 export type HeroVisual =
@@ -20,7 +20,7 @@ export type HeroVisual =
 
 /** Hero, in order: the best published work (muted loop) → a still → the Shot workspace capture → type only. */
 export const HERO: HeroVisual = (() => {
-  const work = LANDSCAPE[0];
+  const work = LANDSCAPE.find((entry) => entry.slug === 'summer-bloom') ?? LANDSCAPE[0];
   if (work) return { kind: 'work', work };
   const image = artImages(HERO_ART)[0];
   if (image) return { kind: 'art', image };
@@ -68,5 +68,5 @@ export const UPSCALE_PAIR = (() => {
   return before && after && after.key === 'upscale-2x' ? { before, after } : null;
 })();
 
-/** The seven chapters of Star Relay, spanning all genres. */
+/** The seven character shots in story order. */
 export const PREVIEW_WORKS: readonly Work[] = LANDSCAPE.length >= 3 ? LANDSCAPE.slice(0, 7) : [];
