@@ -115,7 +115,7 @@ function TourHero({ t }: { t: TourCopy }) {
         <p className="tour-in text-on-fx max-w-[34em] text-lead text-balance-cjk text-fg-secondary">{t.hero.lead}</p>
         <p className="tour-in inline-flex items-center gap-2 rounded-full border border-line-strong bg-[rgb(7_11_20_/_0.8)] px-3.5 py-1.5 text-caption text-fg-secondary">
           <Clapperboard aria-hidden className="size-4 text-brand-cyan" />
-          {t.hero.recording}
+          {t.hero.screenshots}
         </p>
         <p className="tour-in text-on-fx max-w-[40em] text-caption text-fg-secondary">{t.hero.requirements}</p>
       </div>
@@ -336,7 +336,11 @@ function Closing({ t }: { t: TourCopy }) {
           className="max-w-[18ch] text-display tracking-display text-balance-cjk text-fg"
         />
         <div className="reveal flex flex-wrap justify-center gap-3">
-          <ButtonLink to={pagePath(locale, 'about')} variant="primary" size="lg" icon={null}>
+          <ButtonLink to={pagePath(locale, 'showcase')} variant="primary" size="lg" icon={null}>
+            {t.closing.showcase}
+            <ArrowRight aria-hidden />
+          </ButtonLink>
+          <ButtonLink to={pagePath(locale, 'about')} variant="secondary" size="lg" icon={null}>
             {t.closing.about}
             <ArrowRight aria-hidden />
           </ButtonLink>

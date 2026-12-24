@@ -28,7 +28,7 @@ export interface EditGroup {
 }
 
 export interface TourCopy {
-  hero: { title: string; lead: string; recording: string; requirements: string };
+  hero: { title: string; lead: string; screenshots: string; requirements: string };
   index: string;
   sections: Record<Exclude<SectionId, 'edit'>, GuideSection> & {
     edit: Omit<GuideSection, 'points'> & { groups: readonly EditGroup[] };
@@ -36,21 +36,21 @@ export interface TourCopy {
   captures: Record<CaptureKey, string>;
   /** The one label on each capture's focus region (TourPage.tsx names the regions). */
   spots: Partial<Record<CaptureKey, string>>;
-  /** What each screen recording shows, in order (matched against the recording's chapter marks). */
+  /** What each screen recording shows. */
   videos: Record<TourVideoKey, string>;
-  /** The line above each recording's caption, and the label of the button that plays it with sound from the start. */
-  video: { note: string; playWithSound: string };
+  /** The line above each silent recording's caption and the label of the button that restarts playback. */
+  video: { note: string; playFromStart: string };
   faqTitle: string;
-  closing: { title: string; about: string };
+  closing: { title: string; showcase: string; about: string };
 }
 
 export const TOUR: Copy<TourCopy> = {
   'zh-hant': {
     hero: {
       title: '一步一步，看它怎麼用。',
-      lead: '從寫鏡頭、挑 take，到剪輯和匯出，大部分主題都附上真實畫面和操作錄影。',
-      recording: '部分主題附上實際操作錄影（英文介面）。',
-      requirements: '需要 Linux、NVIDIA 顯示卡和 CUDA 13.0 驅動；不支援 Mac 和 Windows。',
+      lead: '跟著實際介面截圖，從設定鏡頭、比較 take，一路到時間軸剪輯與匯出。',
+      screenshots: '點選截圖可放大查看。',
+      requirements: '在 Linux 上生成影片需要 NVIDIA 顯示卡，驅動程式須支援 CUDA 13.0（R580 以上）。',
     },
     index: '主題',
     sections: {
@@ -62,7 +62,7 @@ export const TOUR: Copy<TourCopy> = {
           '「數量」一次最多渲染 8 個變體：可以混合不同 seed、參考檔和路線。',
           '每個變體都是同一個鏡頭的 take，會標出它跟鏡頭設定哪裡不同。',
           '「Use This Take」讓時間軸和匯出改用這個 take；「套用這個 take 的設定」把它的 seed、參考、路線套回鏡頭。',
-          '監看器可以 A/B 比較兩個 take，分割或並排都行。',
+          '有兩個可播放的 take 就能逐格比較。連同參考原片，最多同步檢視六個畫面。',
         ],
         faq: [
           {
@@ -79,12 +79,15 @@ export const TOUR: Copy<TourCopy> = {
           '在 Prompt 裡寫 @Image、@Video、@Audio，對應 H3 自己的標籤。',
           '參考影片的原聲預設不送，因為嘴型會對不上；需要時可以切換「使用原片聲音當參考」。',
           '「換參考檔案…」只換背後的檔案，@ 名稱和入出點不變；多選可以一次換。',
-          '「修正與建議」用 77 條規則檢查 Prompt，其中 19 條可以預覽後一鍵修正。',
+          '在「修正與建議」裡檢查 Prompt，預覽可用的修正後再套用。',
           '範本有「完整格式：角色參考＋分鏡＋聲音」和「三鏡分鏡骨架」。',
         ],
         faq: [
-          { q: '參考圖要多大？', a: '短邊 1024 時渲染快很多。' },
-          { q: '77 條規則是哪來的？', a: '45 條官方寫法、24 條實際行為、8 條製作建議；插件還可以加規則包。' },
+          { q: '《雪夜信號》用什麼當參考？', a: '每個鏡頭各用一張原始角色設定圖，搭配場景和動作描述。' },
+          {
+            q: '參考圖一定要跟影片同尺寸嗎？',
+            a: '兩者可以分開設定。Ref2VA 的範例流程可把參考圖短邊設為 736 或 1024 像素。',
+          },
         ],
       },
       edit: {
@@ -123,7 +126,7 @@ export const TOUR: Copy<TourCopy> = {
         points: [
           '渲染佇列分成全部、進行中、完成、未成功。',
           '每次執行都有詳情：概覽、階段、時間軸、指標。',
-          '定稿是 8 步，1280×736、24 fps；4 步是草稿，比較快但比較糊；低於 4 步會出現警告。',
+          '《雪夜信號》用 H3 Ref2VA、FP8 精度與 PAI 8 步生成，畫面尺寸為 1344×768，每秒 24 格。',
           '可以同時跑好幾個（同時執行數 1–4，預設 1）；批次也能分到不同機器上一起跑。',
         ],
         faq: [
@@ -140,9 +143,9 @@ export const TOUR: Copy<TourCopy> = {
           'MP4（H.264＋AAC）；範圍可以是完整序列，或入點到出點。',
           '尺寸：與渲染相同、720P、1080P。',
           '畫質：高畫質、標準、小檔（CRF 18／23／28）；進階裡還有縮放方式、編碼速度和音訊位元率。',
-          '升頻用 Anime4K v4 2×，放大到 2560×1472，幀數、fps 和聲音都不變。元件已經做好，匯出對話框裡的選項正在加入。',
+          '安裝 Anime4K 流程後可將畫面放大兩倍。《雪夜信號》保留原始的 1344×768 尺寸。',
         ],
-        faq: [{ q: '有補幀嗎？', a: '還沒有。' }],
+        faq: [{ q: '有補幀嗎？', a: '安裝對應的 RIFE 流程後可選用補幀。《雪夜信號》保留每秒 24 格。' }],
       },
       plugins: {
         title: '插件',
@@ -176,7 +179,7 @@ export const TOUR: Copy<TourCopy> = {
         summary: '每次執行都留下紀錄，可以並排比較。',
         points: [
           '執行紀錄有節點圖和步驟時間軸，看得到每一步在哪裡跑、花多久。',
-          '效能紀錄定義了 102 項指標；沒量到的寫「未量測」，不會寫成 0。',
+          '效能紀錄會將沒有數據的項目標為「未量測」，方便區分實際量到的 0。',
           '最多 8 筆紀錄並排比較。',
           '匯出紀錄時可以遮蔽敏感資訊。',
         ],
@@ -200,25 +203,23 @@ export const TOUR: Copy<TourCopy> = {
       'export-dialog': '範圍、尺寸、畫質',
     },
     videos: {
-      'character-to-shot': '在分鏡預演中，把第三張〈The First Beat〉提前兩格。從頭播放七張分鏡，看看太鼓出場的時機。',
-      'pick-take': '同步播放〈The Invitation〉的兩個版本，停在同一格比較回眸的表情，選用第二個 take。',
-      edit: '在時間軸切開〈The Invitation〉，把前半段的飽和度調到零。回放時，回眸的少女從黑白變回彩色。',
-      export:
-        '選到最後一鏡〈Bloom〉，將整段序列設為 1080p、高畫質。在進階設定選擇快速編碼和 −16 LUFS，再回到基本設定。',
-      'image-studio':
-        '在〈Wind Bells〉的金魚風鈴上畫遮罩，復原後以 1:1 查看細節。把這張圖送到影片鏡頭，當作 @Image1 參考圖。',
+      'character-to-shot': '在分鏡預演中，查看各個鏡頭的順序與節奏。',
+      'pick-take': '比較同一個鏡頭的不同 take，選出要用的版本。',
+      edit: '用剃刀切開片段，把前半段的飽和度調到零，播放時就能看到黑白轉為彩色。',
+      export: '查看匯出範圍、尺寸與畫質。這段錄影只展示設定，未執行匯出。',
+      'image-studio': '在 Image Studio 查看角色圖，準備影片鏡頭需要的參考素材。',
     },
-    video: { note: '花火之前 · v1.2.0 實機錄影 · 英文介面 · 示範專案', playWithSound: '有聲播放' },
+    video: { note: '雪夜信號 · v1.2.0 示範專案 · 無聲實錄', playFromStart: '從頭播放' },
     faqTitle: '常見問題',
-    closing: { title: '這就是它的工作方式', about: '為什麼要做它' },
+    closing: { title: '從操作到成片', showcase: '看《雪夜信號》圖解與數據', about: '為什麼要做它' },
   },
 
   ja: {
     hero: {
       title: '一歩ずつ、使い方を見る。',
-      lead: 'カットを書き、テイクを選び、編集して書き出すまで。ほとんどのテーマに実際の画面と操作の録画を付けています。',
-      recording: '一部のテーマには、実際の操作の録画があります（英語 UI）。',
-      requirements: 'Linux、NVIDIA の GPU、CUDA 13.0 ドライバーが必要です。Mac と Windows には対応していません。',
+      lead: '実際の操作画面を見ながら、ショットの設定、テイクの比較、タイムラインでの編集、書き出しまでをたどります。',
+      screenshots: '画像をクリックすると拡大できます。',
+      requirements: 'Linux で動画を生成するには、NVIDIA GPU と CUDA 13.0 対応のドライバー（R580 以降）が必要です。',
     },
     index: 'テーマ',
     sections: {
@@ -230,7 +231,7 @@ export const TOUR: Copy<TourCopy> = {
           '「数」で一度に最大 8 つのバリエーションをレンダリング。seed、参照ファイル、ルートを混ぜられます。',
           'バリエーションはどれも同じショットのテイクで、ショットの設定との違いが表示されます。',
           '「Use This Take」でタイムラインと書き出しがそのテイクに切り替わります。「このテイクの設定を適用」で seed・参照・ルートをショットに戻せます。',
-          'モニターで 2 つのテイクを A/B 比較できます（分割または並べて表示）。',
+          '再生できるテイクが 2 つあれば、フレーム単位で比較できます。参照元の映像を含めて最大 6 画面を同期できます。',
         ],
         faq: [
           {
@@ -250,14 +251,17 @@ export const TOUR: Copy<TourCopy> = {
           'プロンプトに @Image、@Video、@Audio と書きます。H3 自身のタグに対応しています。',
           '参照動画の元の音は、口の動きが合わなくなるので既定では送りません。必要なら「元の音声を参照に使う」に切り替えられます。',
           '「参照ファイルを差し替え…」は中身のファイルだけを替え、@ の名前とイン・アウト点はそのまま。複数選択でまとめて替えられます。',
-          '「修正と提案」は 77 のルールでプロンプトを確認し、うち 19 はプレビューしてからワンクリックで直せます。',
+          '「修正と提案」でプロンプトを確認し、修正案をプレビューしてから適用できます。',
           'テンプレートは「完全な形式：キャラクター参照＋絵コンテ＋音」と「3 カット絵コンテの骨組み」。',
         ],
         faq: [
-          { q: '参照画像の大きさは？', a: '短辺 1024 にすると、レンダリングがかなり速くなります。' },
           {
-            q: '77 のルールはどこから？',
-            a: '公式の書き方が 45、実際の挙動が 24、制作のコツが 8 です。プラグインでルールパックを足すこともできます。',
+            q: '『雪夜のシグナル』では何を参照しましたか？',
+            a: '各カットに元のキャラクター設定画を 1 枚ずつ使い、場面や動きを文章で指定しました。',
+          },
+          {
+            q: '参照画像と動画は同じサイズにする必要がありますか？',
+            a: 'それぞれ別に設定できます。Ref2VA のサンプルでは、参照画像の短辺を 736 または 1024 ピクセルに指定できます。',
           },
         ],
       },
@@ -312,7 +316,7 @@ export const TOUR: Copy<TourCopy> = {
         points: [
           'キューは「All・In Progress・Done・Unsuccessful」のタブに分かれています。',
           '実行ごとに詳細があります：概要、段階、タイムライン、指標。',
-          '本番は 8 ステップ、1280×736、24 fps。4 ステップは下書きで、速いぶん少しぼやけます。4 ステップ未満では警告が出ます。',
+          '『雪夜のシグナル』では H3 Ref2VA を FP8 精度、PAI 8 ステップで使用し、1344×768、24 fps で生成しました。',
           'いくつか同時に動かせます（同時実行数 1〜4、既定は 1）。一括レンダリングを別のマシンに分けることもできます。',
         ],
         faq: [
@@ -329,9 +333,14 @@ export const TOUR: Copy<TourCopy> = {
           'MP4（H.264＋AAC）。範囲はシーケンス全体か、イン点からアウト点まで。',
           'サイズ：レンダリングと同じ、720P、1080P。',
           '画質：高画質、標準、小さいファイル（CRF 18／23／28）。詳細設定にスケーリング方法、エンコード速度、音声ビットレートがあります。',
-          'アップスケールは Anime4K v4 の 2× で 2560×1472 に。フレーム数、fps、音は変わりません。コンポーネントは完成していて、書き出しダイアログの項目を追加しているところです。',
+          'Anime4K の処理を導入すると、映像を 2 倍に拡大できます。『雪夜のシグナル』は生成時の 1344×768 のまま書き出しました。',
         ],
-        faq: [{ q: 'フレーム補間はありますか？', a: 'まだありません。' }],
+        faq: [
+          {
+            q: 'フレーム補間はできますか？',
+            a: '対応する RIFE の処理を導入すると使えます。『雪夜のシグナル』は元の 24 fps を維持しています。',
+          },
+        ],
       },
       plugins: {
         title: 'プラグイン',
@@ -367,7 +376,7 @@ export const TOUR: Copy<TourCopy> = {
         summary: '実行のたびに記録が残り、並べて比べられます。',
         points: [
           '実行の記録にはノードグラフとステップのタイムラインがあり、どこで動いて何秒かかったかがわかります。',
-          '性能の記録では 102 の指標を定義。測れなかったものは 0 ではなく「未計測」と書きます。',
+          '性能の記録では、測定値のない項目に「未計測」と表示し、実測値の 0 と区別します。',
           '最大 8 件を並べて比較できます。',
           '書き出すときに機密情報を伏せられます。',
         ],
@@ -391,27 +400,27 @@ export const TOUR: Copy<TourCopy> = {
       'export-dialog': '範囲・サイズ・画質',
     },
     videos: {
-      'character-to-shot':
-        'プレビズで 3 枚目の「The First Beat」を 2 コマ早めます。絵コンテ 7 枚を最初から再生して、太鼓の出番を確かめます。',
-      'pick-take':
-        '「The Invitation」の 2 テイクを同期再生します。同じフレームで止めて振り返る表情を比べ、テイク 2 を採用します。',
-      edit: 'タイムラインで「The Invitation」を分割して、前半の彩度をゼロにします。再生すると、振り向いた少女が白黒からカラーに変わります。',
-      export:
-        '最後のカット「Bloom」を選び、シーケンス全体を 1080p、高画質に設定します。詳細設定で高速エンコードと −16 LUFS を選び、基本設定に戻ります。',
-      'image-studio':
-        '「Wind Bells」の金魚の風鈴にマスクを描き、元に戻してから等倍で細部を確認します。同じ画像を @Image1 として動画のショットに送ります。',
+      'character-to-shot': '絵コンテをプレビューして、カットの順番とテンポを確かめます。',
+      'pick-take': '同じカットのテイクを見比べて、使うものを選びます。',
+      edit: 'レーザーツールでクリップを分割し、前半の彩度をゼロにします。再生すると白黒からカラーに切り替わります。',
+      export: '書き出す範囲、サイズ、画質を確認します。動画では設定のみを紹介し、書き出しは実行しません。',
+      'image-studio': 'Image Studio でキャラクターの画像を確認し、動画の参照素材を準備します。',
     },
-    video: { note: '花火の前に · v1.2.0 実機録画 · 英語 UI · サンプルプロジェクト', playWithSound: '音声付きで再生' },
+    video: {
+      note: '雪夜のシグナル · v1.2.0 サンプルプロジェクト · 音声なしの操作録画',
+      playFromStart: 'はじめから再生',
+    },
     faqTitle: 'よくある質問',
-    closing: { title: 'これが使い方のすべて', about: 'なぜ作ったのか' },
+    closing: { title: '操作から作品へ', showcase: '『雪夜のシグナル』の図解と実測値', about: 'なぜ作ったのか' },
   },
 
   en: {
     hero: {
       title: 'See how it works, step by step.',
-      lead: 'From writing a shot and picking a take to editing and export, with real screenshots and screen recordings for most topics.',
-      recording: 'Some topics include a recording of the real app (English UI).',
-      requirements: 'Needs Linux, an NVIDIA GPU and the CUDA 13.0 driver. Mac and Windows aren’t supported.',
+      lead: 'Follow screenshots from the studio as you set up shots, compare takes, edit a sequence on the timeline and export it.',
+      screenshots: 'Click any screenshot to enlarge it.',
+      requirements:
+        'Generating video on Linux requires an NVIDIA GPU and a CUDA 13.0-compatible driver (R580 or later).',
     },
     index: 'Topics',
     sections: {
@@ -423,7 +432,7 @@ export const TOUR: Copy<TourCopy> = {
           'Count renders up to 8 variants at once, mixing seeds, reference files and routes.',
           'Every variant is a take of the same shot, marked with how it differs from the shot’s settings.',
           'Use This Take switches the timeline and export to that take. Apply This Take’s Settings copies its seed, references and route back to the shot.',
-          'The viewer compares two takes A/B, split or side by side.',
+          'With two playable takes, you can compare them frame by frame. Sync up to six views, including the optional reference clip.',
         ],
         faq: [
           {
@@ -443,14 +452,17 @@ export const TOUR: Copy<TourCopy> = {
           'Write @Image, @Video or @Audio in the prompt; they map to H3’s own tags.',
           'A reference video’s own sound isn’t sent by default, because lips won’t match. Switch on Use Original Audio as Reference when you need it.',
           'Replace Reference File… swaps the file behind it and keeps the @ name and in and out points. Select several to swap them together.',
-          'Fixes & Suggestions checks the prompt against 77 rules; 19 of them can be previewed and fixed in one click.',
+          'Open Fixes & Suggestions to check the prompt and preview suggested changes before applying them.',
           'Templates include Full Format: Character Reference + Storyboard + Sound and a three-shot storyboard skeleton.',
         ],
         faq: [
-          { q: 'How big should a reference image be?', a: 'With a 1024 short side, renders are much faster.' },
           {
-            q: 'Where do the 77 rules come from?',
-            a: '45 from the official prompt format, 24 from observed behavior and 8 production tips. Plugins can add rule packs.',
+            q: 'What references did you use for Night Signal?',
+            a: 'I paired one original character design per shot with a description of the setting and action.',
+          },
+          {
+            q: 'Does the reference image need to match the video size?',
+            a: 'You can set them separately. The Ref2VA example pipelines set the shorter side of the reference image to 736 or 1024 pixels.',
           },
         ],
       },
@@ -505,7 +517,7 @@ export const TOUR: Copy<TourCopy> = {
         points: [
           'The queue splits into All, In Progress, Done and Unsuccessful.',
           'Every run has a detail view: overview, stages, timeline and metrics.',
-          'Finals use 8 steps at 1280×736, 24 fps. 4 steps is a draft: faster, a little softer. Below 4 you get a warning.',
+          'For Night Signal, I used H3 Ref2VA with FP8 precision and 8 PAI steps to generate shots at 1344×768 and 24 fps.',
           'Run several at once (concurrency 1–4, default 1); a batch can spread across machines.',
         ],
         faq: [
@@ -522,9 +534,14 @@ export const TOUR: Copy<TourCopy> = {
           'MP4 (H.264 + AAC), of the entire sequence or in to out.',
           'Size: same as render, 720P or 1080P.',
           'Quality: High, Standard or Small File (CRF 18 / 23 / 28). Advanced adds scaling, encode speed and audio bitrate.',
-          'Upscaling uses Anime4K v4 2× to 2560×1472, keeping frames, fps and sound. The component is done; its option in the export dialog is being added.',
+          'Install the Anime4K pipeline to upscale by 2×. Night Signal keeps the original 1344×768 resolution.',
         ],
-        faq: [{ q: 'Is there frame interpolation?', a: 'Not yet.' }],
+        faq: [
+          {
+            q: 'Can I interpolate frames?',
+            a: 'Yes, with a compatible RIFE pipeline installed. Night Signal keeps the original 24 fps.',
+          },
+        ],
       },
       plugins: {
         title: 'Plugins',
@@ -558,7 +575,7 @@ export const TOUR: Copy<TourCopy> = {
         summary: 'Every run leaves a record you can compare side by side.',
         points: [
           'Run records show the node graph and a step timeline: where each step ran and how long it took.',
-          'Performance records define 102 metrics. Anything not measured says Not Measured, never 0.',
+          'Performance records label missing measurements as Not Measured to distinguish them from a measured zero.',
           'Compare up to 8 records side by side.',
           'Exports can mask sensitive details.',
         ],
@@ -583,21 +600,21 @@ export const TOUR: Copy<TourCopy> = {
       'export-dialog': 'Range, size, quality',
     },
     videos: {
-      'character-to-shot':
-        'Move the third storyboard panel, The First Beat, two frames earlier in previsualization. Play all seven panels from the start to check the timing of the drum.',
-      'pick-take':
-        'Play both takes of The Invitation in sync. Pause on the same frame to compare expressions as the maid turns, then choose take 2.',
-      edit: 'Split The Invitation on the timeline and set saturation to zero in the first half. Play it back to see the shot go from black and white to color.',
-      export:
-        'Select the last shot, Bloom. Set the full sequence to 1080p and high quality. Choose fast encoding and −16 LUFS in the advanced settings, then return to the basics.',
-      'image-studio':
-        'Paint a mask over the goldfish chime in Wind Bells. Undo the stroke, check the detail at 1:1 and send the same image to the video shot as @Image1.',
+      'character-to-shot': 'Preview the storyboard to check the order and rhythm of the shots.',
+      'pick-take': 'Compare takes of the same shot and choose one for the cut.',
+      edit: 'Split a clip with the razor, drop saturation to zero on the first half and play it back to see the cut from black and white to color.',
+      export: 'Review the range, size and quality settings. The recording stops before the export runs.',
+      'image-studio': 'Review a character image in Image Studio and prepare it as a reference for a shot.',
     },
     video: {
-      note: 'Before the Fireworks · v1.2.0 screen recording · English UI · Sample project',
-      playWithSound: 'Play with sound',
+      note: 'Night Signal · v1.2.0 sample project · Silent screen recording',
+      playFromStart: 'Play from the Start',
     },
     faqTitle: 'Questions',
-    closing: { title: 'That’s How It Works', about: 'Why I Built It' },
+    closing: {
+      title: 'From Setup to Final Cut',
+      showcase: 'Night Signal Diagrams and Timings',
+      about: 'Why I Built It',
+    },
   },
 };

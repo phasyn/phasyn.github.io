@@ -3,20 +3,20 @@
 //   node scripts/import-works.ts [--source <dir>] [--force] [--dry-run]
 //
 // <source> (--source or $WORKS_SOURCE; required) holds, per work,
-// <slug>.mp4 (the 2× upscaled master, 2560×1472 or 1472×2560, 24 fps, with sound) and <slug>.json (title {zh-hant, en,
+// <slug>.mp4 (1344×768 or 1280×736 aspect ratio, landscape or portrait, 24 fps, with sound) and <slug>.json (title {zh-hant, en,
 // ja?}, category or theme, features[], run_id, seed, seconds, poster_at, frames_source, frames_delivered, basecheck {pass},
 // optional featured rank). Validation lives in scripts/works-validate.ts: a work whose JSON is bad, whose frame count
 // changed (frames_source ≠ frames_delivered, or ffprobe counts something else) or whose basecheck did not pass is skipped
-// with its reason. Only the validated fields reach the site (the run id shortened to 8 characters); notes, paths and other
+// with its reason. Only the validated fields reach the site without run IDs. Notes, paths and other
 // ids never do.
 //
 // Output (this script owns these paths and removes stale files in them):
 //   public/media/works/<slug>.hd.mp4     the master with +faststart: video stream-copied when it is H.264 High yuv420p
 //                                        (else libx264 CRF 18), sound loudness-normalised (AAC 48 kHz 192k)
-//   public/media/works/<slug>.web.mp4    1280 on the long side (lanczos), libx264 CRF 19 preset slow, High, yuv420p,
+//   public/media/works/<slug>.web.mp4    1280 on the long side (lanczos), libx264 CRF 16 preset slow, High, yuv420p,
 //                                        +faststart, AAC 48 kHz 192k. public/media is git-ignored review media: production
 //                                        serves works/<slug>.*.mp4 from VITE_MEDIA_BASE (upload them there).
-//   public/images/works/<slug>-poster-<n>.webp   frame at poster_at; n = 1920/1280/640 on the long side
+//   public/images/works/<slug>-poster-<n>.webp   frame at poster_at, long side up to 1920/1280/640, capped at source size
 //   src/site/works.gen.ts                typed WORKS (do not edit by hand)
 // Sound in both copies: two-pass loudnorm to −16 LUFS integrated, −1.5 dBTP, LRA 11 (one measurement per master).
 // WebP: cwebp ($CWEBP or on PATH), else Pillow through `uv run --offline --with pillow`.
@@ -63,6 +63,7 @@ const FFPROBE = process.env.FFPROBE ?? brew('ffprobe');
 const CWEBP = process.env.CWEBP ?? brew('cwebp');
 const POSTER_SIZES = [1920, 1280, 640];
 const WEB_LONG_SIDE = 1280;
+const WEB_CRF = '16';
 const LOUDNORM = 'I=-16:TP=-1.5:LRA=11';
 /** Generated text must never carry these (paths of this machine, account names, LAN addresses). */
 const PRIVATE_OUTPUT = [
@@ -168,12 +169,14 @@ function measure(file: string): Loudness {
   };
 }
 
+// Some loudnorm passes emit a timestamp gap even with continuous input. Clock the output by its samples.
 const secondPass = (level: Loudness) =>
-  `loudnorm=${LOUDNORM}:measured_I=${level.input_i}:measured_TP=${level.input_tp}:measured_LRA=${level.input_lra}:measured_thresh=${level.input_thresh}:offset=${level.target_offset}:linear=true,aresample=48000`;
+  `loudnorm=${LOUDNORM}:measured_I=${level.input_i}:measured_TP=${level.input_tp}:measured_LRA=${level.input_lra}:measured_thresh=${level.input_thresh}:offset=${level.target_offset}:linear=true,aresample=48000,asetpts=N/SR/TB`;
 
 function encode(source: string, output: string, params: string, videoArgs: string[], audioArgs: string[]) {
   produced.add(output);
-  if (DRY || fresh(output, source, params)) return;
+  const recipe = JSON.stringify([params, audioArgs]);
+  if (DRY || fresh(output, source, recipe)) return;
   run(FFMPEG, [
     '-y',
     '-v',
@@ -192,7 +195,7 @@ function encode(source: string, output: string, params: string, videoArgs: strin
     '+faststart',
     output,
   ]);
-  remember(output, source, params);
+  remember(output, source, recipe);
 }
 
 let webpTool: 'cwebp' | 'pillow' | undefined;
@@ -218,9 +221,11 @@ function toWebp(png: string, output: string) {
 
 function posters(work: ValidatedWork, source: string, width: number, height: number, temp: string): WorkPoster {
   const landscape = width >= height;
-  const variants = POSTER_SIZES.map((long) => {
-    const w = landscape ? long : Math.round((long * width) / height / 2) * 2;
-    const h = landscape ? Math.round((long * height) / width / 2) * 2 : long;
+  const sourceLong = Math.max(width, height);
+  const sizes = new Set(POSTER_SIZES.map((size) => Math.min(size, sourceLong)));
+  const variants = [...sizes].map((long) => {
+    const w = landscape ? long : Math.min(width, Math.round((long * width) / height / 2) * 2);
+    const h = landscape ? Math.min(height, Math.round((long * height) / width / 2) * 2) : long;
     const output = join(IMAGES, `${work.slug}-poster-${String(long)}.webp`);
     const params = `${String(w)}x${String(h)}@${String(work.posterAt)}`;
     produced.add(output);
@@ -312,8 +317,8 @@ function importOne(slug: string, temp: string, rows: Row[]): Work | null {
   encode(
     master,
     web,
-    `web;${scale};crf19;${LOUDNORM};192k`,
-    ['-vf', scale, '-c:v', 'libx264', '-preset', 'slow', '-crf', '19', '-pix_fmt', 'yuv420p', '-profile:v', 'high'],
+    `web;${scale};crf${WEB_CRF};${LOUDNORM};192k`,
+    ['-vf', scale, '-c:v', 'libx264', '-preset', 'slow', '-crf', WEB_CRF, '-pix_fmt', 'yuv420p', '-profile:v', 'high'],
     audioArgs('192k'),
   );
 
@@ -323,6 +328,7 @@ function importOne(slug: string, temp: string, rows: Row[]): Work | null {
     status: 'ok',
     detail: [
       `${String(width)}×${String(height)}`,
+      videoReady ? 'HD video copy' : 'HD video CRF 18',
       `${String(info.frames)} frames`,
       `${String(facts.value.seconds)} s`,
       work.category,
@@ -340,7 +346,6 @@ function importOne(slug: string, temp: string, rows: Row[]): Work | null {
     width,
     height,
     features: work.features,
-    run: work.run,
     seed: work.seed,
     media: { web: `works/${slug}.web.mp4`, hd: `works/${slug}.hd.mp4`, poster },
     featured: work.featured,

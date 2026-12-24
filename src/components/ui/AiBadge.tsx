@@ -7,11 +7,11 @@ import { useLocale, type Copy } from '../../i18n/locale.tsx';
  * - `h3`: video generated with MiniMax H3 (its Community License asks for "Powered by MiniMax H3"; its acceptable-use
  *   policy asks that generated content be clearly marked as machine-generated);
  * - `qwen`: image generated with Qwen-Image 2.1;
- * - `ltx`: clips and films animated with LTX-Video from AI key art;
- * - `mixed`: screen recordings and films that contain generated media from both;
- * - `screen`: a real capture or recording of the app that shows generated media.
+ * - `mixed`: artwork that includes media from both models;
+ * - `screen`: a Studio screen containing generated artwork;
+ * - `screenH3`: a Studio recording with MiniMax H3 footage.
  */
-export type AiBadgeVariant = 'h3' | 'qwen' | 'mixed' | 'ltx' | 'screen';
+export type AiBadgeVariant = 'h3' | 'qwen' | 'mixed' | 'screen' | 'screenH3';
 
 /** "Powered by MiniMax H3" stays verbatim (English) in every locale. */
 const POWERED = 'Powered by MiniMax H3';
@@ -20,23 +20,23 @@ export const AI_BADGE_TEXT: Copy<Record<AiBadgeVariant, string>> = {
   'zh-hant': {
     h3: `AI 生成 · ${POWERED}`,
     qwen: 'AI 生成 · Qwen-Image 2.1',
-    ltx: 'AI 動畫 · LTX-Video',
     mixed: '含 AI 生成內容（MiniMax H3、Qwen-Image 2.1）',
     screen: '實際畫面 · 含 AI 生成內容',
+    screenH3: `實際畫面 · 含 AI 生成內容 · ${POWERED}`,
   },
   ja: {
     h3: `AI 生成 · ${POWERED}`,
     qwen: 'AI 生成 · Qwen-Image 2.1',
-    ltx: 'AI アニメ · LTX-Video',
     mixed: 'AI 生成コンテンツを含みます（MiniMax H3・Qwen-Image 2.1）',
     screen: '実際の画面 · AI 生成コンテンツを含みます',
+    screenH3: `実際の画面 · AI 生成コンテンツを含みます · ${POWERED}`,
   },
   en: {
     h3: `AI-generated · ${POWERED}`,
     qwen: 'AI-generated · Qwen-Image 2.1',
-    ltx: 'AI animation · LTX-Video',
     mixed: 'Contains AI-generated content (MiniMax H3, Qwen-Image 2.1)',
-    screen: 'Real screen · contains AI-generated content',
+    screen: 'Studio screen · contains AI-generated content',
+    screenH3: `Studio screen · contains AI-generated content · ${POWERED}`,
   },
 };
 

@@ -1,4 +1,4 @@
-import { ArrowRight, Play } from 'lucide-react';
+import { ArrowRight, Play, Workflow } from 'lucide-react';
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { GitHubMark } from '../../components/brand/ExternalMarks.tsx';
 import { RevealText } from '../../components/fx/index.ts';
@@ -11,7 +11,7 @@ import type { ArtImage } from '../../lib/assets.ts';
 import { cn } from '../../lib/cn.ts';
 import { useHydrated, useInView, usePageVisible, useReducedMotion } from '../../lib/hooks.ts';
 import { mediaUrl } from '../../lib/media.ts';
-import { useSaveData, workBadge } from '../../lib/works.ts';
+import { useSaveData, useWorkSource } from '../../lib/works.ts';
 import { artSources } from '../../site/art.ts';
 import { LINKS, pagePath } from '../../site/config.ts';
 import type { Work } from '../../site/works.ts';
@@ -22,10 +22,10 @@ const at = (ms: number): CSSProperties => ({ '--home-at': `${String(ms)}ms` });
 
 /**
  * The opening: one sentence, two ways in, and the strongest real picture there is (data.ts): a published work as a
- * full-bleed muted loop (its poster is the first paint), else a still, else the real Shot workspace under the type.
+ * full-bleed muted shot (its poster is the first paint), else a still, else the real Shot workspace under the type.
  */
 export function Hero() {
-  const fullBleed = HERO.kind === 'work' || HERO.kind === 'art';
+  const fullBleed = HERO.kind === 'illustration' || HERO.kind === 'work' || HERO.kind === 'art';
   return (
     <section
       aria-labelledby="hero-title"
@@ -34,12 +34,20 @@ export function Hero() {
         fullBleed ? 'min-h-[100svh] justify-end' : 'pt-(--site-header-h)',
       )}
     >
+      {HERO.kind === 'illustration' ? (
+        <img
+          className="absolute inset-0 -z-20 size-full object-cover"
+          alt=""
+          src="/images/night-signal.svg"
+          fetchPriority="high"
+        />
+      ) : null}
       {HERO.kind === 'work' ? <HeroVideo work={HERO.work} /> : null}
       {HERO.kind === 'art' ? <HeroStill image={HERO.image} /> : null}
       {fullBleed ? <div aria-hidden className="home-hero-scrim absolute inset-0 -z-10" /> : null}
       <HeroCopy
         fullBleed={fullBleed}
-        badge={HERO.kind === 'work' ? workBadge(HERO.work) : HERO.kind === 'art' ? HERO.image.badge : null}
+        badge={HERO.kind === 'work' ? 'h3' : HERO.kind === 'art' ? HERO.image.badge : null}
       />
       {HERO.kind === 'capture' ? <HeroCapture /> : null}
     </section>
@@ -79,11 +87,20 @@ function HeroCopy({ fullBleed, badge }: { fullBleed: boolean; badge: AiBadgeVari
         {t.lead}
       </p>
       <div className={cn('home-in flex flex-wrap items-center gap-3', !fullBleed && 'justify-center')} style={at(260)}>
-        <ButtonLink to={pagePath(locale, 'tour')} variant="primary" size="lg" icon={null} className="home-cta">
+        <ButtonLink
+          to={pagePath(locale, 'showcase')}
+          variant="primary"
+          size="lg"
+          icon={<Workflow aria-hidden />}
+          className="home-cta"
+        >
+          {t.study}
+        </ButtonLink>
+        <ButtonLink to={pagePath(locale, 'tour')} variant="secondary" size="lg" icon={null} className="home-cta">
           {t.works}
           <ArrowRight aria-hidden />
         </ButtonLink>
-        {badge === 'ltx' && INTRO_FILM_READY ? (
+        {INTRO_FILM_READY ? (
           <a href="#film" className={buttonClass('secondary', 'lg')}>
             <Play aria-hidden /> {t.watchFilm}
           </a>
@@ -159,12 +176,11 @@ function HeroStill({ image }: { image: ArtImage }) {
 }
 
 /**
- * The featured work as a backdrop: the poster paints first (it is the LCP); the lightweight
- * 1280-wide copy attaches after hydration and plays muted in a loop only while on screen, never under reduced
- * motion or Save-Data. Decorative: the work itself, with sound and controls, is on the Showcase page.
+ * Keep the same full frame for the opening poster and its muted shot. The standalone player
+ * on the Showcase page provides sound and controls.
  */
 function HeroVideo({ work }: { work: Work }) {
-  const src = work.media.web;
+  const src = useWorkSource(work);
   const saveData = useSaveData();
   const reduced = useReducedMotion();
   const hydrated = useHydrated();
@@ -174,12 +190,11 @@ function HeroVideo({ work }: { work: Work }) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [playing, setPlaying] = useState(false);
   const live = hydrated && !reduced && !saveData;
-  // Keep the cat’s eyes in frame when the backdrop is cropped.
-  const focus = work.slug === 'summer-bloom' ? '36% 44%' : '50% 50%';
 
   useEffect(() => {
     const video = videoRef.current;
-    if (!live || !video || !inView || !visible) return;
+    // Hold the final aurora instead of jumping from the close-up back to the wide shot.
+    if (!live || !video || !inView || !visible || video.ended) return;
     void video.play().catch(() => undefined);
     return () => {
       video.pause();
@@ -187,28 +202,23 @@ function HeroVideo({ work }: { work: Work }) {
   }, [live, src, inView, visible]);
 
   return (
-    <div ref={backdrop} aria-hidden className="home-hero-media absolute inset-0 -z-20">
+    <div ref={backdrop} aria-hidden className="home-opening-shot absolute inset-0 -z-20 mx-auto max-w-[175svh]">
       <img
-        src={work.media.poster.src}
-        srcSet={work.media.poster.srcSet}
-        sizes="100vw"
+        src={work.slug === 'night-aurora' ? '/images/home/night-aurora.webp' : work.media.poster.src}
         width={work.media.poster.width}
         height={work.media.poster.height}
         alt=""
         decoding="async"
         fetchPriority="high"
-        className="absolute inset-0 size-full object-cover"
-        style={{ objectPosition: focus }}
+        className="absolute inset-0 size-full object-contain object-top"
       />
       {live ? (
         <video
           ref={videoRef}
           src={mediaUrl(src)}
           muted
-          loop
           playsInline
           preload="none"
-          style={{ objectPosition: focus }}
           disablePictureInPicture
           tabIndex={-1}
           onPlaying={() => {
@@ -217,10 +227,7 @@ function HeroVideo({ work }: { work: Work }) {
           onError={() => {
             setPlaying(false);
           }}
-          className={cn(
-            'absolute inset-0 size-full object-cover transition-opacity duration-700',
-            playing ? 'opacity-100' : 'opacity-0',
-          )}
+          className={cn('absolute inset-0 size-full object-contain object-top', playing ? 'opacity-100' : 'opacity-0')}
         />
       ) : null}
     </div>

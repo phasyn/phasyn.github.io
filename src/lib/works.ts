@@ -7,9 +7,9 @@ export const MIN_PUBLISHED = 6;
 
 export type WallEntry = { kind: 'work'; work: Work } | { kind: 'slate'; entry: SlateEntry };
 
-/** Keep the original H3 disclosure on earlier works when mixing collections. */
-export function workBadge(work: Work): 'ltx' | 'h3' {
-  return work.features.includes('animation') ? 'ltx' : 'h3';
+/** Preserve the framing of each delivered shot in the shared player. */
+export function workAspect(work: Work): string {
+  return `${String(work.width)} / ${String(work.height)}`;
 }
 
 /** Featured works first (by rank), then the rest in importer order. */
@@ -37,7 +37,8 @@ export function wallEntries(works: readonly Work[], slate: readonly SlateEntry[]
 
 /** "0:10", "1:05". */
 export function formatLength(seconds: number): string {
-  const total = Math.max(0, Math.round(seconds));
+  if (!Number.isFinite(seconds)) return '0:00';
+  const total = Math.max(0, Math.floor(seconds));
   return `${String(Math.floor(total / 60))}:${String(total % 60).padStart(2, '0')}`;
 }
 

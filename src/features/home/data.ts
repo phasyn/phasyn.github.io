@@ -1,26 +1,31 @@
 // What each Home scene shows, decided once at build time from what exists: published works (src/site/works.gen.ts), real
 // captures (public/images/ui) and stills (public/images/art). A scene whose material is missing is left out entirely; the
 // rest renumber themselves. To change a scene's picture or its focus regions, edit src/site/captures.ts or src/site/art.ts.
-import { artImage, artImages, hasCapture, type ArtImage } from '../../lib/assets.ts';
+import { artImage, artImages, hasCapture, hasNightSignal, type ArtImage } from '../../lib/assets.ts';
 import { rankedWorks } from '../../lib/works.ts';
 import { HERO_ART, HERO_PORTRAIT_ART, REFERENCE_ART, SCENE_ART, type SceneArtId } from '../../site/art.ts';
 import type { Work } from '../../site/works.ts';
 import { WORKS } from '../../site/works.gen.ts';
 
 /**
- * Hide the Home film block while a localized cut is unavailable.
+ * Hide the Home film block when the film is unavailable.
  */
-export const INTRO_FILM_READY = true as boolean;
+export const INTRO_FILM_READY = hasNightSignal;
 
 // Keep story order in the gallery, independently of the backdrop.
-const LANDSCAPE = rankedWorks(WORKS).filter((work) => work.orientation === 'landscape');
+const LANDSCAPE = rankedWorks(hasNightSignal ? WORKS : []).filter((work) => work.orientation === 'landscape');
 
 export type HeroVisual =
-  { kind: 'work'; work: Work } | { kind: 'art'; image: ArtImage } | { kind: 'capture' } | { kind: 'none' };
+  | { kind: 'illustration' }
+  | { kind: 'work'; work: Work }
+  | { kind: 'art'; image: ArtImage }
+  | { kind: 'capture' }
+  | { kind: 'none' };
 
-/** Hero, in order: the best published work (muted loop) → a still → the Shot workspace capture → type only. */
+/** Hero, in order: the best published work (muted shot) → a still → the Shot workspace capture → type only. */
 export const HERO: HeroVisual = (() => {
-  const work = LANDSCAPE.find((entry) => entry.slug === 'summer-bloom') ?? LANDSCAPE[0];
+  if (!hasNightSignal) return { kind: 'illustration' };
+  const work = LANDSCAPE.find((entry) => entry.slug === 'night-aurora') ?? LANDSCAPE[0];
   if (work) return { kind: 'work', work };
   const image = artImages(HERO_ART)[0];
   if (image) return { kind: 'art', image };

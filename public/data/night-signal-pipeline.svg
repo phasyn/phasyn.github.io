@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1320 552" width="1320" height="552" role="img" aria-labelledby="title desc">
+  <title id="title">Night Signal · Phasyn Studio v1.2.0 · MiniMax H3 Ref2VA</title>
+  <desc id="desc">One design per shot and a prompt condition a 50-layer transformer with the PAI eight-step acceleration LoRA. Separate video and audio decoders supply the two tracks of the edit.</desc>
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="43%" r="67%"><stop stop-color="#172948"/><stop offset="1" stop-color="#080f20"/></radialGradient>
+    <linearGradient id="core" x2="1" y2="1"><stop stop-color="#213861"/><stop offset="1" stop-color="#101930"/></linearGradient>
+    <linearGradient id="edge" x2="1" y2="1"><stop stop-color="#78edff"/><stop offset=".5" stop-color="#649bfd"/><stop offset="1" stop-color="#bea2ff"/></linearGradient>
+    <pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#a4bfff" opacity=".12"/></pattern>
+    <marker id="tip" orient="auto" markerWidth="6" markerHeight="6" refX="5" refY="3"><path d="M0 0 6 3 0 6Z" fill="#8dddfb"/></marker>
+    <marker id="violet" orient="auto" markerWidth="6" markerHeight="6" refX="5" refY="3"><path d="M0 0 6 3 0 6Z" fill="#c5a4ff"/></marker>
+    <g id="layers" fill="#183957" stroke="#84e6ff" stroke-width="1.8" stroke-linejoin="round"><path d="M-33 15 0 1 33 15 0 29Z"/><path d="M-33 5 0-9 33 5 0 19Z"/><path d="M-33-5 0-19 33-5 0 9Z"/><path d="M-33-15 0-29 33-15 0-1Z" fill="#327aa1"/></g>
+    <style>
+      text{font-family:Inter,Arial,sans-serif;text-anchor:middle;font-size:16px;fill:#bed0e8}
+      .h{font-size:21px;fill:#f3f8ff;font-weight:700}
+      .num{font:600 14px 'DejaVu Sans Mono',monospace;letter-spacing:1.8px;fill:#85ddfd}
+      .purple{fill:#d3b9ff}.warm{fill:#ffc385}.left{text-anchor:start}.right{text-anchor:end}
+      .box{fill:#101d32;stroke:#33536f;stroke-width:1.4}
+      .wire{fill:none;stroke:#8dddfb;stroke-width:2;marker-end:url(#tip)}
+      .ico{fill:none;stroke:#8de8ff;stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round}
+    </style>
+  </defs>
+  <rect width="1320" height="552" rx="22" fill="url(#bg)"/>
+  <rect width="1320" height="552" rx="22" fill="url(#dots)"/>
+  <path d="M32 70H1288M32 481H1288" stroke="#324362"/>
+  <g class="ico"><path d="M34 43h6l5-12 7 23 7-27 6 16h6"/></g>
+  <text x="87" y="47" class="h left">NIGHT SIGNAL</text>
+  <text x="311" y="46" class="num left">REF2VA  /  SIGNAL FLOW</text>
+  <text x="1286" y="46" class="num right">PHASYN STUDIO  v1.2.0</text>
+  <g>
+    <text x="112" y="111" class="num">01  INPUT</text>
+    <text x="348" y="111" class="num">02  ENCODE</text>
+    <text x="917" y="111" class="num">04  DECODE</text>
+    <text x="1179" y="111" class="num">05  EDIT</text>
+    <path class="wire" d="M194 200H243"/>
+    <path class="wire" d="M194 389H243"/>
+    <path class="wire" d="M194 355H210Q221 355 221 344V249Q221 235 235 235H243"/>
+    <path class="wire" d="M449 200H475Q492 200 492 217V282Q492 300 510 300H523"/>
+    <path class="wire" d="M449 389H523"/>
+    <path class="wire" d="M760 300H776Q791 300 791 285V215Q791 200 805 200H814"/>
+    <path class="wire" d="M760 389H814"/>
+    <path class="wire" d="M1019 200H1032Q1044 200 1044 214V245Q1044 258 1056 258H1069"/>
+    <path class="wire" d="M1019 389H1032Q1044 389 1044 375V342Q1044 329 1056 329H1069"/>
+    <rect class="box" x="32" y="136" width="162" height="128" rx="15"/>
+    <rect class="box" x="32" y="325" width="162" height="128" rx="15"/>
+    <g class="ico"><path d="M93 158h40m-40 9h29m-29 9h36"/><rect x="92" y="341" width="42" height="30" rx="4"/><circle cx="122" cy="350" r="3"/><path d="m93 365 12-13 10 11 4-4 13 11"/></g>
+    <text x="113" y="213" class="h">Prompt</text><text x="113" y="240">Action + sound</text>
+    <text x="113" y="402" class="h">1 reference</text><text x="113" y="430">1,024 px short</text>
+    <rect class="box" x="248" y="136" width="201" height="128" rx="15"/>
+    <rect class="box" x="248" y="325" width="201" height="128" rx="15"/>
+    <text class="h" x="348" y="179">Qwen3-VL</text>
+    <text x="348" y="209">Text + vision</text><text x="348" y="235">32,768 token cap</text>
+    <text class="h" x="348" y="368">Video VAE</text>
+    <text x="348" y="398">Reference latent</text><text x="348" y="424">24 channels</text>
+    <rect x="503" y="89" width="278" height="105" rx="16" fill="#261e43" stroke="#a085df" stroke-width="1.6"/>
+    <text x="642" y="120" class="num purple">ALIBABA PAI</text>
+    <text x="642" y="148" class="h">Ref2VA Acc LoRA</text>
+    <text x="642" y="175" class="purple">Rank 64  ·  α 64  ·  Scale 1.0</text>
+    <path d="M642 195V226" stroke="#c5a4ff" stroke-width="2.5" marker-end="url(#violet)"/>
+    <rect x="528" y="231" width="232" height="222" rx="18" fill="url(#core)" stroke="url(#edge)" stroke-width="2"/>
+    <text x="644" y="258" class="num">03  DENOISE</text>
+    <use href="#layers" x="644" y="300"/>
+    <text x="644" y="356" class="h">MiniMax H3 DiT</text>
+    <text x="644" y="382">50 layers  ×  8 steps</text><text x="644" y="408">FP8 E4M3  ·  Euler</text><text x="644" y="433">Shift  12 video  /  3 audio</text>
+    <rect class="box" x="818" y="136" width="201" height="128" rx="15"/>
+    <rect class="box" x="818" y="325" width="201" height="128" rx="15"/>
+    <text class="h" x="918" y="179">Video VAE</text>
+    <text x="918" y="209">1344 × 768  ·  24 fps</text><text x="918" y="235">107 frames</text>
+    <text class="h" x="918" y="368">Audio VAE</text>
+    <text x="918" y="398">32 kHz  ·  Stereo</text><text x="918" y="424">Float32 WAV</text>
+    <rect class="box" x="1073" y="161" width="214" height="266" rx="16"/>
+    <text x="1180" y="198" class="h">7 shots</text>
+    <g fill="#7dd6fc"><rect x="1099" y="222" width="15" height="27" rx="3"/><rect x="1117" y="222" width="25" height="27" rx="3"/><rect x="1145" y="222" width="18" height="27" rx="3"/><rect x="1166" y="222" width="24" height="27" rx="3"/><rect x="1193" y="222" width="16" height="27" rx="3"/><rect x="1212" y="222" width="23" height="27" rx="3"/><rect x="1238" y="222" width="24" height="27" rx="3"/></g>
+    <path d="M1099 280h8l5-10 6 22 5-31 6 35 6-21 4 5h14l4-7 5 14 5-24 8 33 6-21 6 12 5-7h11l5-8 6 17 7-29 6 35 7-18 5 6 5-3h14" stroke="#c7a3ff" stroke-width="2.3" fill="none"/>
+    <path d="M1169 215v87" stroke="#ffc385" stroke-width="2"/>
+    <text x="1180" y="336" class="h warm">552 f  ·  23 s</text>
+    <text x="1180" y="367">H.264  ·  CRF 13</text><text x="1180" y="394">AAC  ·  48 kHz</text>
+    <text x="34" y="524" class="num left">1 × NVIDIA H200</text>
+    <text x="1286" y="524" class="right">44.17 s median DiT stage  ·  6 consecutive takes  ·  107 frames each</text>
+  </g>
+</svg>

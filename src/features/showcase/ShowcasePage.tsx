@@ -1,4 +1,6 @@
 import './showcase.css';
+import { MakingOf } from './MakingOf.tsx';
+import { hasNightSignal } from '../../lib/assets.ts';
 import { ArrowDown, ArrowRight, Clock, Info } from 'lucide-react';
 import { useState, type CSSProperties } from 'react';
 import { DecodeText, HudFrame, NebulaField, RevealText } from '../../components/fx/index.ts';
@@ -10,7 +12,7 @@ import { commonCopy } from '../../i18n/common.ts';
 import { useLocale } from '../../i18n/locale.tsx';
 import { WORKS_COPY } from '../../i18n/works.ts';
 import { cn } from '../../lib/cn.ts';
-import { useSaveData, useWorkSource, workBadge, type WallEntry } from '../../lib/works.ts';
+import { useSaveData, useWorkSource, workAspect, type WallEntry } from '../../lib/works.ts';
 import { pagePath } from '../../site/config.ts';
 import { WORK_CATEGORIES, type Work, type WorkCategory } from '../../site/works.ts';
 import { SHOWCASE } from './copy.ts';
@@ -26,9 +28,10 @@ const at = (ms: number): CSSProperties => ({ '--sc-at': `${String(ms)}ms` });
 export function ShowcasePage() {
   return (
     <>
-      <Hero />
-      <Gallery />
-      <Notes />
+      {hasNightSignal ? <Hero /> : null}
+      {hasNightSignal ? <Gallery /> : null}
+      <MakingOf withFilm={hasNightSignal} />
+      {hasNightSignal ? <Notes /> : null}
       <Closing />
     </>
   );
@@ -90,9 +93,9 @@ function HeroPlayer({ work }: { work: Work }) {
         poster={work.media.poster.src}
         posterSet={{ srcSet: work.media.poster.srcSet, sizes: '(min-width: 1024px) 58vw, 100vw' }}
         title={WORKS_COPY[locale].videoLabel(work.title[locale])}
-        aspect={portrait ? '736 / 1280' : '1280 / 736'}
+        aspect={workAspect(work)}
         ambient={!saveData}
-        badge={workBadge(work)}
+        badge="h3"
         className="rounded-xl"
       />
     </HudFrame>
@@ -105,7 +108,7 @@ function HeroPending({ text }: { text: string }) {
     <HudFrame label="RENDERING" innerClassName="bg-stage">
       <div
         className="grid place-items-center rounded-xl bg-[radial-gradient(70%_80%_at_30%_20%,rgb(62_137_255_/_0.18),transparent_70%),radial-gradient(60%_70%_at_80%_90%,rgb(171_123_255_/_0.16),transparent_70%)] p-6"
-        style={{ aspectRatio: '1280 / 736' }}
+        style={{ aspectRatio: '1344 / 768' }}
       >
         <div className="material-hud grid max-w-sm justify-items-center gap-2 rounded-2xl px-6 py-5 text-center">
           <Clock className="size-6 text-warning" aria-hidden />
@@ -230,7 +233,7 @@ function Gallery() {
 function Notes() {
   const locale = useLocale();
   const copy = SHOWCASE[locale].notes;
-  const items = WALL.some((entry) => entry.kind === 'work' && workBadge(entry.work) === 'h3')
+  const items = WALL.some((entry) => entry.kind === 'work')
     ? [...copy.items, commonCopy(locale).h3License]
     : copy.items;
   return (

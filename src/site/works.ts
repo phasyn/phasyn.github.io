@@ -1,7 +1,7 @@
 // Showcase works: the shape scripts/import-works.ts writes into works.gen.ts, shared by Showcase and Home. Plain types and
 // constants (no React, no TypeScript-only runtime syntax), so the Node importer can import this file under type stripping.
 //
-// Feature chips describe each production individually. Before the Fireworks uses external animation and a separate sound mix.
+// Feature chips describe each production individually.
 
 export const WORK_CATEGORIES = ['battle', 'daily', 'fantasy'] as const;
 export type WorkCategory = (typeof WORK_CATEGORIES)[number];
@@ -48,8 +48,6 @@ export interface Work {
   width: number;
   height: number;
   features: WorkFeature[];
-  /** Short run id (first 8 characters). */
-  run: string;
   seed: number;
   media: {
     /** 1280-wide H.264 copy, path relative to the media base (phones, default). */

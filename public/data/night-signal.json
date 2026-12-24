@@ -1,0 +1,647 @@
+{
+  "title": "Night Signal",
+  "schema_version": 1,
+  "runs": [
+    {
+      "id": "R01",
+      "main_batch": true,
+      "seed": 35771,
+      "shot": "train",
+      "source_in": 0,
+      "source_out_exclusive": 96,
+      "timeline_in": 50,
+      "frames_used": 96,
+      "te_s": 24.940224,
+      "venc_s": 1.355528,
+      "dit_s": 49.291969,
+      "video_s": 112.339211,
+      "audio_s": 15.418163
+    },
+    {
+      "id": "R02",
+      "main_batch": true,
+      "seed": 36190,
+      "shot": "window",
+      "source_in": 0,
+      "source_out_exclusive": 92,
+      "timeline_in": 209,
+      "frames_used": 92,
+      "te_s": 1.207763,
+      "venc_s": 1.103209,
+      "dit_s": 44.529455,
+      "video_s": 94.184477,
+      "audio_s": 0.905987
+    },
+    {
+      "id": "R03",
+      "main_batch": true,
+      "seed": 36609,
+      "shot": null,
+      "source_in": null,
+      "source_out_exclusive": null,
+      "timeline_in": null,
+      "frames_used": null,
+      "te_s": 1.692279,
+      "venc_s": 1.473179,
+      "dit_s": 44.311949,
+      "video_s": 62.338940,
+      "audio_s": 0.994135
+    },
+    {
+      "id": "R04",
+      "main_batch": true,
+      "seed": 37447,
+      "shot": "flight",
+      "source_in": 0,
+      "source_out_exclusive": 90,
+      "timeline_in": 355,
+      "frames_used": 90,
+      "te_s": 1.453865,
+      "venc_s": 1.590607,
+      "dit_s": 42.989856,
+      "video_s": 45.584729,
+      "audio_s": 0.866594
+    },
+    {
+      "id": "R05",
+      "main_batch": true,
+      "seed": 38285,
+      "shot": "aurora",
+      "source_in": 0,
+      "source_out_exclusive": 107,
+      "timeline_in": 445,
+      "frames_used": 107,
+      "te_s": 1.626133,
+      "venc_s": 1.456592,
+      "dit_s": 44.029014,
+      "video_s": 70.740707,
+      "audio_s": 0.810443
+    },
+    {
+      "id": "R06",
+      "main_batch": true,
+      "seed": 61711,
+      "shot": null,
+      "source_in": null,
+      "source_out_exclusive": null,
+      "timeline_in": null,
+      "frames_used": null,
+      "te_s": 1.507948,
+      "venc_s": 1.587060,
+      "dit_s": 42.804864,
+      "video_s": 89.408172,
+      "audio_s": 0.763925
+    },
+    {
+      "id": "R07",
+      "main_batch": false,
+      "seed": 37866,
+      "shot": null,
+      "source_in": null,
+      "source_out_exclusive": null,
+      "timeline_in": null,
+      "frames_used": null,
+      "te_s": 23.069334,
+      "venc_s": 1.269737,
+      "dit_s": 67.682354,
+      "video_s": 59.631711,
+      "audio_s": 9.483288
+    },
+    {
+      "id": "R08",
+      "main_batch": false,
+      "seed": 37028,
+      "shot": "wake",
+      "source_in": 0,
+      "source_out_exclusive": 63,
+      "timeline_in": 146,
+      "frames_used": 63,
+      "te_s": 1.252093,
+      "venc_s": 0.864422,
+      "dit_s": 42.980916,
+      "video_s": 44.435350,
+      "audio_s": 0.581225
+    },
+    {
+      "id": "R09",
+      "main_batch": false,
+      "seed": 134491,
+      "shot": "bell",
+      "source_in": 0,
+      "source_out_exclusive": 50,
+      "timeline_in": 0,
+      "frames_used": 50,
+      "te_s": 26.181611,
+      "venc_s": 1.726510,
+      "dit_s": 75.771622,
+      "video_s": 104.315428,
+      "audio_s": 23.096971
+    },
+    {
+      "id": "R10",
+      "main_batch": false,
+      "seed": 114833,
+      "shot": null,
+      "source_in": null,
+      "source_out_exclusive": null,
+      "timeline_in": null,
+      "frames_used": null,
+      "te_s": 1.602723,
+      "venc_s": 1.337213,
+      "dit_s": 84.270245,
+      "video_s": 69.572472,
+      "audio_s": 1.056113
+    },
+    {
+      "id": "R11",
+      "main_batch": false,
+      "seed": 69340,
+      "shot": "dance",
+      "source_in": 52,
+      "source_out_exclusive": 106,
+      "timeline_in": 301,
+      "frames_used": 54,
+      "te_s": 1.646587,
+      "venc_s": 1.476921,
+      "dit_s": 84.004990,
+      "video_s": 44.297626,
+      "audio_s": 1.181986
+    }
+  ],
+  "summary": {
+    "main_batch": {
+      "count": 6,
+      "run_ids": [
+        "R01",
+        "R02",
+        "R03",
+        "R04",
+        "R05",
+        "R06"
+      ],
+      "te_s": {
+        "min": 1.207763,
+        "median": 1.56704,
+        "max": 24.940224,
+        "mean": 5.404702
+      },
+      "venc_s": {
+        "min": 1.103209,
+        "median": 1.464885,
+        "max": 1.590607,
+        "mean": 1.427696
+      },
+      "dit_s": {
+        "min": 42.804864,
+        "median": 44.170482,
+        "max": 49.291969,
+        "mean": 44.659518
+      },
+      "video_s": {
+        "min": 45.584729,
+        "median": 80.074439,
+        "max": 112.339211,
+        "mean": 79.099372
+      },
+      "audio_s": {
+        "min": 0.763925,
+        "median": 0.886291,
+        "max": 15.418163,
+        "mean": 3.293208
+      }
+    },
+    "all_runs": {
+      "count": 11,
+      "run_ids": [
+        "R01",
+        "R02",
+        "R03",
+        "R04",
+        "R05",
+        "R06",
+        "R07",
+        "R08",
+        "R09",
+        "R10",
+        "R11"
+      ],
+      "te_s": {
+        "min": 1.207763,
+        "median": 1.626133,
+        "max": 26.181611,
+        "mean": 7.834596
+      },
+      "venc_s": {
+        "min": 0.864422,
+        "median": 1.456592,
+        "max": 1.72651,
+        "mean": 1.385544
+      },
+      "dit_s": {
+        "min": 42.804864,
+        "median": 44.529455,
+        "max": 84.270245,
+        "mean": 56.606112
+      },
+      "video_s": {
+        "min": 44.297626,
+        "median": 69.572472,
+        "max": 112.339211,
+        "mean": 72.440802
+      },
+      "audio_s": {
+        "min": 0.581225,
+        "median": 0.994135,
+        "max": 23.096971,
+        "mean": 5.014439
+      }
+    },
+    "selected": {
+      "count": 7,
+      "run_ids": [
+        "R09",
+        "R01",
+        "R08",
+        "R02",
+        "R11",
+        "R04",
+        "R05"
+      ],
+      "te_s": {
+        "min": 1.207763,
+        "median": 1.626133,
+        "max": 26.181611,
+        "mean": 8.329754
+      },
+      "venc_s": {
+        "min": 0.864422,
+        "median": 1.456592,
+        "max": 1.72651,
+        "mean": 1.367684
+      },
+      "dit_s": {
+        "min": 42.980916,
+        "median": 44.529455,
+        "max": 84.00499,
+        "mean": 54.799689
+      },
+      "video_s": {
+        "min": 44.297626,
+        "median": 70.740707,
+        "max": 112.339211,
+        "mean": 73.699647
+      },
+      "audio_s": {
+        "min": 0.581225,
+        "median": 0.905987,
+        "max": 23.096971,
+        "mean": 6.123053
+      }
+    }
+  },
+  "method": {
+    "scope": "Single production on one NVIDIA H200. Timings describe these runs only.",
+    "runs": "R01 through R06 follow the execution order of one sequential denoising batch. R07 through R11 cover the remaining runs. The labels group measurements and do not imply chronological order across batches.",
+    "main_batch": "Six consecutive denoising calls, including the first invocation after loading. Other stages could overlap on the same GPU.",
+    "selected": "Seven full source takes used in the film. Four also belong to the main batch. Blank shot and edit values mark unused takes.",
+    "all_runs": "All eleven full takes. No rows were removed for speed or appearance.",
+    "timing": "Each duration is elapsed time in seconds around one provider invocation, including output handling and recorder finalization. Model loading and setup before invocation are excluded.",
+    "overlap": "Stages from different batches ran concurrently. The sum of stage durations does not measure elapsed production time.",
+    "precision": "Stage measurements and group statistics are independently rounded to six decimals from full precision. For even counts the median averages the middle two observations.",
+    "te_s": "Text and reference conditioning.",
+    "venc_s": "Visual reference encoding.",
+    "dit_s": "Joint video and audio denoising. Excludes conditioning, reference encoding, decoding and film export.",
+    "video_s": "Video latent decoding and local H.264 encoding.",
+    "audio_s": "Audio latent decoding and WAV output.",
+    "frames": "Zero-based indices at 24 fps. Source and timeline starts are inclusive. Ends are exclusive. Timing columns cover the complete 107-frame generation before trimming.",
+    "reproducibility": "The seeds document this production. Reproducing a shot would also require its original inputs and a matching runtime. No controlled speedup ratio was measured."
+  },
+  "generation": {
+    "studio": "Phasyn Studio v1.2.0",
+    "model": "MiniMax H3",
+    "task": "Ref2VA",
+    "recipe": "dit-ref2va-fp8-pai8",
+    "execution": "Direct invocation of the Studio component providers, with stages grouped across takes.",
+    "hardware": {
+      "gpu": "NVIDIA H200",
+      "gpu_count": 1,
+      "pytorch": "2.14.1+cu130",
+      "cuda_build": "13.0"
+    },
+    "input": {
+      "unique_reference_images": 7,
+      "reference_images_per_run": 1,
+      "reference_image_short_edge_px": 1024,
+      "encoder_max_tokens": 32768
+    },
+    "output": {
+      "width": 1344,
+      "height": 768,
+      "fps": 24,
+      "frames_per_run": 107,
+      "duration_s": 4.458333,
+      "total_source_frames": 1177
+    },
+    "sampling": {
+      "scheduler": "h3_euler",
+      "steps": 8,
+      "completed_updates": 8,
+      "actual_dit_evaluations": 8,
+      "video_shift": 12.0,
+      "audio_shift": 3.0,
+      "shift_definition": "The two shifts control spacing on separate video and audio noise schedules.",
+      "adapter": "alibaba-pai MiniMax-H3 Ref2VA Acc 8Step",
+      "rank": 64,
+      "alpha": 64.0,
+      "scale": 1.0,
+      "merge": "dynamic",
+      "wrapped_layers": 208,
+      "dynamic_chunk_tokens": 4096,
+      "pdd": {
+        "intervals": 32,
+        "block_size": 4,
+        "description": "Parallel Decoding Distillation groups four schedule intervals into one update. Eight transformer evaluations cover the 32 intervals."
+      }
+    },
+    "transformer": {
+      "layers": 50,
+      "profile": "approximate",
+      "weight_quantization": "fp8_e4m3",
+      "excluded_modules": [
+        "adaln_proj"
+      ],
+      "compute_dtype": "native",
+      "bounded_fp8_load": true,
+      "adaln_mode": "fixed",
+      "adaln_host_cache_limit_bytes": 8589934592,
+      "offload_config": {
+        "mode": "block",
+        "resident_layers": 50,
+        "prefetch_depth": 1,
+        "max_pinned_bytes": 25769803776,
+        "after_use": "device"
+      },
+      "precision_note": "FP8 refers to selected weights. The attention implementation also uses BF16. Cache and memory limits describe configuration, not measured GPU usage."
+    },
+    "attention": {
+      "requested": "auto_exact",
+      "dense_backend": "TORCH_SDPA",
+      "sparse_backend": "native_sparse_bf16",
+      "tile_size": 64,
+      "dense_steps": 2,
+      "always_dense_layer_indices": [
+        0
+      ],
+      "dense_calls_per_run": 106,
+      "native_sparse_calls_per_run": 294,
+      "runs_with_sparse_fallback": 0,
+      "count_definition": "Observed layer calls across 50 layers and eight updates per run. Two steps use dense attention throughout. Layer zero stays dense on the other six steps."
+    },
+    "video_vae": {
+      "profile": "exact",
+      "encoder_scope": "encode_only",
+      "decoder_scope": "decode_only",
+      "quality_gated_fast_path": true,
+      "qk_rmsnorm_rope_fusions": 36,
+      "attention": "cuDNN SDPA",
+      "residual_add_fused_into_next_rmsnorm": true,
+      "evidence": "Runtime activation was logged for all three batches. No independent quality comparison was performed."
+    },
+    "source_video": {
+      "encoder": "cpu_ffmpeg",
+      "codec": "h264",
+      "pixel_format": "yuv420p",
+      "color_space": "bt709",
+      "color_range": "tv",
+      "quality_setting": 12
+    },
+    "source_audio": {
+      "container": "WAV",
+      "sample_format": "f32le",
+      "channels": 2,
+      "sample_rate_hz": 32000,
+      "samples_per_channel": 142400,
+      "duration_s": 4.45
+    }
+  },
+  "edit": {
+    "shots": [
+      {
+        "run_id": "R09",
+        "shot": "bell",
+        "source_in": 0,
+        "source_out_exclusive": 50,
+        "timeline_in": 0,
+        "frames_used": 50,
+        "timeline_out_exclusive": 50,
+        "duration_s": 2.083333,
+        "audio": {
+          "gain_db": 8,
+          "source_in_sample": 0,
+          "source_out_sample_exclusive": 118000,
+          "timeline_in_sample": 0,
+          "fade_in_samples": 1350,
+          "fade_out_samples": 20100
+        }
+      },
+      {
+        "run_id": "R01",
+        "shot": "train",
+        "source_in": 0,
+        "source_out_exclusive": 96,
+        "timeline_in": 50,
+        "frames_used": 96,
+        "timeline_out_exclusive": 146,
+        "duration_s": 4.0,
+        "audio": {
+          "gain_db": 5,
+          "source_in_sample": 0,
+          "source_out_sample_exclusive": 210000,
+          "timeline_in_sample": 100000,
+          "fade_in_samples": 1350,
+          "fade_out_samples": 20100
+        }
+      },
+      {
+        "run_id": "R08",
+        "shot": "wake",
+        "source_in": 0,
+        "source_out_exclusive": 63,
+        "timeline_in": 146,
+        "frames_used": 63,
+        "timeline_out_exclusive": 209,
+        "duration_s": 2.625,
+        "audio": {
+          "gain_db": 12,
+          "source_in_sample": 0,
+          "source_out_sample_exclusive": 144000,
+          "timeline_in_sample": 292000,
+          "fade_in_samples": 1350,
+          "fade_out_samples": 20100
+        }
+      },
+      {
+        "run_id": "R02",
+        "shot": "window",
+        "source_in": 0,
+        "source_out_exclusive": 92,
+        "timeline_in": 209,
+        "frames_used": 92,
+        "timeline_out_exclusive": 301,
+        "duration_s": 3.833333,
+        "audio": {
+          "gain_db": 19,
+          "source_in_sample": 0,
+          "source_out_sample_exclusive": 202000,
+          "timeline_in_sample": 418000,
+          "fade_in_samples": 1350,
+          "fade_out_samples": 20100
+        }
+      },
+      {
+        "run_id": "R11",
+        "shot": "dance",
+        "source_in": 52,
+        "source_out_exclusive": 106,
+        "timeline_in": 301,
+        "frames_used": 54,
+        "timeline_out_exclusive": 355,
+        "duration_s": 2.25,
+        "audio": {
+          "gain_db": 17,
+          "source_in_sample": 97900,
+          "source_out_sample_exclusive": 213600,
+          "timeline_in_sample": 595900,
+          "fade_in_samples": 7450,
+          "fade_out_samples": 3950
+        }
+      },
+      {
+        "run_id": "R04",
+        "shot": "flight",
+        "source_in": 0,
+        "source_out_exclusive": 90,
+        "timeline_in": 355,
+        "frames_used": 90,
+        "timeline_out_exclusive": 445,
+        "duration_s": 3.75,
+        "audio": {
+          "gain_db": 9,
+          "source_in_sample": 0,
+          "source_out_sample_exclusive": 198000,
+          "timeline_in_sample": 710000,
+          "fade_in_samples": 1350,
+          "fade_out_samples": 20100
+        }
+      },
+      {
+        "run_id": "R05",
+        "shot": "aurora",
+        "source_in": 0,
+        "source_out_exclusive": 107,
+        "timeline_in": 445,
+        "frames_used": 107,
+        "timeline_out_exclusive": 552,
+        "duration_s": 4.458333,
+        "audio": {
+          "gain_db": 22,
+          "source_in_sample": 0,
+          "source_out_sample_exclusive": 213600,
+          "timeline_in_sample": 890000,
+          "fade_in_samples": 1350,
+          "fade_out_samples": 27500
+        }
+      }
+    ],
+    "frames": 552,
+    "fps": 24,
+    "duration_s": 23,
+    "picture": "Seven contiguous cuts at native resolution and frame rate. No generated in-between frames.",
+    "mix": {
+      "source": "Original H3 sound from the seven selected takes. No added music.",
+      "channels": 2,
+      "sample_rate_hz": 48000,
+      "samples_per_frame": 2000,
+      "samples_per_channel": 1104000,
+      "timing": "Shot audio indices refer to resampled audio at 48000 Hz. Fades and overlapping tails can extend past the corresponding picture cuts.",
+      "auto_normalization": false,
+      "limiter_linear_ceiling": 0.83,
+      "master_gain_db": 0,
+      "final_length": "The mix is padded and trimmed to the exact picture duration."
+    }
+  },
+  "export": {
+    "provider": "media.concat",
+    "device": "CPU",
+    "timeline_version": 2,
+    "container": "MP4",
+    "video": {
+      "encoder": "libx264",
+      "codec": "h264",
+      "profile": "High",
+      "crf": 13,
+      "preset": "veryfast",
+      "pixel_format": "yuv420p",
+      "color_space": "bt709",
+      "color_range": "tv",
+      "width": 1344,
+      "height": 768,
+      "fps": 24
+    },
+    "audio": {
+      "codec": "AAC-LC",
+      "target_bitrate_bps": 224000,
+      "sample_rate_hz": 48000,
+      "channels": 2,
+      "output_lufs": -22.64,
+      "output_true_peak_dbtp": -4.82
+    },
+    "provider_s": 4.494993,
+    "including_setup_s": 4.704736,
+    "including_setup_and_verification_s": 7.599602,
+    "provider_fps": 122.803306,
+    "provider_realtime_factor": 5.116804,
+    "measurement": "One export of the completed edit using a prepared audio mix. These three timings are nested. All exclude source generation and prior mixing."
+  },
+  "qa": {
+    "delivery_decode": {
+      "files": 20,
+      "frames": 5657,
+      "passed": true,
+      "film_files": 1,
+      "film_frames": 552,
+      "shot_files": 14,
+      "shot_frames": 1104,
+      "screen_recordings": 5,
+      "screen_recording_frames": 4001
+    },
+    "shot_renditions": {
+      "native_resolution": [
+        1344,
+        768
+      ],
+      "web_resolution": [
+        1280,
+        732
+      ],
+      "native_video_streams_matching_cuts": 7,
+      "fps": 24
+    },
+    "screen_recordings": {
+      "width": 1920,
+      "height": 1080,
+      "fps": 60,
+      "audio": false
+    },
+    "local_film_playback": {
+      "browser": "Chrome",
+      "duration_s": 23,
+      "rate": 1,
+      "muted": false,
+      "frames_reported": 552,
+      "dropped_frames": 0,
+      "observations": 1
+    },
+    "scope": "The frame total counts both shot renditions, the film and the screen recordings. The playback observation applies to a single local run."
+  }
+}

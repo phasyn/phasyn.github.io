@@ -60,6 +60,11 @@
   transform-origin: left center;
 }
 
+/* Keep the 7:4 opening shot intact and soften its edges on wider displays. */
+.home-opening-shot {
+  mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
+}
+
 /* Hero: full-bleed media sits under a scrim that keeps the type at AA on any frame. */
 .home-hero-scrim {
   background:

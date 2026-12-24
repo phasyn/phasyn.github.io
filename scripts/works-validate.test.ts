@@ -43,8 +43,22 @@ test('rejects a master whose decoded frame count differs from the JSON', () => {
   const work: ValidatedWork = valid().value;
   const result = checkMaster(work, { width: 2560, height: 1472, frames: 241, fps: 24, hasAudio: true });
   expect(result.ok).toBe(false);
-  const ok = checkMaster(work, { width: 1472, height: 2560, frames: 245, fps: 24, hasAudio: true });
-  expect(ok.ok && ok.value.orientation).toBe('portrait');
+});
+
+test.each([
+  { width: 1344, height: 768, orientation: 'landscape' },
+  { width: 768, height: 1344, orientation: 'portrait' },
+  { width: 1280, height: 736, orientation: 'landscape' },
+  { width: 1472, height: 2560, orientation: 'portrait' },
+])('accepts a $width×$height master', ({ width, height, orientation }) => {
+  const result = checkMaster(valid().value, { width, height, frames: 245, fps: 24, hasAudio: true });
+  expect(result.ok && result.value.orientation).toBe(orientation);
+});
+
+test('rejects unsupported aspect ratios and sources smaller than the web rendition', () => {
+  const media = { frames: 245, fps: 24, hasAudio: true };
+  expect(checkMaster(valid().value, { ...media, width: 1920, height: 1080 }).ok).toBe(false);
+  expect(checkMaster(valid().value, { ...media, width: 1120, height: 640 }).ok).toBe(false);
 });
 
 test('rejects a failed or missing basecheck', () => {

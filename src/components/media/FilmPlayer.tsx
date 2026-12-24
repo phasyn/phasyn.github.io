@@ -12,7 +12,7 @@ import {
 import { cn } from '../../lib/cn.ts';
 import { useInView, usePageVisible, useReducedMotion } from '../../lib/hooks.ts';
 import { mediaUrl } from '../../lib/media.ts';
-import { useSaveData } from '../../lib/works.ts';
+import { formatLength, useSaveData } from '../../lib/works.ts';
 import { useLocale, type Copy } from '../../i18n/locale.tsx';
 import { HTML_LANG } from '../../site/config.ts';
 import { AiBadge, type AiBadgeVariant } from '../ui/AiBadge.tsx';
@@ -80,7 +80,7 @@ const UI: Copy<PlayerCopy> = {
 export interface FilmPlayerHandle {
   /** Move playback to `seconds` without changing play or pause. */
   seek: (seconds: number) => void;
-  /** Start playback with sound from `seconds`, activating the player like its play button. No-op when the media failed. */
+  /** Start playback from `seconds`, activating the player like its play button. No-op when the media failed. */
   playFrom: (seconds: number) => void;
 }
 
@@ -96,12 +96,11 @@ export interface FilmPlayerProps {
   posterSet?: { srcSet: string; sizes: string };
   /** Accessible name of the video. */
   title: string;
-  /** Loop silently while on screen (never with reduced motion); click unmutes and restarts. */
+  /** Loop silently while on screen (never with reduced motion). Activation restarts playback. */
   ambient?: boolean;
-  /**
-   * Visible text under the big play button (e.g. "Play with sound"), for films whose muted preview should say plainly
-   * that pressing it starts over with sound. Also the button's accessible name.
-   */
+  /** Recordings without audio stay muted and leave other players' sound alone. */
+  silent?: boolean;
+  /** Visible text under the play button and its accessible name. */
   startLabel?: string;
   /**
    * Site-relative WebVTT file per locale (e.g. `/captions/tour/01-text-image-video.en.vtt`). Rendered as brand-styled
@@ -131,17 +130,10 @@ export interface FilmPlayerProps {
   onCues?: (cues: Cue[]) => void;
 }
 
-function formatTime(seconds: number): string {
-  if (!Number.isFinite(seconds)) return '0:00';
-  const m = Math.floor(seconds / 60);
-  const s = Math.floor(seconds % 60);
-  return `${String(m)}:${String(s).padStart(2, '0')}`;
-}
-
 /** iPhone Safari has no element full screen, only the video's native one. */
 type WebKitVideo = HTMLVideoElement & { webkitEnterFullscreen?: () => void };
 
-/** One film with sound at a time: a player that starts playback (not an ambient loop) pauses the one before it. */
+/** Only sound-enabled players claim playback when activated. */
 let playingWithSound: HTMLVideoElement | null = null;
 
 function claimPlayback(video: HTMLVideoElement) {
@@ -163,6 +155,7 @@ export function FilmPlayer({
   posterSet,
   title,
   ambient = false,
+  silent = false,
   startLabel,
   captions,
   className,
@@ -186,7 +179,8 @@ export function FilmPlayer({
   const [activated, setActivated] = useState(false);
   const [playing, setPlaying] = useState(false);
   const [presentedUrl, setPresentedUrl] = useState<string | null>(null);
-  const [muted, setMuted] = useState(ambient);
+  const [audioMuted, setAudioMuted] = useState(ambient);
+  const muted = silent || audioMuted;
   const [time, setTime] = useState(0);
   const [duration, setDuration] = useState(0);
   const [failed, setFailed] = useState(false);
@@ -302,17 +296,17 @@ export function FilmPlayer({
     if (job.play) void video.play().catch(() => {});
   }, [near]);
 
-  /** Activate with sound and play from `from` (the play button, `playFrom`). */
+  /** Activate and play from `from` (the play button, `playFrom`). */
   const start = useCallback(
     (from: number) => {
       const video = videoRef.current;
       if (!video || preparing) return;
       if (!activated) {
         // Unmuting a running preview does not fire another play event.
-        if (!video.paused) claimPlayback(video);
+        if (!silent && !video.paused) claimPlayback(video);
         setActivated(true);
-        video.muted = false;
-        setMuted(false);
+        video.muted = silent;
+        setAudioMuted(false);
       }
       if (!near) {
         pendingRef.current = { from, play: true };
@@ -322,7 +316,7 @@ export function FilmPlayer({
       video.currentTime = from;
       void video.play().catch(() => {});
     },
-    [activated, preparing, near],
+    [activated, preparing, near, silent],
   );
 
   const toggle = useCallback(() => {
@@ -373,7 +367,7 @@ export function FilmPlayer({
       return;
     }
     video.muted = !video.muted;
-    setMuted(video.muted);
+    setAudioMuted(video.muted);
   };
 
   const toggleFullscreen = () => {
@@ -395,7 +389,7 @@ export function FilmPlayer({
     if (key === ' ' || key === 'k') toggle();
     else if (key === 'arrowright') seekBy(5);
     else if (key === 'arrowleft') seekBy(-5);
-    else if (key === 'm') toggleMute();
+    else if (key === 'm' && !silent) toggleMute();
     else if (key === 'f') toggleFullscreen();
     else return;
     event.preventDefault();
@@ -451,7 +445,7 @@ export function FilmPlayer({
         aria-label={title}
         onPlay={(event) => {
           setPlaying(true);
-          if (!ambientActive) claimPlayback(event.currentTarget);
+          if (!silent && !ambientActive) claimPlayback(event.currentTarget);
         }}
         onPlaying={() => {
           setPresentedUrl(url);
@@ -530,23 +524,17 @@ export function FilmPlayer({
         <button
           type="button"
           onClick={toggle}
-          className="absolute inset-0 grid place-items-center bg-[radial-gradient(closest-side,rgb(2_4_9_/_0.0),rgb(2_4_9_/_0.35))] focus-visible:outline-offset-[-6px]"
+          className="absolute inset-0 flex items-end bg-gradient-to-t from-canvas/35 to-transparent to-40% p-4 focus-visible:outline-offset-[-6px]"
           aria-label={`${startLabel ?? ui.play}: ${title}`}
           title={`${startLabel ?? ui.play}${ui.keys.play}`}
         >
-          <span className={cn('grid justify-items-center gap-3', startLabel && 'max-md:translate-y-3 max-md:gap-2')}>
-            <span
-              className={cn(
-                'pressable grid size-20 place-items-center rounded-full bg-brand-gradient text-on-accent shadow-glow transition-transform group-hover:scale-105 md:size-24',
-                // With the label under it, a smaller button keeps both clear of the badge in narrow players.
-                startLabel && 'max-md:size-14',
-              )}
-            >
-              <Play className={cn('ml-1 size-8 fill-current md:size-9', startLabel && 'max-md:size-6')} aria-hidden />
+          <span className="flex items-center gap-2">
+            <span className="pressable grid size-12 place-items-center rounded-full bg-brand-gradient text-on-accent shadow-glow transition-transform group-hover:scale-105">
+              <Play className="ml-0.5 size-5 fill-current" aria-hidden />
             </span>
             {startLabel ? (
               <span className="material-hud inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-caption font-semibold text-fg shadow-popover max-md:px-3 max-md:py-1">
-                <Volume2 className="size-4 text-brand-cyan" aria-hidden />
+                {silent ? null : <Volume2 className="size-4 text-brand-cyan" aria-hidden />}
                 {startLabel}
               </span>
             ) : null}
@@ -566,7 +554,7 @@ export function FilmPlayer({
             {playing ? <Pause className="size-4" aria-hidden /> : <Play className="size-4" aria-hidden />}
           </button>
           <span className="machine shrink-0 text-caption text-fg tabular-nums">
-            {formatTime(time)} / {formatTime(duration)}
+            {formatLength(time)} / {formatLength(duration)}
           </span>
           <input
             type="range"
@@ -575,7 +563,7 @@ export function FilmPlayer({
             step={0.1}
             value={time}
             aria-label={ui.seek}
-            aria-valuetext={`${formatTime(time)} / ${formatTime(duration)}`}
+            aria-valuetext={`${formatLength(time)} / ${formatLength(duration)}`}
             title={`${ui.seek}${ui.keys.seek}`}
             onChange={(event) => {
               const video = videoRef.current;
@@ -584,15 +572,17 @@ export function FilmPlayer({
             className="film-range min-w-0 flex-1"
             style={{ '--film-progress': `${String(progress * 100)}%` }}
           />
-          <button
-            type="button"
-            onClick={toggleMute}
-            className={CONTROL}
-            aria-label={muteLabel}
-            title={`${muteLabel}${ui.keys.mute}`}
-          >
-            {muted ? <VolumeX className="size-4" aria-hidden /> : <Volume2 className="size-4" aria-hidden />}
-          </button>
+          {silent ? null : (
+            <button
+              type="button"
+              onClick={toggleMute}
+              className={CONTROL}
+              aria-label={muteLabel}
+              title={`${muteLabel}${ui.keys.mute}`}
+            >
+              {muted ? <VolumeX className="size-4" aria-hidden /> : <Volume2 className="size-4" aria-hidden />}
+            </button>
+          )}
           <button
             type="button"
             onClick={toggleFullscreen}

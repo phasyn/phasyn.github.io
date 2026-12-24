@@ -1,20 +1,16 @@
 import { FilmPlayer } from '../../components/media/FilmPlayer.tsx';
 import type { TourVideo as TourVideoAsset } from '../../lib/assets.ts';
 import { useSaveData } from '../../lib/works.ts';
+import type { TourCopy } from './copy.ts';
 
 interface TourVideoProps {
   video: TourVideoAsset;
   /** What the recording shows (also the video's accessible name). */
   caption: string;
-  ui: { note: string; playWithSound: string };
+  ui: TourCopy['video'];
 }
 
-/**
- * One screen recording of the real app, with its instrumental music, in the site's film player: the responsive poster
- * paints first; while on screen the recording loops muted as a preview (not under reduced motion or Save-Data). The big
- * "play with sound" button starts it over from the beginning with sound and brings up play/pause, the seek bar with the
- * time, mute and full screen (keyboard: Space/K, ← →, M, F). Only one film plays with sound at a time across the page.
- */
+/** Silent Studio recording. Play restarts the preview and reveals the transport controls. */
 export function TourVideo({ video, caption, ui }: TourVideoProps) {
   const saveData = useSaveData();
   const { poster } = video;
@@ -27,8 +23,9 @@ export function TourVideo({ video, caption, ui }: TourVideoProps) {
         title={caption}
         aspect={`${String(poster.width)} / ${String(poster.height)}`}
         ambient={!saveData}
-        startLabel={ui.playWithSound}
-        badge="screen"
+        silent
+        startLabel={ui.playFromStart}
+        badge="screenH3"
         className="rounded-xl border border-line shadow-edge"
       />
       <figcaption className="mt-3 grid gap-1">

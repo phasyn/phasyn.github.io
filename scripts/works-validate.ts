@@ -175,7 +175,9 @@ export interface MasterFacts {
   seconds: number;
 }
 
-/** The master must match its JSON: same frame count, 24 fps-class rate, a 1280×736-shaped frame, and sound. */
+const MASTER_ASPECTS = [1344 / 768, 1280 / 736];
+
+/** Match the frame count, 24 fps, an H3 aspect ratio in either orientation, and sound. */
 export function checkMaster(work: ValidatedWork, probe: MasterProbe): Result<MasterFacts> {
   const fail = (reason: string): Result<MasterFacts> => ({ ok: false, reason });
   if (!positiveInt(probe.width) || !positiveInt(probe.height)) return fail('cannot read the video size');
@@ -185,8 +187,8 @@ export function checkMaster(work: ValidatedWork, probe: MasterProbe): Result<Mas
   const landscape = probe.width > probe.height;
   const long = Math.max(probe.width, probe.height);
   const short = Math.min(probe.width, probe.height);
-  if (Math.abs(long / short - 1280 / 736) > 0.01)
-    return fail(`${String(probe.width)}×${String(probe.height)} is not 1280×736-shaped`);
+  if (!MASTER_ASPECTS.some((aspect) => Math.abs(long / short - aspect) <= 0.01))
+    return fail(`${String(probe.width)}×${String(probe.height)} must match the aspect ratio of 1344×768 or 1280×736`);
   if (long < 1280) return fail(`${String(probe.width)}×${String(probe.height)} is smaller than the web copy`);
   if (!probe.hasAudio) return fail('the master has no sound');
   const seconds = Math.round((probe.frames / probe.fps) * 100) / 100;

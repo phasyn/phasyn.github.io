@@ -1,13 +1,13 @@
 import { Clock } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { cn } from '../../lib/cn.ts';
-import { formatLength, useWorkSource, workBadge, type WallEntry } from '../../lib/works.ts';
+import { formatLength, useWorkSource, workAspect, type WallEntry } from '../../lib/works.ts';
 import { useLocale } from '../../i18n/locale.tsx';
 import { WORKS_COPY } from '../../i18n/works.ts';
 import type { Work, WorkOrientation } from '../../site/works.ts';
 import { FilmPlayer } from './FilmPlayer.tsx';
 
-const ASPECT: Record<WorkOrientation, string> = { landscape: '1280 / 736', portrait: '736 / 1280' };
+const SLATE_ASPECT: Record<WorkOrientation, string> = { landscape: '1344 / 768', portrait: '768 / 1344' };
 
 interface WorkCardProps {
   entry: WallEntry;
@@ -69,8 +69,8 @@ function RealCard({
         poster={work.media.poster.src}
         posterSet={{ srcSet: work.media.poster.srcSet, sizes }}
         title={copy.videoLabel(title)}
-        aspect={ASPECT[work.orientation]}
-        badge={workBadge(work)}
+        aspect={workAspect(work)}
+        badge="h3"
         className="rounded-xl shadow-none"
       />
       <figcaption className="grid gap-2 px-1.5 pb-1.5">
@@ -126,7 +126,7 @@ function SlateCard({
     <CardShell className={className}>
       <div
         className="relative grid place-items-center overflow-hidden rounded-xl border border-line-subtle bg-[radial-gradient(70%_80%_at_30%_20%,rgb(62_137_255_/_0.16),transparent_70%),radial-gradient(60%_70%_at_80%_90%,rgb(171_123_255_/_0.14),transparent_70%)] bg-sunken"
-        style={{ aspectRatio: ASPECT[orientation] }}
+        style={{ aspectRatio: SLATE_ASPECT[orientation] }}
       >
         <span className="material-hud inline-flex min-h-8 items-center gap-2 rounded-full px-3 text-caption font-medium text-fg-secondary">
           <Clock aria-hidden className="size-3.5 text-warning" />

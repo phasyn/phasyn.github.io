@@ -3,232 +3,232 @@ import type { Work } from './works.ts';
 
 export const WORKS: readonly Work[] = [
   {
-    "slug": "summer-chime",
+    "slug": "night-bell",
     "title": {
-      "zh-hant": "金魚風鈴",
-      "ja": "金魚の風鈴",
-      "en": "Wind Bells"
+      "zh-hant": "月台鐘聲",
+      "ja": "ホームの鐘",
+      "en": "Platform Bell"
     },
     "jaFallback": false,
     "category": "daily",
     "orientation": "landscape",
-    "seconds": 2.5,
+    "seconds": 2.08,
     "fps": 24,
-    "width": 2560,
-    "height": 1472,
+    "width": 1344,
+    "height": 768,
     "features": [
-      "animation",
+      "steps8",
       "characterRef",
-      "postSound"
+      "oneTake",
+      "sound"
     ],
-    "run": "1b5d61bc",
-    "seed": 787957,
+    "seed": 134491,
     "media": {
-      "web": "works/summer-chime.web.mp4",
-      "hd": "works/summer-chime.hd.mp4",
+      "web": "works/night-bell.web.mp4",
+      "hd": "works/night-bell.hd.mp4",
       "poster": {
-        "src": "/images/works/summer-chime-poster-1920.webp",
-        "srcSet": "/images/works/summer-chime-poster-1920.webp 1920w, /images/works/summer-chime-poster-1280.webp 1280w, /images/works/summer-chime-poster-640.webp 640w",
-        "width": 1920,
-        "height": 1104
+        "src": "/images/works/night-bell-poster-1344.webp",
+        "srcSet": "/images/works/night-bell-poster-1344.webp 1344w, /images/works/night-bell-poster-1280.webp 1280w, /images/works/night-bell-poster-640.webp 640w",
+        "width": 1344,
+        "height": 768
       }
     },
     "featured": 1
   },
   {
-    "slug": "summer-invitation",
+    "slug": "night-train",
     "title": {
-      "zh-hant": "回眸",
-      "ja": "振り返って",
-      "en": "The Invitation"
+      "zh-hant": "夜車進站",
+      "ja": "夜行列車",
+      "en": "The Last Train"
     },
     "jaFallback": false,
     "category": "daily",
     "orientation": "landscape",
-    "seconds": 1.5,
+    "seconds": 4,
     "fps": 24,
-    "width": 2560,
-    "height": 1472,
+    "width": 1344,
+    "height": 768,
     "features": [
-      "animation",
+      "steps8",
       "characterRef",
-      "postSound"
+      "oneTake",
+      "sound"
     ],
-    "run": "6c3b8bcc",
-    "seed": 785637,
+    "seed": 35771,
     "media": {
-      "web": "works/summer-invitation.web.mp4",
-      "hd": "works/summer-invitation.hd.mp4",
+      "web": "works/night-train.web.mp4",
+      "hd": "works/night-train.hd.mp4",
       "poster": {
-        "src": "/images/works/summer-invitation-poster-1920.webp",
-        "srcSet": "/images/works/summer-invitation-poster-1920.webp 1920w, /images/works/summer-invitation-poster-1280.webp 1280w, /images/works/summer-invitation-poster-640.webp 640w",
-        "width": 1920,
-        "height": 1104
+        "src": "/images/works/night-train-poster-1344.webp",
+        "srcSet": "/images/works/night-train-poster-1344.webp 1344w, /images/works/night-train-poster-1280.webp 1280w, /images/works/night-train-poster-640.webp 640w",
+        "width": 1344,
+        "height": 768
       }
     },
     "featured": 2
   },
   {
-    "slug": "summer-drum",
+    "slug": "night-wake",
     "title": {
-      "zh-hant": "第一聲鼓",
-      "ja": "最初の一打",
-      "en": "The First Beat"
+      "zh-hant": "車廂初醒",
+      "ja": "目覚めの鈴",
+      "en": "A Silver Chime"
     },
     "jaFallback": false,
     "category": "daily",
     "orientation": "landscape",
-    "seconds": 2.13,
+    "seconds": 2.63,
     "fps": 24,
-    "width": 2560,
-    "height": 1472,
+    "width": 1344,
+    "height": 768,
     "features": [
-      "animation",
+      "steps8",
       "characterRef",
-      "postSound"
+      "oneTake",
+      "sound"
     ],
-    "run": "f226e2ac",
-    "seed": 784266,
+    "seed": 37028,
     "media": {
-      "web": "works/summer-drum.web.mp4",
-      "hd": "works/summer-drum.hd.mp4",
+      "web": "works/night-wake.web.mp4",
+      "hd": "works/night-wake.hd.mp4",
       "poster": {
-        "src": "/images/works/summer-drum-poster-1920.webp",
-        "srcSet": "/images/works/summer-drum-poster-1920.webp 1920w, /images/works/summer-drum-poster-1280.webp 1280w, /images/works/summer-drum-poster-640.webp 640w",
-        "width": 1920,
-        "height": 1104
+        "src": "/images/works/night-wake-poster-1344.webp",
+        "srcSet": "/images/works/night-wake-poster-1344.webp 1344w, /images/works/night-wake-poster-1280.webp 1280w, /images/works/night-wake-poster-640.webp 640w",
+        "width": 1344,
+        "height": 768
       }
     },
     "featured": 3
   },
   {
-    "slug": "summer-dream",
+    "slug": "night-window",
     "title": {
-      "zh-hant": "睡意全消",
-      "ja": "目が覚めた",
-      "en": "Wide Awake"
+      "zh-hant": "窗外的光",
+      "ja": "窓の向こう",
+      "en": "Window Light"
     },
     "jaFallback": false,
-    "category": "fantasy",
+    "category": "daily",
     "orientation": "landscape",
-    "seconds": 2.38,
+    "seconds": 3.83,
     "fps": 24,
-    "width": 2560,
-    "height": 1472,
+    "width": 1344,
+    "height": 768,
     "features": [
-      "animation",
+      "steps8",
       "characterRef",
-      "postSound"
+      "oneTake",
+      "sound"
     ],
-    "run": "7de84465",
-    "seed": 788782,
+    "seed": 36190,
     "media": {
-      "web": "works/summer-dream.web.mp4",
-      "hd": "works/summer-dream.hd.mp4",
+      "web": "works/night-window.web.mp4",
+      "hd": "works/night-window.hd.mp4",
       "poster": {
-        "src": "/images/works/summer-dream-poster-1920.webp",
-        "srcSet": "/images/works/summer-dream-poster-1920.webp 1920w, /images/works/summer-dream-poster-1280.webp 1280w, /images/works/summer-dream-poster-640.webp 640w",
-        "width": 1920,
-        "height": 1104
+        "src": "/images/works/night-window-poster-1344.webp",
+        "srcSet": "/images/works/night-window-poster-1344.webp 1344w, /images/works/night-window-poster-1280.webp 1280w, /images/works/night-window-poster-640.webp 640w",
+        "width": 1344,
+        "height": 768
       }
     },
     "featured": 4
   },
   {
-    "slug": "summer-dance",
+    "slug": "night-dance",
     "title": {
-      "zh-hant": "流袖之舞",
-      "ja": "袖の舞",
-      "en": "Ribbon Dance"
+      "zh-hant": "雪舞收勢",
+      "ja": "雪の舞の余韻",
+      "en": "The Last Step"
     },
     "jaFallback": false,
     "category": "fantasy",
     "orientation": "landscape",
-    "seconds": 2.54,
+    "seconds": 2.25,
     "fps": 24,
-    "width": 2560,
-    "height": 1472,
+    "width": 1344,
+    "height": 768,
     "features": [
-      "animation",
+      "steps8",
       "characterRef",
-      "postSound"
+      "oneTake",
+      "sound"
     ],
-    "run": "ef0703e1",
-    "seed": 785699,
+    "seed": 69340,
     "media": {
-      "web": "works/summer-dance.web.mp4",
-      "hd": "works/summer-dance.hd.mp4",
+      "web": "works/night-dance.web.mp4",
+      "hd": "works/night-dance.hd.mp4",
       "poster": {
-        "src": "/images/works/summer-dance-poster-1920.webp",
-        "srcSet": "/images/works/summer-dance-poster-1920.webp 1920w, /images/works/summer-dance-poster-1280.webp 1280w, /images/works/summer-dance-poster-640.webp 640w",
-        "width": 1920,
-        "height": 1104
+        "src": "/images/works/night-dance-poster-1344.webp",
+        "srcSet": "/images/works/night-dance-poster-1344.webp 1344w, /images/works/night-dance-poster-1280.webp 1280w, /images/works/night-dance-poster-640.webp 640w",
+        "width": 1344,
+        "height": 768
       }
     },
     "featured": 5
   },
   {
-    "slug": "summer-flight",
+    "slug": "night-flight",
     "title": {
-      "zh-hant": "飛越河岸",
-      "ja": "川を越えて",
-      "en": "Above the River"
+      "zh-hant": "越過山脊",
+      "ja": "尾根を越えて",
+      "en": "Over the Ridge"
     },
     "jaFallback": false,
     "category": "fantasy",
     "orientation": "landscape",
-    "seconds": 1.96,
+    "seconds": 3.75,
     "fps": 24,
-    "width": 2560,
-    "height": 1472,
+    "width": 1344,
+    "height": 768,
     "features": [
-      "animation",
+      "steps8",
       "characterRef",
-      "postSound"
+      "oneTake",
+      "sound"
     ],
-    "run": "3c5f3a18",
-    "seed": 788999,
+    "seed": 37447,
     "media": {
-      "web": "works/summer-flight.web.mp4",
-      "hd": "works/summer-flight.hd.mp4",
+      "web": "works/night-flight.web.mp4",
+      "hd": "works/night-flight.hd.mp4",
       "poster": {
-        "src": "/images/works/summer-flight-poster-1920.webp",
-        "srcSet": "/images/works/summer-flight-poster-1920.webp 1920w, /images/works/summer-flight-poster-1280.webp 1280w, /images/works/summer-flight-poster-640.webp 640w",
-        "width": 1920,
-        "height": 1104
+        "src": "/images/works/night-flight-poster-1344.webp",
+        "srcSet": "/images/works/night-flight-poster-1344.webp 1344w, /images/works/night-flight-poster-1280.webp 1280w, /images/works/night-flight-poster-640.webp 640w",
+        "width": 1344,
+        "height": 768
       }
     },
     "featured": 6
   },
   {
-    "slug": "summer-bloom",
+    "slug": "night-aurora",
     "title": {
-      "zh-hant": "花火綻放",
-      "ja": "花ひらく",
-      "en": "Bloom"
+      "zh-hant": "極光彼端",
+      "ja": "オーロラの下で",
+      "en": "Under the Aurora"
     },
     "jaFallback": false,
     "category": "fantasy",
     "orientation": "landscape",
-    "seconds": 2.71,
+    "seconds": 4.46,
     "fps": 24,
-    "width": 2560,
-    "height": 1472,
+    "width": 1344,
+    "height": 768,
     "features": [
-      "animation",
+      "steps8",
       "characterRef",
-      "postSound"
+      "oneTake",
+      "sound"
     ],
-    "run": "6e1de29d",
-    "seed": 785823,
+    "seed": 38285,
     "media": {
-      "web": "works/summer-bloom.web.mp4",
-      "hd": "works/summer-bloom.hd.mp4",
+      "web": "works/night-aurora.web.mp4",
+      "hd": "works/night-aurora.hd.mp4",
       "poster": {
-        "src": "/images/works/summer-bloom-poster-1920.webp",
-        "srcSet": "/images/works/summer-bloom-poster-1920.webp 1920w, /images/works/summer-bloom-poster-1280.webp 1280w, /images/works/summer-bloom-poster-640.webp 640w",
-        "width": 1920,
-        "height": 1104
+        "src": "/images/works/night-aurora-poster-1344.webp",
+        "srcSet": "/images/works/night-aurora-poster-1344.webp 1344w, /images/works/night-aurora-poster-1280.webp 1280w, /images/works/night-aurora-poster-640.webp 640w",
+        "width": 1344,
+        "height": 768
       }
     },
     "featured": 7

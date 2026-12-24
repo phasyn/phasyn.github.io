@@ -9,7 +9,7 @@
 //                                                  landscape or portrait, read from the size (src/lib/assets.ts `portrait`)
 //   public/images/tour/<key>-poster.webp + <key>-poster-960.webp
 //                                                  posters of the Tour screen recordings (both required); the recording
-//                                                  itself, tour/summer-<key>.mp4, is large media served from the media base
+//                                                  itself, tour/night-<key>.mp4, is large media served from the media base
 //                                                  (public/media during review, VITE_MEDIA_BASE in production), like works
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
@@ -25,6 +25,7 @@ export interface ArtAsset extends AssetSize {
 }
 
 export interface SiteAssets {
+  nightSignal: boolean;
   ui: Record<string, AssetSize>;
   art: Record<string, ArtAsset>;
   /** Tour screen recordings whose posters are in public/images/tour, with the 1920-wide poster's size. */
@@ -87,5 +88,15 @@ export function scanSiteAssets(publicDir: string): SiteAssets {
     const size = sizeOf(join(tourDir, name));
     if (size) tour[key] = size;
   }
-  return { ui, art, tour };
+  const nightSignal = [
+    'images/home/film-poster.webp',
+    'images/home/night-aurora.webp',
+    'media/films/night-signal.mp4',
+    ...['bell', 'train', 'wake', 'window', 'dance', 'flight', 'aurora'].flatMap((id) => [
+      ...[640, 1280, 1344].map((size) => `images/works/night-${id}-poster-${String(size)}.webp`),
+      `media/works/night-${id}.hd.mp4`,
+      `media/works/night-${id}.web.mp4`,
+    ]),
+  ].every((file) => existsSync(join(publicDir, file)));
+  return { ui, art, tour, nightSignal };
 }

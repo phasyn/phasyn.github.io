@@ -13,7 +13,7 @@ import { useCopy, useLocale } from '../../i18n/locale.tsx';
 import { WORKS_COPY } from '../../i18n/works.ts';
 import type { ArtImage } from '../../lib/assets.ts';
 import { cn } from '../../lib/cn.ts';
-import { useSaveData, useWorkSource, workBadge } from '../../lib/works.ts';
+import { useSaveData, useWorkSource, workAspect } from '../../lib/works.ts';
 import { artSources } from '../../site/art.ts';
 import { LINKS, pagePath } from '../../site/config.ts';
 import type { Work } from '../../site/works.ts';
@@ -48,9 +48,9 @@ function WorkStage({ work, label }: { work: Work; label: string }) {
           poster={work.media.poster.src}
           posterSet={{ srcSet: work.media.poster.srcSet, sizes: 'min(100vw, 68rem)' }}
           title={WORKS_COPY[locale].videoLabel(work.title[locale])}
-          aspect="1280 / 736"
+          aspect={workAspect(work)}
           ambient={!saveData}
-          badge={workBadge(work)}
+          badge="h3"
           className="rounded-xl"
         />
       </HudFrame>
@@ -306,7 +306,7 @@ export function CtaScene() {
 }
 
 // Chapter starts are frame numbers on the shared 24 fps edit.
-const CHAPTERS = [0, 96, 204, 265, 312] as const;
+const CHAPTERS = [0, 146, 301, 355, 445] as const;
 
 export function FilmScene() {
   const t = useCopy(HOME).film;
@@ -315,21 +315,20 @@ export function FilmScene() {
   return (
     <section id="film" aria-label={t.videoTitle} className="home-scene relative">
       <figure className="site-container reveal relative mx-auto grid w-full max-w-[60rem] gap-3">
-        <HudFrame label="BEFORE THE FIREWORKS">
+        <HudFrame label="Night Signal">
           <FilmPlayer
             ref={playerRef}
             preload="none"
             onTimeUpdate={(seconds) => {
-              setChapter(CHAPTERS.findLastIndex((frame) => frame <= seconds * 24));
+              // A seek can round down to the previous microsecond at a frame boundary.
+              const currentFrame = Math.floor((seconds + 0.000001) * 24);
+              setChapter(CHAPTERS.findLastIndex((frame) => frame <= currentFrame));
             }}
-            src={{
-              'zh-hant': 'films/fireworks.zh-hant.mp4',
-              ja: 'films/fireworks.ja.mp4',
-              en: 'films/fireworks.en.mp4',
-            }}
+            src="films/night-signal.mp4"
+            aspect="1344 / 768"
             poster="/images/home/film-poster.webp"
             title={t.videoTitle}
-            badge="ltx"
+            badge="h3"
           />
         </HudFrame>
         <ol className="flex flex-wrap gap-2">

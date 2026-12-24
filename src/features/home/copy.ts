@@ -3,7 +3,7 @@ import type { Copy } from '../../i18n/locale.tsx';
 /*
  * Home copy, written zh-hant first: keynote-short headlines (≤ 12 characters in zh-hant), one plain sentence under each in
  * the owner's voice, then ja (です・ます) and en (Apple-style title case on buttons). Only what docs/studio facts support;
- * no model or engine jargon on this page. U+00A0 keeps a name or a number with its unit on one line.
+ * keep technical settings in the film credits. U+00A0 keeps a name or a number with its unit on one line.
  */
 
 export interface SceneCopy {
@@ -19,6 +19,7 @@ export interface HomeCopy {
     github: string;
     /** Jump from the opening shot to the short film. */
     watchFilm: string;
+    study: string;
     captureAlt: string;
   };
   /** Accessible name of a scene's step switcher. */
@@ -53,7 +54,8 @@ export const HOME: Copy<HomeCopy> = {
       lead: '寫下鏡頭，挑出最好的版本，在時間軸剪成片。開源，免費。',
       works: '看操作導覽',
       github: '在 GitHub 取得',
-      watchFilm: '看短片《花火之前》',
+      study: 'H3 架構與實測',
+      watchFilm: '看短片《雪夜信號》',
       captureAlt: 'Phasyn Studio 的鏡頭工作區：左邊是鏡頭清單，中間播放生成的 take，右邊寫 Prompt，下面是時間軸。',
     },
     stepsLabel: '看畫面的哪個部分',
@@ -62,7 +64,7 @@ export const HOME: Copy<HomeCopy> = {
       lead: '選用 H3，就能從同一段描述生成畫面和聲音。',
       alt: '鏡頭工作區：右邊是這個鏡頭的 Prompt，中間是生成出來的 take。',
       steps: ['在這裡寫 Prompt', '生成的 take 在這裡播放'],
-      workLabel: '《花火之前》片段，動畫與聲音分開製作。',
+      workLabel: '《雪夜信號》片段，畫面和環境聲由 H3 同步生成。',
     },
     reference: {
       title: '同一個角色，換到任何場景。',
@@ -72,7 +74,7 @@ export const HOME: Copy<HomeCopy> = {
     takes: {
       title: '一次八個版本，挑最好的。',
       lead: '一次最多 8 個變體，挑中的那個直接上時間軸。',
-      note: '每個版本要幾分鐘，看你的顯示卡。',
+      note: '生成時間取決於顯示卡和鏡頭設定。',
       alt: '鏡頭工作區：監看器下方是這個鏡頭的 take 列，可以把其中一個設為使用中。',
       compareAlt: '鏡頭工作區：監看器並排比較同一個鏡頭的兩個 take。',
       strip: 'take 列：選一個設為使用中',
@@ -119,8 +121,8 @@ export const HOME: Copy<HomeCopy> = {
       license: '模型有各自的授權和地區限制',
     },
     works: {
-      title: '七個人，一場夏祭。',
-      lead: '風鈴一響，她回過頭。太鼓一敲，誰還睡得著？選一幕，聽聽夏祭的聲音。',
+      title: '七個鏡頭，一趟夜車。',
+      lead: '高山小站的鐘聲響起，紅色列車駛進雪夜。選一幕，聽聽車窗內外的聲音。',
       seeAll: '看作品與製作方式',
     },
     cta: {
@@ -131,10 +133,10 @@ export const HOME: Copy<HomeCopy> = {
       requirements: 'Linux · NVIDIA 顯示卡 · 實測 RTX 3060、RTX 5080、DGX Spark',
     },
     film: {
-      videoTitle: '動畫短片《花火之前》',
-      chapters: ['風鈴', '鼓聲', '夏祭之舞', '白龍', '花火'],
-      timing: '24 秒短片，7.77 秒匯出',
-      note: '用 i9-13900K CPU 從 Phasyn Studio v1.2.0 時間軸匯出 1080p、24 fps 影片。實測只計匯出時間，不含動畫生成、聲音製作與混音。',
+      videoTitle: '動畫短片《雪夜信號》',
+      chapters: ['車站', '車廂', '雪舞', '飛行', '極光'],
+      timing: 'H3 · 8 步去噪中位數 44.2 秒',
+      note: '《雪夜信號》以七張角色設定圖為參考，在 Phasyn Studio v1.2.0 用 H3 生成每秒 24 格的 1344×768 動畫。保留 H3 同步生成的環境聲。單張 H200 連續處理 6 個 107 格版本，採 FP8 和 PAI 8 步。計時只含去噪，不含載入、參考圖與文字編碼、音畫解碼和匯出。',
     },
   },
 
@@ -144,7 +146,8 @@ export const HOME: Copy<HomeCopy> = {
       lead: 'カットを書いて、いちばんいいテイクを選び、タイムラインで仕上げる。オープンソースで無料です。',
       works: '使い方を見る',
       github: 'GitHub で入手',
-      watchFilm: '短編『花火の前に』を見る',
+      study: 'H3 の構成と実測値',
+      watchFilm: '短編『雪夜のシグナル』を見る',
       captureAlt:
         'Phasyn Studio のショット画面。左にショット一覧、中央に生成したテイク、右にプロンプト、下にタイムラインがあります。',
     },
@@ -154,7 +157,7 @@ export const HOME: Copy<HomeCopy> = {
       lead: 'H3 を選ぶと、ひとつのプロンプトから映像と音を同時に生成できます。',
       alt: 'ショット画面。右にこのショットのプロンプト、中央に生成されたテイクがあります。',
       steps: ['ここにプロンプトを書く', '生成したテイクをここで再生'],
-      workLabel: '『花火の前に』の一場面。映像と音は別々に制作しました。',
+      workLabel: '『雪夜のシグナル』の一場面。H3 で映像と環境音を同時に生成しました。',
     },
     reference: {
       title: '同じキャラクターを、どんな場面にも。',
@@ -164,7 +167,7 @@ export const HOME: Copy<HomeCopy> = {
     takes: {
       title: '8 つ作って、いちばんを選ぶ。',
       lead: '一度に最大 8 つのバリエーション。選んだものがそのままタイムラインに入ります。',
-      note: '1 つにかかるのは数分。GPU によって変わります。',
+      note: '生成時間は GPU とカットの設定によって変わります。',
       alt: 'ショット画面。モニターの下にこのショットのテイク一覧があり、どれかを使用中にできます。',
       compareAlt: 'ショット画面。同じショットの 2 つのテイクをモニターで並べて比べています。',
       strip: 'テイク一覧：1 つを使用中にする',
@@ -211,8 +214,8 @@ export const HOME: Copy<HomeCopy> = {
       license: '各モデルのライセンスと地域の制限',
     },
     works: {
-      title: '七人の夏祭り。',
-      lead: '風鈴が鳴ると、彼女が振り返る。太鼓が響くと、誰が目を覚ます？ 好きな場面を選んで、夏祭りの音に耳を澄ませてみてください。',
+      title: '七つのカットでたどる夜汽車の旅。',
+      lead: '山あいの駅で鐘が鳴り、赤い列車が雪の夜を走ります。好きな場面を選んで、車内や窓の外の音に耳を澄ませてみてください。',
       seeAll: '作品と制作工程を見る',
     },
     cta: {
@@ -223,10 +226,10 @@ export const HOME: Copy<HomeCopy> = {
       requirements: 'Linux · NVIDIA の GPU · RTX 3060、RTX 5080、DGX Spark で確認済み',
     },
     film: {
-      videoTitle: '短編アニメ『花火の前に』',
-      chapters: ['風鈴', '太鼓', '祭りの舞', '白い竜', '花火'],
-      timing: '24 秒の短編を 7.52 秒で書き出し',
-      note: 'Phasyn Studio v1.2.0 のタイムラインを CPU（i9-13900K）で 1080p、24 fps に書き出した実測値です。映像と音の生成、ミックスの時間は含みません。',
+      videoTitle: '短編アニメ『雪夜のシグナル』',
+      chapters: ['駅', '車内', '雪の舞', '飛翔', 'オーロラ'],
+      timing: 'H3 · 8 ステップのノイズ除去は中央値 44.2 秒',
+      note: '『雪夜のシグナル』は 7 枚のキャラクター設定画をもとに、Phasyn Studio v1.2.0 の H3 で生成しました。映像は 1344×768、24 fps。映像と同時に生成された環境音を使っています。H200 1 枚で 107 フレームのテイクを 6 本連続処理した計測値です（FP8、PAI 8 ステップ）。読み込み、テキストと参照画像のエンコード、映像と音声のデコード、書き出しの時間は含みません。',
     },
   },
 
@@ -236,7 +239,8 @@ export const HOME: Copy<HomeCopy> = {
       lead: 'Write the shot, pick the best take, cut it on a timeline. Open source and free.',
       works: 'Take the Tour',
       github: 'Get It on GitHub',
-      watchFilm: 'Watch Before the Fireworks',
+      study: 'Explore the H3 pipeline',
+      watchFilm: 'Watch Night Signal',
       captureAlt:
         'The Phasyn Studio Shot workspace: the shot list on the left, a generated take in the middle, the prompt on the right and the timeline below.',
     },
@@ -246,7 +250,7 @@ export const HOME: Copy<HomeCopy> = {
       lead: 'Choose H3 to generate picture and sound together from the same prompt.',
       alt: 'The Shot workspace: the shot’s prompt on the right, the generated take in the middle.',
       steps: ['Write the prompt here', 'The generated take plays here'],
-      workLabel: 'A scene from Before the Fireworks, with animation and sound produced separately.',
+      workLabel: 'A scene from Night Signal. H3 generated the animation and ambient sound together.',
     },
     reference: {
       title: 'One character. Any scene.',
@@ -256,7 +260,7 @@ export const HOME: Copy<HomeCopy> = {
     takes: {
       title: 'Eight versions. Keep the best.',
       lead: 'Render up to 8 variants at once. The one you pick goes straight onto the timeline.',
-      note: 'Each one takes a few minutes, depending on your GPU.',
+      note: 'Render time depends on your GPU and shot settings.',
       alt: 'The Shot workspace: the shot’s take strip under the viewer, where one take is set as the one in use.',
       compareAlt: 'The Shot workspace: the viewer compares two takes of the same shot side by side.',
       strip: 'Take strip: set the one in use',
@@ -303,8 +307,8 @@ export const HOME: Copy<HomeCopy> = {
       license: 'Each model has its own license and region limits',
     },
     works: {
-      title: 'Seven faces at the summer festival.',
-      lead: 'A wind chime rings. She turns to look. Who wakes up when the drum sounds? Pick a shot to hear the festival.',
+      title: 'One night train. Seven shots.',
+      lead: 'A bell rings at a mountain station. A red train slips into the snowy night. Pick a shot to hear the journey from inside the carriage or out in the snow.',
       seeAll: 'Explore the Scenes and Credits',
     },
     cta: {
@@ -315,10 +319,10 @@ export const HOME: Copy<HomeCopy> = {
       requirements: 'Linux · NVIDIA GPU · tested on RTX 3060, RTX 5080, DGX Spark',
     },
     film: {
-      videoTitle: 'Before the Fireworks, an animated short',
-      chapters: ['Wind chime', 'Taiko', 'Dance', 'Flight', 'Fireworks'],
-      timing: '24 seconds of film, exported in 7.37 seconds',
-      note: 'I timed the 1080p, 24 fps timeline export in Phasyn Studio v1.2.0 on an i9-13900K CPU. The clock started after animation, audio generation and mixing.',
+      videoTitle: 'Night Signal, an animated short',
+      chapters: ['Station', 'Carriage', 'Snow dance', 'Flight', 'Aurora'],
+      timing: 'H3 · 44.2 s median for 8 denoising steps',
+      note: 'I used seven character designs as references for Night Signal. H3 generated each shot in Phasyn Studio v1.2.0 at 1344×768 and 24 fps. The film keeps the ambient sound H3 generated with each shot. We timed six consecutive 107-frame takes on one H200 using FP8 and 8 PAI steps. The measurement excludes loading, text and image encoding, video and audio decoding, and export.',
     },
   },
 };

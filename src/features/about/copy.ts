@@ -10,13 +10,6 @@ import type { Copy } from '../../i18n/locale.tsx';
  * display text (titles, leads, statements, short card texts) lines break
  * only at punctuation, spaces and U+200B marks (word-break: keep-all);
  * U+2060 forbids a break that punctuation would otherwise allow.
- *
- * Status where the facts require it (lead, from work/product/product-analysis.md):
- * one-click character swap = in testing (wizard exists, no full-video run yet; the author will test it);
- * 去背 (background removal) = coming (the author will add it later; user decision);
- * renting machines = the author's design goal (no packaging for cloud GPUs yet, source not public yet);
- * checked against the product on 2026-11-16: super-resolution component done (2× Anime4K), its export option not shipped yet; frame interpolation,
- * TTS, sliders/LoRA and third-party models not done; plug-ins partly done (data-only packs).
  */
 
 export const SECTION_IDS = ['why', 'built', 'today', 'scale', 'editing', 'contact'] as const;
@@ -147,7 +140,7 @@ export const ABOUT: Copy<AboutCopy> = {
         roles: { rtx5080: 'DiT、影片 VAE', rtx3060: '音訊 VAE', gb10: '文字編碼、反推' },
         note: '只要那台機器有對應的執行環境與模型檔，元件就能在已加入的機器之間重新分配；這只是我現在的擺法。',
       },
-      after: ['所以這套系統更多是我自己個人使用；之後實驗完成，再慢慢釋出。'],
+      after: ['我把 Phasyn Studio v1.2.0 的原始碼公開在 GitHub。'],
     },
     today: {
       intro: '專案整合了「文字 → 圖片 → 影片」的整套流程。',
@@ -167,10 +160,10 @@ export const ABOUT: Copy<AboutCopy> = {
         '我把元件拆分得很細，每個都能放在適合它的機器上執行。',
       ],
       rentalText: [
-        '因為有分散式的能力，你其實能自己租機器，少少地花錢，可能就用這一兩個小時：部署、啟動、處理、匯出，結束關閉。',
-        '不過這目前還是設計目標：租用雲端 GPU 用的打包還沒做好，也沒有安裝程式。執行環境以 RTX 30、40、50 系列與 GB10 為目標，但我實際測過的只有 RTX 3060、RTX 5080 跟 GB10。',
+        '製作《雪夜信號》時，我租了一張 H200，連續跑了 6 個各 107 格的版本來量去噪時間。成片剪進了 7 個鏡頭。',
+        '這次是我自己部署和管理機器。我希望未來從租用到關機，都能在同一套流程裡完成。',
       ],
-      rental: { caption: '一兩個小時，用完就關', steps: ['部署', '啟動', '處理', '匯出', '關閉'] },
+      rental: { caption: '按需租用，用完就關', steps: ['部署', '啟動', '處理', '匯出', '關閉'] },
       diagnostics: '比較專業的人，也能從數據分析出是哪個步驟很慢、是不是資料頻繁搬運等等。',
       statement: '太專業？看不懂？沒關係，專案附了 Claude Code plugin，直接接入 Agent，讓它幫你優化。',
     },
@@ -182,27 +175,27 @@ export const ABOUT: Copy<AboutCopy> = {
       artcraft: '其實我參考了 ArtCraft 的相關功能，但目前還沒整合進去。',
     },
     roadmap: {
-      intro: '之後還有很多功能會慢慢加入：',
+      intro: '目前能做的事與接下來的方向',
       items: {
         tts: {
-          title: 'TTS 與聲音遷移',
-          text: '把文字念成語音，或把一段聲音換成另一種音色。我這邊也開發了一套 TTS 系統，當然也能接入其他人的。',
+          title: '對白轉錄與配音',
+          text: '有對應的語音模型時，可以轉錄對白，也能為單句配音。',
         },
         upscale: {
           title: '超解析度',
-          text: '讓畫面更清晰。元件已經做好了：Anime4K 2× 升頻，1280×736 變 2560×1472，幀數跟聲音都不變，成品展示的作品就是這樣升頻的。匯出對話框裡的選項還在加入。',
+          text: 'Anime4K 可以把畫面放大兩倍。《雪夜信號》保留 1344×768 的原始尺寸。',
         },
         interpolate: {
           title: '補幀',
-          text: '讓動作更順。補幀還沒做。',
+          text: '可選用 RIFE 補幀。《雪夜信號》保留原本每秒 24 格的節奏。',
         },
         multipass: {
           title: '多層級渲染',
-          text: '我正在開發分級別的渲染：先用很快的粗略渲染把鏡頭跟分鏡定好，再一層層加上去，最後才花時間出片。現在只有兩級：4 步的快速草稿，跟 8 步的定稿。',
+          text: '搭配相容的 H3 流程，可以從彩色分鏡選取 22、39 或 56 格有聲試拍，先確認動作與節奏，再渲染完整鏡頭。',
         },
         sliders: {
-          title: '生成插件與滑桿',
-          text: '增加細部的控制系統：用 Slider 滑桿微調細節，或套用 LoRA 風格。插件先做了一部分，只能放 Prompt 規則跟生成設定，不能跑程式；滑桿跟 LoRA 還沒做。',
+          title: '生成插件與 LoRA',
+          text: '每個影片模型最多能疊加四個 LoRA，其中至多一個加速 LoRA。《雪夜信號》採用 PAI 8 步加速 LoRA。',
         },
         models: { title: '擴充模型支援', text: '未來能自己接入第三方的模組與模型，例如整合 Suno 的音樂。' },
         optimize: {
@@ -267,7 +260,7 @@ export const ABOUT: Copy<AboutCopy> = {
         roles: { rtx5080: 'DiT、映像 VAE', rtx3060: '音声 VAE', gb10: 'テキストエンコード、逆引き' },
         note: '対応する実行環境とモデルファイルがあれば、コンポーネントは参加しているマシンの間で配置を変えられます。これはあくまで今の私の配置です。',
       },
-      after: ['なので、基本的には自分で使うためのものです。実験が終わったものから、少しずつ公開していきます。'],
+      after: ['Phasyn Studio v1.2.0 のソースコードを GitHub で公開しました。'],
     },
     today: {
       intro: 'テキスト → 画像 → 動画の流れ全体を、ひとつにまとめています。',
@@ -293,10 +286,10 @@ export const ABOUT: Copy<AboutCopy> = {
         'コンポーネントはとても細かく分けてあり、それぞれに合ったマシンで動かせます。',
       ],
       rentalText: [
-        '分散処理ができるので、自分でマシンを借りて、わずかな費用で 1〜2 時間だけ使う、といった使い方もできるようになります。デプロイ、起動、処理、書き出し、そして終了です。',
-        'ただし、これはまだ設計目標の段階です。レンタルのクラウド GPU 向けのパッケージやインストーラーはまだありません。実行環境は RTX 30／40／50 シリーズと GB10 を対象にしていますが、実際に試したのは RTX 3060、RTX 5080、GB10 だけです。',
+        '『雪夜のシグナル』の制作では H200 を 1 枚借り、107 フレームのテイクを 6 本連続で処理してノイズ除去にかかる時間を測りました。完成版は 7 カットです。',
+        '今回は私がマシンの準備と管理をしました。いずれはレンタルから停止までを一つの流れで済ませたいと思っています。',
       ],
-      rental: { caption: '1〜2 時間使って、終わったら止める', steps: ['デプロイ', '起動', '処理', '書き出し', '終了'] },
+      rental: { caption: '必要なときだけ借りる', steps: ['デプロイ', '起動', '処理', '書き出し', '終了'] },
       diagnostics:
         '詳しい人なら、どのステップが遅いのか、データを頻繁に移動していないかといったことまで、計測値から分析できます。',
       statement:
@@ -310,27 +303,27 @@ export const ABOUT: Copy<AboutCopy> = {
       artcraft: '実は ArtCraft の機能も参考にしていますが、まだ統合していません。',
     },
     roadmap: {
-      intro: 'これからも、少しずつ機能を追加していきます。',
+      intro: '今できることと、これからの方向性',
       items: {
         tts: {
-          title: 'TTS と声質変換',
-          text: 'テキストの読み上げと、声を別の声質に変える機能です。自前の TTS システムも開発していますが、もちろんほかの TTS もつなげられます。',
+          title: 'セリフの文字起こしと吹き替え',
+          text: '対応する音声モデルがあれば、セリフの文字起こしや 1 行ごとの吹き替えができます。',
         },
         upscale: {
           title: '超解像',
-          text: '映像をより鮮明にします。コンポーネントはもうできています。Anime4K の 2× アップスケールで 1280×736 が 2560×1472 になり、フレーム数と音はそのままです。作例の作品もこの方法でアップスケールしています。書き出しダイアログの項目は追加しているところです。',
+          text: 'Anime4K で映像を 2 倍に拡大できます。『雪夜のシグナル』では生成時の 1344×768 を維持しました。',
         },
         interpolate: {
           title: 'フレーム補間',
-          text: '動きをより滑らかにします。フレーム補間はまだです。',
+          text: '必要に応じて RIFE でフレームを補間できます。『雪夜のシグナル』は元の 24 fps のままです。',
         },
         multipass: {
           title: '多段階レンダリング',
-          text: '段階的なレンダリングを開発中です。速いラフでカメラとカット割りを先に固め、少しずつ要素を足して、時間をかけるのは最後の書き出しだけにします。今あるのは 2 段階だけで、4 ステップの速い下書きと、8 ステップの本番です。',
+          text: '対応する H3 の処理環境があれば、カラー絵コンテから 22、39、56 フレームのいずれかを選び、音声付きで試し撮りできます。本番前に動きとテンポを確かめられます。',
         },
         sliders: {
-          title: '生成プラグインとスライダー',
-          text: '細かな制御を加えます。スライダーで細部を調整したり、LoRA でスタイルを適用したりできるようにします。プラグインは一部できていて、プロンプトのルール、生成設定は入れられますが、プログラムは動かせません。スライダーと LoRA はまだです。',
+          title: '生成プラグインと LoRA',
+          text: '動画モデルごとに最大 4 個の LoRA を重ねられます。そのうち高速化用は 1 個までです。『雪夜のシグナル』では PAI 8 ステップ高速化 LoRA を使いました。',
         },
         models: {
           title: '対応モデルの拡充',
@@ -402,7 +395,7 @@ export const ABOUT: Copy<AboutCopy> = {
         roles: { rtx5080: 'DiT, video VAE', rtx3060: 'Audio VAE', gb10: 'Text encoding, reverse prompting' },
         note: 'A component can move to any machine you’ve added that has its runtime and model files. This is just how I’ve placed mine for now.',
       },
-      after: ['So it’s mostly for my own use. Once experiments wrap up, I’ll release things gradually.'],
+      after: ['I published the source code for Phasyn Studio v1.2.0 on GitHub.'],
     },
     today: {
       intro: 'The project covers the whole text → image → video pipeline.',
@@ -431,11 +424,11 @@ export const ABOUT: Copy<AboutCopy> = {
         'I split the components very finely, so each one can run on whichever machine suits it.',
       ],
       rentalText: [
-        'Because it’s distributed, you could rent machines yourself for just an hour or two and spend very little: deploy, start, process, export, shut down.',
-        'For now that’s a design goal: there’s no packaging for rented cloud GPUs yet, and no installer. The runtimes target RTX 30-, 40- and 50-series cards and GB10, but I’ve only actually tested an RTX 3060, an RTX 5080 and GB10.',
+        'While making Night Signal, I rented one H200 and timed denoising across six consecutive 107-frame takes. The finished short has seven shots.',
+        'I set up and managed the machine myself. I’d like the studio to handle the whole process from rental to shutdown.',
       ],
       rental: {
-        caption: 'An hour or two, then shut it down',
+        caption: 'Rent a GPU only when needed',
         steps: ['Deploy', 'Start', 'Process', 'Export', 'Shut Down'],
       },
       diagnostics:
@@ -451,27 +444,27 @@ export const ABOUT: Copy<AboutCopy> = {
       artcraft: 'I’ve also drawn on ArtCraft’s features for ideas, but they aren’t integrated yet.',
     },
     roadmap: {
-      intro: 'Plenty more is coming, bit by bit:',
+      intro: 'What works today and where I’m taking it',
       items: {
         tts: {
-          title: 'TTS and Voice Transfer',
-          text: 'Text to speech, and making one voice sound like another. I’ve built a TTS system of my own, and of course others can plug in theirs.',
+          title: 'Transcription and Dubbing',
+          text: 'With a compatible speech model, you can transcribe dialogue or dub a single line.',
         },
         upscale: {
           title: 'Super-Resolution',
-          text: 'Sharper frames. The component is done: an Anime4K 2× upscale takes 1280×736 to 2560×1472 and keeps the frame count and the sound. The works on the Showcase page are upscaled this way. Its option in the export dialog is still being added.',
+          text: 'Anime4K can double the resolution. I kept Night Signal at its original 1344×768.',
         },
         interpolate: {
           title: 'Frame Interpolation',
-          text: 'Smoother motion. Frame interpolation isn’t done yet.',
+          text: 'RIFE can add in-between frames. I kept Night Signal at its original 24 fps.',
         },
         multipass: {
           title: 'Multi-Level Rendering',
-          text: 'I’m building rendering in levels: lock the camera and shots with a fast rough pass, add layers on top, and spend time only on the final render. Today there are just two levels: a fast 4-step draft and the 8-step final.',
+          text: 'With a compatible H3 pipeline, select 22, 39 or 56 frames from the color storyboard for a preview with sound. Check the motion and pacing before rendering the full shot.',
         },
         sliders: {
-          title: 'Generation Plug-ins and Sliders',
-          text: 'Finer control: fine-tune details with sliders, or apply LoRA styles. Plug-ins are partly there: they can carry prompt rules and generation settings, but they can’t run code. Sliders and LoRA aren’t done.',
+          title: 'Generation Plug-ins and LoRA',
+          text: 'Each video model supports up to four LoRAs, including at most one acceleration LoRA. I used the PAI 8-step acceleration LoRA for Night Signal.',
         },
         models: {
           title: 'Broader Model Support',

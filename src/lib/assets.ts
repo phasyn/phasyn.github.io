@@ -7,6 +7,7 @@ import type { TourVideoKey } from '../site/tour-videos.ts';
  * and the client share the same answer, so a scene that is left out never hydrates differently.
  */
 const ASSETS = __SITE_ASSETS__;
+export const hasNightSignal = ASSETS.nightSignal;
 
 export interface Size {
   width: number;
@@ -62,10 +63,10 @@ export interface TourVideo {
 /** A Tour screen recording whose posters exist (the mp4 itself lives on the media base), or undefined. */
 export function tourVideo(key: TourVideoKey): TourVideo | undefined {
   const size = ASSETS.tour[key];
-  if (!size) return undefined;
+  if (!hasNightSignal || !size) return undefined;
   const src = `/images/tour/${key}-poster.webp`;
   return {
-    path: `tour/summer-${key}.mp4`,
+    path: `tour/night-${key}.mp4`,
     poster: { ...size, src, srcSet: `${src} ${String(size.width)}w, /images/tour/${key}-poster-960.webp 960w` },
   };
 }
