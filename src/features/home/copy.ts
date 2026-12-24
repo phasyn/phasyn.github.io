@@ -17,8 +17,8 @@ export interface HomeCopy {
     lead: string;
     works: string;
     github: string;
-    /** Under a backdrop that is generated media. */
-    madeWith: string;
+    /** Jump from the opening shot to the short film. */
+    watchFilm: string;
     captureAlt: string;
   };
   /** Accessible name of a scene's step switcher. */
@@ -38,7 +38,12 @@ export interface HomeCopy {
   };
   works: SceneCopy & { seeAll: string };
   cta: SceneCopy & { github: string; tour: string; requirements: string };
-  film: { videoTitle: string; note: string };
+  film: {
+    timing: string;
+    videoTitle: string;
+    chapters: readonly [string, string, string, string, string];
+    note: string;
+  };
 }
 
 export const HOME: Copy<HomeCopy> = {
@@ -48,16 +53,16 @@ export const HOME: Copy<HomeCopy> = {
       lead: '寫下鏡頭，挑出最好的版本，在時間軸剪成片。開源，免費。',
       works: '看操作導覽',
       github: '在 GitHub 取得',
-      madeWith: '畫面由 Phasyn Studio 生成',
+      watchFilm: '看短片《傳星》',
       captureAlt: 'Phasyn Studio 的鏡頭工作區：左邊是鏡頭清單，中間播放生成的 take，右邊寫 Prompt，下面是時間軸。',
     },
     stepsLabel: '看畫面的哪個部分',
     prompt: {
       title: '用文字描述鏡頭。',
-      lead: '畫面和聲音一次生成，不用另外配音。',
+      lead: '選用 H3，就能從同一段描述生成畫面和聲音。',
       alt: '鏡頭工作區：右邊是這個鏡頭的 Prompt，中間是生成出來的 take。',
       steps: ['在這裡寫 Prompt', '生成的 take 在這裡播放'],
-      workLabel: '一次生成的畫面和聲音',
+      workLabel: '《傳星》片段，動畫與聲音分開製作。',
     },
     reference: {
       title: '同一個角色，換到任何場景。',
@@ -114,9 +119,9 @@ export const HOME: Copy<HomeCopy> = {
       license: '模型有各自的授權和地區限制',
     },
     works: {
-      title: '宇宙等級的對決。',
-      lead: '三個角色，各自的權能。每一支都是一鏡到底，聲音和畫面一起生成。',
-      seeAll: '看全部作品',
+      title: '一顆星，七段旅程。',
+      lead: '七位角色接力，把一顆金星從晨港的浪尖送到星庭的掌心。選一幕，看看星光藏在哪裡。',
+      seeAll: '看作品與製作方式',
     },
     cta: {
       title: '現在就開始。',
@@ -126,8 +131,10 @@ export const HOME: Copy<HomeCopy> = {
       requirements: 'Linux · NVIDIA 顯示卡 · 實測 RTX 3060、RTX 5080、DGX Spark',
     },
     film: {
-      videoTitle: 'Phasyn Studio 介紹影片',
-      note: '69 秒的介紹影片：寫鏡頭、比較版本、剪輯、Image Studio 和匯出是真實介面的錄影，角色、圖片和作品畫面由 Phasyn Studio 生成（MiniMax H3、Qwen‑Image 2.1）。',
+      videoTitle: '動畫短片《傳星》',
+      chapters: ['晨港', '延後兩格', '同步比較', '時間軸剪輯', '星庭'],
+      timing: '26 秒短片，6.88 秒匯出',
+      note: '在 Phasyn Studio 1.2.0 剪輯七段外部動畫與操作錄影。i9-13900K 實測 1080p、24 fps 匯出，不含生成與混音。',
     },
   },
 
@@ -137,17 +144,17 @@ export const HOME: Copy<HomeCopy> = {
       lead: 'カットを書いて、いちばんいいテイクを選び、タイムラインで仕上げる。オープンソースで無料です。',
       works: '使い方を見る',
       github: 'GitHub で入手',
-      madeWith: '映像は Phasyn Studio で生成',
+      watchFilm: '短編『星のリレー』を見る',
       captureAlt:
         'Phasyn Studio のショット画面。左にショット一覧、中央に生成したテイク、右にプロンプト、下にタイムラインがあります。',
     },
     stepsLabel: '画面のどこを見るか',
     prompt: {
       title: '言葉で、カットを描く。',
-      lead: '映像と音は一度に生成。あとから音を付ける必要はありません。',
+      lead: 'H3 を選ぶと、ひとつのプロンプトから映像と音を同時に生成できます。',
       alt: 'ショット画面。右にこのショットのプロンプト、中央に生成されたテイクがあります。',
       steps: ['ここにプロンプトを書く', '生成したテイクをここで再生'],
-      workLabel: '一度に生成した映像と音',
+      workLabel: '『星のリレー』の一場面。映像と音は別々に制作しました。',
     },
     reference: {
       title: '同じキャラクターを、どんな場面にも。',
@@ -204,9 +211,9 @@ export const HOME: Copy<HomeCopy> = {
       license: '各モデルのライセンスと地域の制限',
     },
     works: {
-      title: '宇宙規模の対決。',
-      lead: '3 人のキャラクターと、それぞれの力。どれもワンカットで、音は映像と一緒に生成しています。',
-      seeAll: '作品をすべて見る',
+      title: 'ひとつの星を、七人で。',
+      lead: '夜明けの港の波頭から、星の庭で待つ手のひらへ。七つの場面で金色の星を探してみてください。',
+      seeAll: '作品と制作工程を見る',
     },
     cta: {
       title: 'さあ、はじめよう。',
@@ -216,8 +223,10 @@ export const HOME: Copy<HomeCopy> = {
       requirements: 'Linux · NVIDIA の GPU · RTX 3060、RTX 5080、DGX Spark で確認済み',
     },
     film: {
-      videoTitle: 'Phasyn Studio 紹介映像',
-      note: '69 秒の紹介映像です。カットの記述、テイクの比較、編集、Image Studio、書き出しは実際の画面の録画で、キャラクター、画像、作品の映像は Phasyn Studio で生成しました（MiniMax H3・Qwen‑Image 2.1）。',
+      videoTitle: '短編アニメ『星のリレー』',
+      chapters: ['朝の港', '2コマ後ろへ', '同期比較', 'カット編集', '星の庭'],
+      timing: '26 秒の短編を 6.93 秒で書き出し',
+      note: '外部で制作した七つのアニメーションと操作映像、ミックス済みの音を Phasyn Studio 1.2.0 のマルチトラックタイムラインで編集。i9-13900K で 1080p、24 fps の書き出しを計測しました。素材の生成とミックスは含みません。',
     },
   },
 
@@ -227,17 +236,17 @@ export const HOME: Copy<HomeCopy> = {
       lead: 'Write the shot, pick the best take, cut it on a timeline. Open source and free.',
       works: 'Take the Tour',
       github: 'Get It on GitHub',
-      madeWith: 'Made with Phasyn Studio',
+      watchFilm: 'Watch Star Relay',
       captureAlt:
         'The Phasyn Studio Shot workspace: the shot list on the left, a generated take in the middle, the prompt on the right and the timeline below.',
     },
     stepsLabel: 'Which part of the screen to look at',
     prompt: {
       title: 'Describe the shot.',
-      lead: 'Picture and sound are generated together. No dubbing afterwards.',
+      lead: 'Choose H3 to generate picture and sound together from the same prompt.',
       alt: 'The Shot workspace: the shot’s prompt on the right, the generated take in the middle.',
       steps: ['Write the prompt here', 'The generated take plays here'],
-      workLabel: 'Picture and sound from one generation',
+      workLabel: 'A scene from Star Relay, with animation and sound produced separately.',
     },
     reference: {
       title: 'One character. Any scene.',
@@ -294,9 +303,9 @@ export const HOME: Copy<HomeCopy> = {
       license: 'Each model has its own license and region limits',
     },
     works: {
-      title: 'Battles on a Cosmic Scale.',
-      lead: 'Three characters, each with her own power. Every piece is one continuous take, with sound generated alongside the picture.',
-      seeAll: 'See All Works',
+      title: 'One star, seven journeys.',
+      lead: 'Seven characters pass a golden star from a wave at dawn to an open palm in a garden of stars. Can you spot it in each shot?',
+      seeAll: 'Explore the Scenes and Credits',
     },
     cta: {
       title: 'Start now.',
@@ -306,8 +315,10 @@ export const HOME: Copy<HomeCopy> = {
       requirements: 'Linux · NVIDIA GPU · tested on RTX 3060, RTX 5080, DGX Spark',
     },
     film: {
-      videoTitle: 'Phasyn Studio introduction film',
-      note: 'A 69-second introduction. Writing a shot, comparing takes, editing, Image Studio and export are real screen recordings; the characters, pictures and works were generated with Phasyn Studio (MiniMax H3, Qwen‑Image 2.1).',
+      videoTitle: 'Star Relay, an animated short',
+      chapters: ['Dawn harbor', 'Shift two frames', 'Compare', 'Timeline edit', 'Star garden'],
+      timing: '26 seconds of film, exported in 6.70 seconds',
+      note: 'I cut seven externally animated shots, screen recordings and a separate sound mix on the multitrack timeline in Phasyn Studio 1.2.0. I timed the 1080p, 24 fps export on an i9-13900K, excluding generation and mixing.',
     },
   },
 };

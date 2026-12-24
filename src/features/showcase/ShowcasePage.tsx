@@ -10,7 +10,7 @@ import { commonCopy } from '../../i18n/common.ts';
 import { useLocale } from '../../i18n/locale.tsx';
 import { WORKS_COPY } from '../../i18n/works.ts';
 import { cn } from '../../lib/cn.ts';
-import { useSaveData, useWorkSource, type WallEntry } from '../../lib/works.ts';
+import { useSaveData, useWorkSource, workBadge, type WallEntry } from '../../lib/works.ts';
 import { pagePath } from '../../site/config.ts';
 import { WORK_CATEGORIES, type Work, type WorkCategory } from '../../site/works.ts';
 import { SHOWCASE } from './copy.ts';
@@ -19,7 +19,7 @@ import { HERO_WORK, WALL } from './works.ts';
 const at = (ms: number): CSSProperties => ({ '--sc-at': `${String(ms)}ms` });
 
 /**
- * Showcase (成品展示): the new single-take works. Hero (title, lead, the featured work as a muted loop) → filterable wall
+ * Showcase (成品展示): Hero (title, lead, the featured work as a muted loop) → filterable wall
  * (landscape grid, vertical row; "rendering" cards for slate entries not delivered yet) → honest notes → Tour CTA.
  * Everything is in the prerendered HTML; media attaches only near the viewport.
  */
@@ -92,7 +92,7 @@ function HeroPlayer({ work }: { work: Work }) {
         title={WORKS_COPY[locale].videoLabel(work.title[locale])}
         aspect={portrait ? '736 / 1280' : '1280 / 736'}
         ambient={!saveData}
-        badge="h3"
+        badge={workBadge(work)}
         className="rounded-xl"
       />
     </HudFrame>
@@ -191,7 +191,7 @@ function Gallery() {
           {landscape.length ? (
             <ul aria-label={copy.landscape} className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">
               {landscape.map((entry) => (
-                <li key={keyOf(entry)} className="min-w-0">
+                <li key={keyOf(entry)} className="min-w-0 lg:[&:last-child:nth-child(3n+1)]:col-start-2">
                   <WorkCard
                     entry={entry}
                     sizes="(min-width: 1024px) 31vw, (min-width: 640px) 48vw, 100vw"
@@ -227,7 +227,9 @@ function Gallery() {
 function Notes() {
   const locale = useLocale();
   const copy = SHOWCASE[locale].notes;
-  const items = [...copy.items, commonCopy(locale).h3License];
+  const items = WALL.some((entry) => entry.kind === 'work' && workBadge(entry.work) === 'h3')
+    ? [...copy.items, commonCopy(locale).h3License]
+    : copy.items;
   return (
     <section aria-labelledby="notes-title" className="site-container pb-[clamp(3rem,2rem+4vw,6rem)]">
       <div className="grid gap-6 rounded-2xl border border-line bg-surface p-5 shadow-edge md:p-8">

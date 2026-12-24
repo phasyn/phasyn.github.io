@@ -1,9 +1,9 @@
 import { ArrowRight, Cpu, FileCode2, House, Info } from 'lucide-react';
-import { useState, type CSSProperties } from 'react';
+import { useRef, useState, type CSSProperties } from 'react';
 import { BrandMark } from '../../components/brand/BrandMark.tsx';
 import { GitHubMark } from '../../components/brand/ExternalMarks.tsx';
 import { HudFrame, RevealText } from '../../components/fx/index.ts';
-import { FilmPlayer } from '../../components/media/FilmPlayer.tsx';
+import { FilmPlayer, type FilmPlayerHandle } from '../../components/media/FilmPlayer.tsx';
 import { WorkCard } from '../../components/media/WorkCard.tsx';
 import { AiBadge } from '../../components/ui/AiBadge.tsx';
 import { ButtonLink } from '../../components/ui/Button.tsx';
@@ -13,7 +13,7 @@ import { useCopy, useLocale } from '../../i18n/locale.tsx';
 import { WORKS_COPY } from '../../i18n/works.ts';
 import type { ArtImage } from '../../lib/assets.ts';
 import { cn } from '../../lib/cn.ts';
-import { useSaveData, useWorkSource } from '../../lib/works.ts';
+import { useSaveData, useWorkSource, workBadge } from '../../lib/works.ts';
 import { artSources } from '../../site/art.ts';
 import { LINKS, pagePath } from '../../site/config.ts';
 import type { Work } from '../../site/works.ts';
@@ -50,7 +50,7 @@ function WorkStage({ work, label }: { work: Work; label: string }) {
           title={WORKS_COPY[locale].videoLabel(work.title[locale])}
           aspect="1280 / 736"
           ambient={!saveData}
-          badge="h3"
+          badge={workBadge(work)}
           className="rounded-xl"
         />
       </HudFrame>
@@ -59,47 +59,27 @@ function WorkStage({ work, label }: { work: Work; label: string }) {
   );
 }
 
-/** Scene 2: three works made from one character reference, or three stills of one character. */
+/** Scene 2: three stills of the same character. */
 export function ReferenceScene({ index }: Numbered) {
   const t = useCopy(HOME).reference;
-  const locale = useLocale();
   if (!REFERENCE_VISUAL) return null;
-  const tiles =
-    REFERENCE_VISUAL.kind === 'art'
-      ? REFERENCE_VISUAL.images.map((image) => ({ key: image.key, node: <Still image={image} alt={t.stillAlt} /> }))
-      : REFERENCE_VISUAL.works.map((work) => ({
-          key: work.slug,
-          node: (
-            <img
-              src={work.media.poster.src}
-              srcSet={work.media.poster.srcSet}
-              sizes="(min-width: 768px) 33vw, 100vw"
-              width={work.media.poster.width}
-              height={work.media.poster.height}
-              alt={work.title[locale]}
-              loading="lazy"
-              decoding="async"
-              className="size-full object-cover"
-            />
-          ),
-        }));
-  const badge = REFERENCE_VISUAL.kind === 'art' ? (REFERENCE_VISUAL.images[0]?.badge ?? 'mixed') : 'h3';
+  const badge = REFERENCE_VISUAL[0]?.badge ?? 'mixed';
   return (
     <Scene id="reference" index={index} tag="REFERENCE" title={t.title} lead={t.lead}>
       <div className="relative mt-4 w-full max-w-[72rem] md:mt-8">
         <ul className="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-4">
-          {tiles.map((tile, i) => (
+          {REFERENCE_VISUAL.map((image, i) => (
             <li
-              key={tile.key}
+              key={image.key}
               className={cn(
                 'home-tile capture-reveal relative overflow-hidden rounded-2xl border border-line-subtle bg-stage shadow-window',
-                // Works and stills are both landscape (≈1.74:1): show them whole, never cropped to a portrait tile.
+                // Show the full landscape illustration in each tile.
                 'aspect-[1664/960]',
                 i === 0 && 'col-span-2 md:col-span-1',
               )}
               style={{ '--i': i }}
             >
-              {tile.node}
+              <Still image={image} alt={t.stillAlt} />
             </li>
           ))}
         </ul>
@@ -251,7 +231,7 @@ export function LocalScene({ index }: Numbered) {
   );
 }
 
-/** Works preview: up to six published works in the Showcase card; press to play with sound. */
+/** All seven scenes in film order. Press a card to play with sound. */
 export function WorksScene({ index }: Numbered) {
   const t = useCopy(HOME).works;
   const locale = useLocale();
@@ -260,7 +240,11 @@ export function WorksScene({ index }: Numbered) {
     <Scene id="works" index={index} tag="WORKS" title={t.title} lead={t.lead}>
       <ul className="mt-4 grid w-full gap-4 text-left sm:grid-cols-2 lg:grid-cols-3 md:mt-8">
         {PREVIEW_WORKS.map((work, i) => (
-          <li key={work.slug} className="home-tile reveal min-w-0" style={{ '--i': i }}>
+          <li
+            key={work.slug}
+            className="home-tile reveal min-w-0 lg:[&:last-child:nth-child(3n+1)]:col-start-2"
+            style={{ '--i': i }}
+          >
             <WorkCard
               entry={{ kind: 'work', work }}
               sizes="(min-width: 1024px) 31vw, (min-width: 640px) 48vw, 100vw"
@@ -321,26 +305,57 @@ export function CtaScene() {
   );
 }
 
-/**
- * The intro film (INTRO_FILM_READY in data.ts): one 1080p video per locale with its lines designed into the picture, so it
- * has no WebVTT track (the film has no dialogue; the figcaption says what it shows).
- */
+// Chapter starts are frame numbers on the shared 24 fps edit.
+const CHAPTERS = [0, 84, 228, 342, 468] as const;
+
 export function FilmScene() {
   const t = useCopy(HOME).film;
+  const playerRef = useRef<FilmPlayerHandle>(null);
+  const [chapter, setChapter] = useState(0);
   return (
     <section id="film" aria-label={t.videoTitle} className="home-scene relative">
       <figure className="site-container reveal relative mx-auto grid w-full max-w-[60rem] gap-3">
-        <HudFrame label="INTRO FILM">
+        <HudFrame label="STAR RELAY">
           <FilmPlayer
-            src={{ 'zh-hant': 'films/intro.zh-hant.mp4', ja: 'films/intro.ja.mp4', en: 'films/intro.en.mp4' }}
-            // The video's own poster attribute: the film opens on black, so a poster drawn under the video would be hidden by
-            // the first frame once metadata loads.
+            ref={playerRef}
+            preload="none"
+            onTimeUpdate={(seconds) => {
+              setChapter(CHAPTERS.findLastIndex((frame) => frame <= seconds * 24));
+            }}
+            src={{
+              'zh-hant': 'films/star-relay.zh-hant.mp4',
+              ja: 'films/star-relay.ja.mp4',
+              en: 'films/star-relay.en.mp4',
+            }}
             poster="/images/home/film-poster.webp"
             title={t.videoTitle}
-            badge="mixed"
+            badge="relay"
           />
         </HudFrame>
-        <figcaption className="text-data text-fg-secondary">{t.note}</figcaption>
+        <ol className="flex flex-wrap gap-2">
+          {CHAPTERS.map((frame, index) => (
+            <li key={frame} className="grow">
+              <button
+                type="button"
+                aria-current={index === chapter ? 'time' : undefined}
+                onClick={() => playerRef.current?.playFrom(frame / 24)}
+                className={cn(
+                  'pressable flex w-full items-center justify-center gap-2 rounded-lg border px-3 py-2 text-data',
+                  index === chapter
+                    ? 'border-brand-cyan/50 bg-brand-cyan/10 text-brand-cyan'
+                    : 'border-line-subtle bg-surface text-fg-secondary hover:text-fg',
+                )}
+              >
+                <span className="font-mono text-caption tabular-nums">{(frame / 24).toFixed(2)}s</span>
+                {t.chapters[index]}
+              </button>
+            </li>
+          ))}
+        </ol>
+        <figcaption className="mt-2 grid gap-1 text-data text-fg-secondary">
+          <strong className="text-section text-fg">{t.timing}</strong>
+          {t.note}
+        </figcaption>
       </figure>
     </section>
   );

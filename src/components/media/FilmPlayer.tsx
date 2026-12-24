@@ -1,4 +1,4 @@
-import { Clock, Maximize, Minimize, Pause, Play, Volume2, VolumeX } from 'lucide-react';
+import { Clock, LoaderCircle, Maximize, Minimize, Pause, Play, Volume2, VolumeX } from 'lucide-react';
 import {
   useCallback,
   useEffect,
@@ -10,8 +10,9 @@ import {
   type Ref,
 } from 'react';
 import { cn } from '../../lib/cn.ts';
-import { useInView, useReducedMotion } from '../../lib/hooks.ts';
+import { useInView, usePageVisible, useReducedMotion } from '../../lib/hooks.ts';
 import { mediaUrl } from '../../lib/media.ts';
+import { useSaveData } from '../../lib/works.ts';
 import { useLocale, type Copy } from '../../i18n/locale.tsx';
 import { HTML_LANG } from '../../site/config.ts';
 import { AiBadge, type AiBadgeVariant } from '../ui/AiBadge.tsx';
@@ -111,7 +112,7 @@ export interface FilmPlayerProps {
   aspect?: string;
   /**
    * Machine-generated content disclosure pinned top-left over the video, always visible (poster, playback, full screen):
-   * `h3` (Powered by MiniMax H3), `qwen` (Qwen-Image 2.1), `mixed` (recordings and films containing both).
+   * see AiBadge for the disclosures used by each production and screen recording.
    */
   badge?: AiBadgeVariant;
   /**
@@ -120,6 +121,8 @@ export interface FilmPlayerProps {
    * 404 (FE-15). Default `true`.
    */
   available?: boolean;
+  /** Cards keep the poster until play, without competing for bandwidth with the featured video. */
+  preload?: 'none' | 'metadata';
   /** Imperative handle (`seek`, `playFrom`); React 19 passes `ref` as a prop. */
   ref?: Ref<FilmPlayerHandle>;
   /** Playback position, on every media `timeupdate`. */
@@ -141,6 +144,11 @@ type WebKitVideo = HTMLVideoElement & { webkitEnterFullscreen?: () => void };
 /** One film with sound at a time: a player that starts playback (not an ambient loop) pauses the one before it. */
 let playingWithSound: HTMLVideoElement | null = null;
 
+function claimPlayback(video: HTMLVideoElement) {
+  if (playingWithSound && playingWithSound !== video) playingWithSound.pause();
+  playingWithSound = video;
+}
+
 // 32 px controls for mouse and trackpad, 44 px on touch screens (FE-16).
 const CONTROL =
   'pressable grid size-8 shrink-0 place-items-center rounded-md hover:bg-raised/60 [@media(pointer:coarse)]:size-11';
@@ -161,6 +169,7 @@ export function FilmPlayer({
   aspect = '16 / 9',
   badge,
   available = true,
+  preload = 'metadata',
   ref,
   onTimeUpdate,
   onCues,
@@ -168,12 +177,15 @@ export function FilmPlayer({
   const locale = useLocale();
   const ui = UI[locale];
   const reducedMotion = useReducedMotion();
+  const visible = usePageVisible();
+  const saveData = useSaveData();
   const [frameRef, inView] = useInView<HTMLDivElement>({ rootMargin: '0px', threshold: 0.35 });
   const videoRef = useRef<HTMLVideoElement>(null);
   // FE-15: no media request until the player is within ~600 px of the viewport (`preload="none"` and no `src` before).
   const [near, setNear] = useState(false);
   const [activated, setActivated] = useState(false);
   const [playing, setPlaying] = useState(false);
+  const [presentedUrl, setPresentedUrl] = useState<string | null>(null);
   const [muted, setMuted] = useState(ambient);
   const [time, setTime] = useState(0);
   const [duration, setDuration] = useState(0);
@@ -183,7 +195,7 @@ export function FilmPlayer({
   const [fullscreen, setFullscreen] = useState(false);
   const path = typeof src === 'string' ? src : src[locale];
   const url = mediaUrl(path);
-  const ambientActive = ambient && !activated && !reducedMotion;
+  const ambientActive = ambient && !activated && !reducedMotion && !saveData;
   const [cues, setCues] = useState<Cue[]>([]);
   const captionPath = captions?.[locale];
   // A seek or play asked for before the source was attached; applied as soon as it is.
@@ -257,11 +269,12 @@ export function FilmPlayer({
   // Ambient preview plays only while visible, always muted; it never runs under reduced motion.
   useEffect(() => {
     const video = videoRef.current;
-    if (!video || !ambientActive || !near) return;
-    video.muted = true;
-    if (inView) void video.play().catch(() => {});
-    else video.pause();
-  }, [ambientActive, inView, near]);
+    if (!video || activated || !near) return;
+    if (ambientActive && inView && visible) {
+      video.muted = true;
+      void video.play().catch(() => {});
+    } else video.pause();
+  }, [activated, ambientActive, inView, near, visible, url]);
 
   // Leaving the viewport pauses a full playback too.
   useEffect(() => {
@@ -295,6 +308,8 @@ export function FilmPlayer({
       const video = videoRef.current;
       if (!video || preparing) return;
       if (!activated) {
+        // Unmuting a running preview does not fire another play event.
+        if (!video.paused) claimPlayback(video);
         setActivated(true);
         video.muted = false;
         setMuted(false);
@@ -353,6 +368,10 @@ export function FilmPlayer({
   const toggleMute = () => {
     const video = videoRef.current;
     if (!video) return;
+    if (!activated) {
+      if (!video.paused) toggle();
+      return;
+    }
     video.muted = !video.muted;
     setMuted(video.muted);
   };
@@ -383,6 +402,7 @@ export function FilmPlayer({
   };
 
   const showControls = activated;
+  const starting = activated && playing && presentedUrl !== url && !preparing;
   const progress = duration > 0 ? time / duration : 0;
   const playLabel = playing ? ui.pause : ui.play;
   const muteLabel = muted ? ui.unmute : ui.mute;
@@ -394,6 +414,7 @@ export function FilmPlayer({
     // eslint-disable-next-line jsx-a11y-x/no-static-element-interactions -- delegated keydown from the focusable controls inside
     <div
       ref={frameRef}
+      aria-busy={starting}
       className={cn(
         'group relative isolate overflow-hidden rounded-3xl bg-stage shadow-window [&:fullscreen]:rounded-none',
         className,
@@ -417,21 +438,23 @@ export function FilmPlayer({
       {/* eslint-disable-next-line jsx-a11y-x/media-has-caption -- captions come from the WebVTT file and render as the brand-styled overlay below; a <track> would show them twice */}
       <video
         ref={videoRef}
-        className="absolute inset-0 size-full object-cover [:fullscreen>&]:object-contain"
+        className={cn(
+          'absolute inset-0 size-full object-cover [:fullscreen>&]:object-contain',
+          posterSet && (presentedUrl !== url || failed) && 'opacity-0',
+        )}
         poster={posterSet ? undefined : poster}
-        // Nothing loads until the player is near the viewport; then metadata loads up front, so a missing or unplayable
-        // file shows its state instead of a dead play button. (`preload` before `src`: both change in the same commit.)
-        preload={near ? 'metadata' : 'none'}
+        // Keep src ready for a synchronous play() in the click handler even when preloading is disabled.
+        preload={near && !saveData ? preload : 'none'}
         playsInline
         muted={muted}
         loop={ambientActive}
         aria-label={title}
         onPlay={(event) => {
           setPlaying(true);
-          if (ambientActive) return;
-          const video = event.currentTarget;
-          if (playingWithSound && playingWithSound !== video) playingWithSound.pause();
-          playingWithSound = video;
+          if (!ambientActive) claimPlayback(event.currentTarget);
+        }}
+        onPlaying={() => {
+          setPresentedUrl(url);
         }}
         onPause={() => {
           setPlaying(false);
@@ -456,6 +479,14 @@ export function FilmPlayer({
           setFailed(true);
         }}
       />
+
+      {starting ? (
+        <div aria-hidden className="pointer-events-none absolute inset-0 grid place-items-center">
+          <span className="material-hud rounded-full p-3 text-fg">
+            <LoaderCircle className="size-6 motion-safe:animate-spin" />
+          </span>
+        </div>
+      ) : null}
 
       {badge ? (
         // Above the play overlay and status (z-10), outside the controls' hover fade; clicks pass through to the player.

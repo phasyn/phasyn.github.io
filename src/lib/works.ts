@@ -1,4 +1,4 @@
-import { useSyncExternalStore } from 'react';
+import { useState, useSyncExternalStore } from 'react';
 import type { SlateEntry } from '../i18n/works.ts';
 import type { Work } from '../site/works.ts';
 
@@ -6,6 +6,11 @@ import type { Work } from '../site/works.ts';
 export const MIN_PUBLISHED = 6;
 
 export type WallEntry = { kind: 'work'; work: Work } | { kind: 'slate'; entry: SlateEntry };
+
+/** Keep the original H3 disclosure on earlier works when mixing collections. */
+export function workBadge(work: Work): 'relay' | 'h3' {
+  return work.features.includes('animation') ? 'relay' : 'h3';
+}
 
 /** Featured works first (by rank), then the rest in importer order. */
 export function rankedWorks(works: readonly Work[]): Work[] {
@@ -37,17 +42,9 @@ export function formatLength(seconds: number): string {
 }
 
 /** Network Information API (Chromium): `saveData` is the user's Data Saver / Lite mode. */
-type SaveDataNavigator = Navigator & { connection?: { saveData?: boolean } };
+type SaveDataNavigator = Navigator & { connection?: { saveData?: boolean; effectiveType?: string } };
 
 const LARGE = '(min-width: 1440px)';
-
-function subscribeLarge(onChange: () => void) {
-  const query = window.matchMedia(LARGE);
-  query.addEventListener('change', onChange);
-  return () => {
-    query.removeEventListener('change', onChange);
-  };
-}
 
 /** The visitor asked to save data. The server snapshot assumes yes, so nothing heavy is promised in prerendered HTML. */
 export function useSaveData(): boolean {
@@ -59,15 +56,14 @@ export function useSaveData(): boolean {
 }
 
 /**
- * Which copy of a work to play: the full-size master on viewports at least 1440 px wide (device pixel ratio ≥ 1, no
- * Save-Data), the 1280-wide (720p) web copy everywhere else (phones, the server).
+ * Pick the rendition once per player. Crossing 1440 px during playback (e.g. entering full screen)
+ * must not replace the source, discard buffered bytes and reset the playhead. No src is attached during SSR.
  */
 export function useWorkSource(work: Work): string {
-  const saveData = useSaveData();
-  const large = useSyncExternalStore(
-    subscribeLarge,
-    () => window.matchMedia(LARGE).matches && window.devicePixelRatio >= 1,
-    () => false,
-  );
-  return large && !saveData ? work.media.hd : work.media.web;
+  const [hd] = useState(() => {
+    if (typeof window === 'undefined' || !window.matchMedia(LARGE).matches || window.devicePixelRatio < 1) return false;
+    const network = (navigator as SaveDataNavigator).connection;
+    return !network?.saveData && !['slow-2g', '2g', '3g'].includes(network?.effectiveType ?? '');
+  });
+  return hd ? work.media.hd : work.media.web;
 }

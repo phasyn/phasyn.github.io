@@ -1,7 +1,7 @@
 import { Clock } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { cn } from '../../lib/cn.ts';
-import { formatLength, useWorkSource, type WallEntry } from '../../lib/works.ts';
+import { formatLength, useWorkSource, workBadge, type WallEntry } from '../../lib/works.ts';
 import { useLocale } from '../../i18n/locale.tsx';
 import { WORKS_COPY } from '../../i18n/works.ts';
 import type { Work, WorkOrientation } from '../../site/works.ts';
@@ -65,11 +65,12 @@ function RealCard({
     <CardShell className={className}>
       <FilmPlayer
         src={src}
+        preload="none"
         poster={work.media.poster.src}
         posterSet={{ srcSet: work.media.poster.srcSet, sizes }}
         title={copy.videoLabel(title)}
         aspect={ASPECT[work.orientation]}
-        badge="h3"
+        badge={workBadge(work)}
         className="rounded-xl shadow-none"
       />
       <figcaption className="grid gap-2 px-1.5 pb-1.5">

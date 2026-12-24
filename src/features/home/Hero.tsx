@@ -1,22 +1,22 @@
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Play } from 'lucide-react';
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { GitHubMark } from '../../components/brand/ExternalMarks.tsx';
 import { RevealText } from '../../components/fx/index.ts';
 import { CaptureStage } from '../../components/media/CaptureStage.tsx';
-import { AiBadge } from '../../components/ui/AiBadge.tsx';
-import { ButtonLink } from '../../components/ui/Button.tsx';
+import { AiBadge, type AiBadgeVariant } from '../../components/ui/AiBadge.tsx';
+import { buttonClass, ButtonLink } from '../../components/ui/Button.tsx';
 import { HelpWanted } from '../../components/ui/HelpWanted.tsx';
 import { useCopy, useLocale } from '../../i18n/locale.tsx';
 import type { ArtImage } from '../../lib/assets.ts';
 import { cn } from '../../lib/cn.ts';
-import { useHydrated, useReducedMotion } from '../../lib/hooks.ts';
+import { useHydrated, useInView, usePageVisible, useReducedMotion } from '../../lib/hooks.ts';
 import { mediaUrl } from '../../lib/media.ts';
-import { useSaveData, useWorkSource } from '../../lib/works.ts';
+import { useSaveData, workBadge } from '../../lib/works.ts';
 import { artSources } from '../../site/art.ts';
 import { LINKS, pagePath } from '../../site/config.ts';
 import type { Work } from '../../site/works.ts';
 import { HOME } from './copy.ts';
-import { HERO, HERO_PORTRAIT } from './data.ts';
+import { HERO, HERO_PORTRAIT, INTRO_FILM_READY } from './data.ts';
 
 const at = (ms: number): CSSProperties => ({ '--home-at': `${String(ms)}ms` });
 
@@ -39,14 +39,14 @@ export function Hero() {
       {fullBleed ? <div aria-hidden className="home-hero-scrim absolute inset-0 -z-10" /> : null}
       <HeroCopy
         fullBleed={fullBleed}
-        badge={HERO.kind === 'work' ? 'h3' : HERO.kind === 'art' ? HERO.image.badge : null}
+        badge={HERO.kind === 'work' ? workBadge(HERO.work) : HERO.kind === 'art' ? HERO.image.badge : null}
       />
       {HERO.kind === 'capture' ? <HeroCapture /> : null}
     </section>
   );
 }
 
-function HeroCopy({ fullBleed, badge }: { fullBleed: boolean; badge: 'h3' | 'qwen' | 'mixed' | null }) {
+function HeroCopy({ fullBleed, badge }: { fullBleed: boolean; badge: AiBadgeVariant | null }) {
   const locale = useLocale();
   const t = useCopy(HOME).hero;
   return (
@@ -83,6 +83,11 @@ function HeroCopy({ fullBleed, badge }: { fullBleed: boolean; badge: 'h3' | 'qwe
           {t.works}
           <ArrowRight aria-hidden />
         </ButtonLink>
+        {badge === 'relay' && INTRO_FILM_READY ? (
+          <a href="#film" className={buttonClass('secondary', 'lg')}>
+            <Play aria-hidden /> {t.watchFilm}
+          </a>
+        ) : null}
         <ButtonLink href={LINKS.studioRepo} variant="secondary" size="lg" icon={<GitHubMark className="size-4" />}>
           {t.github}
         </ButtonLink>
@@ -92,7 +97,6 @@ function HeroCopy({ fullBleed, badge }: { fullBleed: boolean; badge: 'h3' | 'qwe
           className="home-in flex flex-wrap items-center gap-2 text-caption text-fg-secondary md:absolute md:right-(--site-gutter) md:bottom-6 md:justify-end"
           style={at(400)}
         >
-          <span className="text-on-fx">{t.madeWith}</span>
           <AiBadge variant={badge} />
         </p>
       ) : null}
@@ -155,35 +159,35 @@ function HeroStill({ image }: { image: ArtImage }) {
 }
 
 /**
- * The featured work as a backdrop: the poster paints first (it is the LCP); the video (1280-wide copy on phones, the
- * 2560 master on large screens) attaches after hydration and plays muted in a loop only while on screen, never under reduced
+ * The featured work as a backdrop: the poster paints first (it is the LCP); the lightweight
+ * 1280-wide copy attaches after hydration and plays muted in a loop only while on screen, never under reduced
  * motion or Save-Data. Decorative: the work itself, with sound and controls, is on the Showcase page.
  */
 function HeroVideo({ work }: { work: Work }) {
-  const src = useWorkSource(work);
+  const src = work.media.web;
   const saveData = useSaveData();
   const reduced = useReducedMotion();
   const hydrated = useHydrated();
+  // The fixed header and anchor padding still cover the last sliver after jumping to the film.
+  const [backdrop, inView] = useInView<HTMLDivElement>({ rootMargin: '-112px 0px 0px' });
+  const visible = usePageVisible();
   const videoRef = useRef<HTMLVideoElement>(null);
   const [playing, setPlaying] = useState(false);
   const live = hydrated && !reduced && !saveData;
+  // Match the harbor shot's face across the poster-to-video handoff, including shallow crops.
+  const focus = workBadge(work) === 'relay' ? '55% 24%' : '50% 50%';
 
   useEffect(() => {
     const video = videoRef.current;
-    if (!live || !video) return;
-    const observer = new IntersectionObserver(([entry]) => {
-      if (entry?.isIntersecting) void video.play().catch(() => undefined);
-      else video.pause();
-    });
-    observer.observe(video);
+    if (!live || !video || !inView || !visible) return;
+    void video.play().catch(() => undefined);
     return () => {
-      observer.disconnect();
       video.pause();
     };
-  }, [live, src]);
+  }, [live, src, inView, visible]);
 
   return (
-    <div aria-hidden className="home-hero-media absolute inset-0 -z-20">
+    <div ref={backdrop} aria-hidden className="home-hero-media absolute inset-0 -z-20">
       <img
         src={work.media.poster.src}
         srcSet={work.media.poster.srcSet}
@@ -194,6 +198,7 @@ function HeroVideo({ work }: { work: Work }) {
         decoding="async"
         fetchPriority="high"
         className="absolute inset-0 size-full object-cover"
+        style={{ objectPosition: focus }}
       />
       {live ? (
         <video
@@ -202,11 +207,15 @@ function HeroVideo({ work }: { work: Work }) {
           muted
           loop
           playsInline
-          preload="metadata"
+          preload="none"
+          style={{ objectPosition: focus }}
           disablePictureInPicture
           tabIndex={-1}
           onPlaying={() => {
             setPlaying(true);
+          }}
+          onError={() => {
+            setPlaying(false);
           }}
           className={cn(
             'absolute inset-0 size-full object-cover transition-opacity duration-700',

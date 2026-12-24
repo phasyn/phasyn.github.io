@@ -8,20 +8,12 @@ import type { Work } from '../../site/works.ts';
 import { WORKS } from '../../site/works.gen.ts';
 
 /**
- * The intro film block on Home (November 2026 film: <media base>/films/intro.<locale>.mp4, titles burned in per locale). Set to
- * false to hide the block, e.g. while a new cut is being made.
+ * Hide the Home film block while a localized cut is unavailable.
  */
 export const INTRO_FILM_READY = true as boolean;
 
-/**
- * Which published works Home features (hero loop, works scene): the battle pieces are one of the site's main showcases, so
- * Home shows only `battle` works; the rest live on the Works page. With no battle work published, Home falls back to the
- * stills and the real captures.
- */
-export const HOME_WORK_CATEGORY = 'battle' as const;
-
-const RANKED = rankedWorks(WORKS.filter((work) => work.category === HOME_WORK_CATEGORY));
-const LANDSCAPE = RANKED.filter((work) => work.orientation === 'landscape');
+// Preserve the film's shot order across genres, with the opening harbor scene first.
+const LANDSCAPE = rankedWorks(WORKS).filter((work) => work.orientation === 'landscape');
 
 export type HeroVisual =
   { kind: 'work'; work: Work } | { kind: 'art'; image: ArtImage } | { kind: 'capture' } | { kind: 'none' };
@@ -55,14 +47,9 @@ export const PROMPT_VISUAL: { kind: 'capture' } | { kind: 'work'; work: Work } |
     ? { kind: 'work', work: LANDSCAPE[0] }
     : null;
 
-/** Scene 2: three works made with a character reference, else three stills of one character; fewer → no scene. */
-export const REFERENCE_VISUAL: { kind: 'works'; works: Work[] } | { kind: 'art'; images: ArtImage[] } | null = (() => {
-  // The stills show one character in three game looks, which is the point of this scene; works are the fallback.
-  const images = artImages(REFERENCE_ART);
-  if (images.length >= 3) return { kind: 'art', images: images.slice(0, 3) };
-  const works = LANDSCAPE.filter((work) => work.features.includes('characterRef')).slice(0, 3);
-  return works.length === 3 ? { kind: 'works', works } : null;
-})();
+/** Only these stills depict the same character across three settings. */
+const references = artImages(REFERENCE_ART);
+export const REFERENCE_VISUAL = references.length >= 3 ? references.slice(0, 3) : null;
 
 /** Scene 3: the A/B compare capture, else the take strip of the Shot workspace. */
 export const TAKES_CAPTURE = hasCapture('shot-takes-compare')
@@ -81,5 +68,5 @@ export const UPSCALE_PAIR = (() => {
   return before && after && after.key === 'upscale-2x' ? { before, after } : null;
 })();
 
-/** Battle preview: up to six landscape battle works; fewer than three → no scene. */
-export const PREVIEW_WORKS: readonly Work[] = LANDSCAPE.length >= 3 ? LANDSCAPE.slice(0, 6) : [];
+/** The seven chapters of Star Relay, spanning all genres. */
+export const PREVIEW_WORKS: readonly Work[] = LANDSCAPE.length >= 3 ? LANDSCAPE.slice(0, 7) : [];

@@ -200,16 +200,13 @@ export const TOUR: Copy<TourCopy> = {
       'export-dialog': '範圍、尺寸、畫質',
     },
     videos: {
-      'character-to-shot':
-        '從素材庫看角色圖，到鏡頭的「參考」分頁確認 @Image1，寫 Prompt，再從「修正與建議」預覽一條修正、一鍵套用。',
-      'pick-take':
-        '用方向鍵切換 take，分割和並排做 A/B 比較，按「Use This Take」，打開變體設定，再把一個 take 的設定套回鏡頭。',
-      edit: '來源和節目監看器、J/K/L 播放、剃刀切開、波紋修剪、在畫面上拖曳變形框、開啟衝擊格、改成一拍二，最後播放剪好的段落。',
-      export: '標好入點和出點，打開「匯出影片」，選範圍、尺寸和畫質，看一下進階選項；最後按取消，沒有真的匯出。',
-      'image-studio':
-        '圖片清單和每張的結果、原圖與白底切換、寫 Prompt、選尺寸、參考圖、取樣設定、一次 4 張，以及比較 take。',
+      'character-to-shot': '從專案素材庫進入「構圖預演」，把第二張原畫延後兩格，再播放七個場景，檢查新的節奏。',
+      'pick-take': '切換到第二個版本，拖動 A/B 分隔線，讓兩版在同一時間點並排播放，再選用其中一版。',
+      edit: '在來源監看器預覽日晷藏書殿，對照節目畫面。用剃刀切開晨港的片段，再調高飽和度。',
+      export: '設定入點與出點，選擇 1080p、標準畫質和快速編碼，查看專案可攜檔選項後取消。',
+      'image-studio': '在素材庫查看新原畫，畫一筆遮罩再復原，切換分塊解碼，最後預覽星庭。',
     },
-    video: { note: '操作錄影 · 英文介面 · 配樂與介面音效', playWithSound: '有聲播放' },
+    video: { note: '傳星 · v1.2.0 實機錄影 · 英文介面 · 示範專案', playWithSound: '有聲播放' },
     faqTitle: '常見問題',
     closing: { title: '這就是它的工作方式', about: '為什麼要做它' },
   },
@@ -393,19 +390,15 @@ export const TOUR: Copy<TourCopy> = {
     },
     videos: {
       'character-to-shot':
-        'アセットライブラリでキャラクター画像を見て、ショットの「参照」タブで @Image1 を確認し、プロンプトを書き、「修正と提案」で修正をプレビューしてワンクリックで適用します。',
-      'pick-take':
-        '矢印キーでテイクを切り替え、分割と並べて表示で A/B 比較し、「Use This Take」を押し、バリエーション設定を開き、テイクの設定をショットに戻します。',
-      edit: 'ソースとプログラムのモニター、J/K/L での再生、レーザーでカット、リップルトリム、画面上で変形ボックスをドラッグ、インパクトフレームをオン、2 コマ打ちに変更、最後に編集した部分を再生します。',
+        '素材ライブラリを確認し、プレビズで 2 枚目の原画を 2 フレーム遅らせて、7 つの場面を続けて再生します。',
+      'pick-take': '2 つ目のテイクを選び、A/B 比較の境界線を動かします。2 画面を同期再生して採用するテイクを決めます。',
+      edit: 'ソースモニターで日時計の図書館を確認し、プログラムモニターと見比べます。港のクリップを分割して彩度を上げます。',
       export:
-        'イン点とアウト点を打ち、「動画を書き出し」を開いて範囲・サイズ・画質を選び、詳細設定を確認します。最後はキャンセルで、実際には書き出していません。',
+        'イン点とアウト点を打ち、1080p、標準画質、高速エンコードを選択。ポータブルアーカイブの設定を確認してキャンセルします。',
       'image-studio':
-        '画像一覧とそれぞれの結果、元画像と白背景の切り替え、プロンプト、サイズ、参照画像、サンプリング設定、一度に 4 枚、テイクの比較。',
+        '新しい原画を選び、マスクを描いて元に戻します。タイルデコードに切り替え、星の庭をプレビューします。',
     },
-    video: {
-      note: '操作の録画 · 英語 UI · 音楽と UI 効果音付き',
-      playWithSound: '音声付きで再生',
-    },
+    video: { note: '星のリレー · v1.2.0 実機録画 · 英語 UI · サンプルプロジェクト', playWithSound: '音声付きで再生' },
     faqTitle: 'よくある質問',
     closing: { title: 'これが使い方のすべて', about: 'なぜ作ったのか' },
   },
@@ -588,17 +581,17 @@ export const TOUR: Copy<TourCopy> = {
     },
     videos: {
       'character-to-shot':
-        'Browse the characters in the asset library, check @Image1 on the shot’s References tab, write the prompt, then preview one fix from Fixes & Suggestions and apply it in one click.',
+        'Open the project library and Shot previsualization. Move the second drawing two frames later, then play all seven scenes to check the rhythm.',
       'pick-take':
-        'Step through takes with the arrow keys, compare two in split and side-by-side view, press Use This Take, open the variant settings and copy one take’s settings back to the shot.',
-      edit: 'Source and Program monitors, J/K/L playback, a razor cut, a ripple trim, the transform box dragged in the picture, impact frames switched on, animation on twos, then the cut played back.',
+        'Switch to the second take. Drag the A/B divider, play both versions in sync and choose the one to use.',
+      edit: 'Preview the sun library in Source beside the Program monitor. Split the harbor clip with the razor and raise its saturation.',
       export:
-        'Mark in and out, open Export Video, choose range, size and quality, look at the advanced options, then cancel; nothing is exported.',
+        'Mark In and Out, choose 1080p, standard quality and fast encoding, then inspect the portable archive options and cancel.',
       'image-studio':
-        'The image list and each result, original vs. white background, the prompt, the size, a reference image, sampling settings, four images at once and the takes side by side.',
+        'Browse the new artwork, paint and undo a mask stroke, switch to tiled decoding and preview the star garden.',
     },
     video: {
-      note: 'Screen recording · English UI · music and UI sounds',
+      note: 'Star Relay · v1.2.0 screen recording · English UI · Sample project',
       playWithSound: 'Play with sound',
     },
     faqTitle: 'Questions',

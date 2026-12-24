@@ -9,7 +9,7 @@
 //                                                  landscape or portrait, read from the size (src/lib/assets.ts `portrait`)
 //   public/images/tour/<key>-poster.webp + <key>-poster-960.webp
 //                                                  posters of the Tour screen recordings (both required); the recording
-//                                                  itself, tour/<key>.mp4, is large media served from the media base
+//                                                  itself, tour/star-relay-<key>.mp4, is large media served from the media base
 //                                                  (public/media during review, VITE_MEDIA_BASE in production), like works
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';

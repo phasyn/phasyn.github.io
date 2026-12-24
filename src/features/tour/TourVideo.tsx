@@ -10,7 +10,7 @@ interface TourVideoProps {
 }
 
 /**
- * One screen recording of the real app, with its music and UI sounds, in the site's film player: the responsive poster
+ * One screen recording of the real app, with its instrumental music, in the site's film player: the responsive poster
  * paints first; while on screen the recording loops muted as a preview (not under reduced motion or Save-Data). The big
  * "play with sound" button starts it over from the beginning with sound and brings up play/pause, the seek bar with the
  * time, mute and full screen (keyboard: Space/K, ← →, M, F). Only one film plays with sound at a time across the page.

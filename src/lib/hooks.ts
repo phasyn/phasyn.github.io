@@ -28,6 +28,22 @@ export function useHydrated(): boolean {
   );
 }
 
+function subscribeVisibility(onChange: () => void) {
+  document.addEventListener('visibilitychange', onChange);
+  return () => {
+    document.removeEventListener('visibilitychange', onChange);
+  };
+}
+
+/** Ambient videos should yield the decoder in a background tab. */
+export function usePageVisible(): boolean {
+  return useSyncExternalStore(
+    subscribeVisibility,
+    () => !document.hidden,
+    () => false,
+  );
+}
+
 /** Whether the element intersects the viewport (with margin); stays false on the server. */
 export function useInView<T extends Element>(
   options: IntersectionObserverInit = { rootMargin: '200px 0px' },

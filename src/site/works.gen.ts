@@ -3,178 +3,234 @@ import type { Work } from './works.ts';
 
 export const WORKS: readonly Work[] = [
   {
-    "slug": "complete-seal",
+    "slug": "star-harbor",
     "title": {
-      "zh-hant": "完全封禁",
-      "ja": "完全なる封印",
-      "en": "The Complete Seal"
-    },
-    "jaFallback": false,
-    "category": "battle",
-    "orientation": "landscape",
-    "seconds": 8.71,
-    "fps": 24,
-    "width": 2560,
-    "height": 1472,
-    "features": [
-      "oneTake",
-      "characterRef",
-      "steps8",
-      "softvl2x",
-      "sound"
-    ],
-    "run": "e334e442",
-    "seed": 20263311,
-    "media": {
-      "web": "works/complete-seal.web.mp4",
-      "hd": "works/complete-seal.hd.mp4",
-      "poster": {
-        "src": "/images/works/complete-seal-poster-1920.webp",
-        "srcSet": "/images/works/complete-seal-poster-1920.webp 1920w, /images/works/complete-seal-poster-1280.webp 1280w, /images/works/complete-seal-poster-640.webp 640w",
-        "width": 1920,
-        "height": 1104
-      }
-    },
-    "featured": null
-  },
-  {
-    "slug": "worlds-net",
-    "title": {
-      "zh-hant": "千萬世界",
-      "ja": "一千万の世界",
-      "en": "Ten Million Worlds"
-    },
-    "jaFallback": false,
-    "category": "battle",
-    "orientation": "landscape",
-    "seconds": 8.71,
-    "fps": 24,
-    "width": 2560,
-    "height": 1472,
-    "features": [
-      "oneTake",
-      "characterRef",
-      "steps8",
-      "softvl2x",
-      "sound"
-    ],
-    "run": "9d69915f",
-    "seed": 20263300,
-    "media": {
-      "web": "works/worlds-net.web.mp4",
-      "hd": "works/worlds-net.hd.mp4",
-      "poster": {
-        "src": "/images/works/worlds-net-poster-1920.webp",
-        "srcSet": "/images/works/worlds-net-poster-1920.webp 1920w, /images/works/worlds-net-poster-1280.webp 1280w, /images/works/worlds-net-poster-640.webp 640w",
-        "width": 1920,
-        "height": 1104
-      }
-    },
-    "featured": null
-  },
-  {
-    "slug": "grassland-run",
-    "title": {
-      "zh-hant": "大草原奔跑",
-      "ja": "草原を駆ける",
-      "en": "Across the Grassland"
+      "zh-hant": "晨港追光",
+      "ja": "朝の港を駆けて",
+      "en": "Chasing the Dawn"
     },
     "jaFallback": false,
     "category": "daily",
     "orientation": "landscape",
-    "seconds": 8.71,
+    "seconds": 4,
     "fps": 24,
     "width": 2560,
     "height": 1472,
     "features": [
-      "oneTake",
+      "animation",
       "characterRef",
-      "steps8",
-      "softvl2x",
-      "sound"
+      "postSound"
     ],
-    "run": "24ad7892",
-    "seed": 20261870,
+    "run": "5a1eb207",
+    "seed": 8135083,
     "media": {
-      "web": "works/grassland-run.web.mp4",
-      "hd": "works/grassland-run.hd.mp4",
+      "web": "works/star-harbor.web.mp4",
+      "hd": "works/star-harbor.hd.mp4",
       "poster": {
-        "src": "/images/works/grassland-run-poster-1920.webp",
-        "srcSet": "/images/works/grassland-run-poster-1920.webp 1920w, /images/works/grassland-run-poster-1280.webp 1280w, /images/works/grassland-run-poster-640.webp 640w",
+        "src": "/images/works/star-harbor-poster-1920.webp",
+        "srcSet": "/images/works/star-harbor-poster-1920.webp 1920w, /images/works/star-harbor-poster-1280.webp 1280w, /images/works/star-harbor-poster-640.webp 640w",
         "width": 1920,
         "height": 1104
       }
     },
-    "featured": null
+    "featured": 1
   },
   {
-    "slug": "island-stroll",
+    "slug": "star-archive",
     "title": {
-      "zh-hant": "海邊小鎮散步",
-      "ja": "海辺の町をおさんぽ",
-      "en": "A Seaside Stroll"
-    },
-    "jaFallback": false,
-    "category": "daily",
-    "orientation": "landscape",
-    "seconds": 8.71,
-    "fps": 24,
-    "width": 2560,
-    "height": 1472,
-    "features": [
-      "oneTake",
-      "characterRef",
-      "steps8",
-      "softvl2x",
-      "sound"
-    ],
-    "run": "e8fc4f3e",
-    "seed": 20261820,
-    "media": {
-      "web": "works/island-stroll.web.mp4",
-      "hd": "works/island-stroll.hd.mp4",
-      "poster": {
-        "src": "/images/works/island-stroll-poster-1920.webp",
-        "srcSet": "/images/works/island-stroll-poster-1920.webp 1920w, /images/works/island-stroll-poster-1280.webp 1280w, /images/works/island-stroll-poster-640.webp 640w",
-        "width": 1920,
-        "height": 1104
-      }
-    },
-    "featured": null
-  },
-  {
-    "slug": "ruins-runes",
-    "title": {
-      "zh-hant": "雨中廢墟的符文",
-      "ja": "雨の廃墟のルーン",
-      "en": "Runes in the Rain"
+      "zh-hant": "日晷藏書殿",
+      "ja": "日時計の書庫",
+      "en": "The Solar Archive"
     },
     "jaFallback": false,
     "category": "fantasy",
     "orientation": "landscape",
-    "seconds": 8.71,
+    "seconds": 5,
     "fps": 24,
     "width": 2560,
     "height": 1472,
     "features": [
-      "oneTake",
+      "animation",
       "characterRef",
-      "steps8",
-      "softvl2x",
-      "sound"
+      "postSound"
     ],
-    "run": "9e30c7f9",
-    "seed": 20261800,
+    "run": "282e8a9c",
+    "seed": 8134231,
     "media": {
-      "web": "works/ruins-runes.web.mp4",
-      "hd": "works/ruins-runes.hd.mp4",
+      "web": "works/star-archive.web.mp4",
+      "hd": "works/star-archive.hd.mp4",
       "poster": {
-        "src": "/images/works/ruins-runes-poster-1920.webp",
-        "srcSet": "/images/works/ruins-runes-poster-1920.webp 1920w, /images/works/ruins-runes-poster-1280.webp 1280w, /images/works/ruins-runes-poster-640.webp 640w",
+        "src": "/images/works/star-archive-poster-1920.webp",
+        "srcSet": "/images/works/star-archive-poster-1920.webp 1920w, /images/works/star-archive-poster-1280.webp 1280w, /images/works/star-archive-poster-640.webp 640w",
         "width": 1920,
         "height": 1104
       }
     },
-    "featured": null
+    "featured": 2
+  },
+  {
+    "slug": "star-lake",
+    "title": {
+      "zh-hant": "水鏡扇舞",
+      "ja": "水鏡の舞",
+      "en": "The Mirror Lake Dance"
+    },
+    "jaFallback": false,
+    "category": "fantasy",
+    "orientation": "landscape",
+    "seconds": 1.63,
+    "fps": 24,
+    "width": 2560,
+    "height": 1472,
+    "features": [
+      "animation",
+      "characterRef",
+      "postSound"
+    ],
+    "run": "48271f08",
+    "seed": 8137663,
+    "media": {
+      "web": "works/star-lake.web.mp4",
+      "hd": "works/star-lake.hd.mp4",
+      "poster": {
+        "src": "/images/works/star-lake-poster-1920.webp",
+        "srcSet": "/images/works/star-lake-poster-1920.webp 1920w, /images/works/star-lake-poster-1280.webp 1280w, /images/works/star-lake-poster-640.webp 640w",
+        "width": 1920,
+        "height": 1104
+      }
+    },
+    "featured": 3
+  },
+  {
+    "slug": "star-express",
+    "title": {
+      "zh-hant": "雨夜列車",
+      "ja": "雨の夜行列車",
+      "en": "Rain on the Night Express"
+    },
+    "jaFallback": false,
+    "category": "daily",
+    "orientation": "landscape",
+    "seconds": 5,
+    "fps": 24,
+    "width": 2560,
+    "height": 1472,
+    "features": [
+      "animation",
+      "characterRef",
+      "postSound"
+    ],
+    "run": "96595def",
+    "seed": 8134293,
+    "media": {
+      "web": "works/star-express.web.mp4",
+      "hd": "works/star-express.hd.mp4",
+      "poster": {
+        "src": "/images/works/star-express-poster-1920.webp",
+        "srcSet": "/images/works/star-express-poster-1920.webp 1920w, /images/works/star-express-poster-1280.webp 1280w, /images/works/star-express-poster-640.webp 640w",
+        "width": 1920,
+        "height": 1104
+      }
+    },
+    "featured": 4
+  },
+  {
+    "slug": "star-ice",
+    "title": {
+      "zh-hant": "極光彼端",
+      "ja": "極光の彼方",
+      "en": "Beyond the Aurora"
+    },
+    "jaFallback": false,
+    "category": "fantasy",
+    "orientation": "landscape",
+    "seconds": 5,
+    "fps": 24,
+    "width": 2560,
+    "height": 1472,
+    "features": [
+      "animation",
+      "characterRef",
+      "postSound"
+    ],
+    "run": "09a8acb5",
+    "seed": 8134324,
+    "media": {
+      "web": "works/star-ice.web.mp4",
+      "hd": "works/star-ice.hd.mp4",
+      "poster": {
+        "src": "/images/works/star-ice-poster-1920.webp",
+        "srcSet": "/images/works/star-ice-poster-1920.webp 1920w, /images/works/star-ice-poster-1280.webp 1280w, /images/works/star-ice-poster-640.webp 640w",
+        "width": 1920,
+        "height": 1104
+      }
+    },
+    "featured": 5
+  },
+  {
+    "slug": "star-eclipse",
+    "title": {
+      "zh-hant": "月蝕之刃",
+      "ja": "月蝕の刃",
+      "en": "Eclipse Blade"
+    },
+    "jaFallback": false,
+    "category": "battle",
+    "orientation": "landscape",
+    "seconds": 4,
+    "fps": 24,
+    "width": 2560,
+    "height": 1472,
+    "features": [
+      "animation",
+      "characterRef",
+      "postSound"
+    ],
+    "run": "e00b4a22",
+    "seed": 8136469,
+    "media": {
+      "web": "works/star-eclipse.web.mp4",
+      "hd": "works/star-eclipse.hd.mp4",
+      "poster": {
+        "src": "/images/works/star-eclipse-poster-1920.webp",
+        "srcSet": "/images/works/star-eclipse-poster-1920.webp 1920w, /images/works/star-eclipse-poster-1280.webp 1280w, /images/works/star-eclipse-poster-640.webp 640w",
+        "width": 1920,
+        "height": 1104
+      }
+    },
+    "featured": 6
+  },
+  {
+    "slug": "star-garden",
+    "title": {
+      "zh-hant": "掌心星庭",
+      "ja": "手のひらの星庭",
+      "en": "A Garden of Stars"
+    },
+    "jaFallback": false,
+    "category": "fantasy",
+    "orientation": "landscape",
+    "seconds": 5,
+    "fps": 24,
+    "width": 2560,
+    "height": 1472,
+    "features": [
+      "animation",
+      "characterRef",
+      "postSound"
+    ],
+    "run": "f9e71ea5",
+    "seed": 8134386,
+    "media": {
+      "web": "works/star-garden.web.mp4",
+      "hd": "works/star-garden.hd.mp4",
+      "poster": {
+        "src": "/images/works/star-garden-poster-1920.webp",
+        "srcSet": "/images/works/star-garden-poster-1920.webp 1920w, /images/works/star-garden-poster-1280.webp 1280w, /images/works/star-garden-poster-640.webp 640w",
+        "width": 1920,
+        "height": 1104
+      }
+    },
+    "featured": 7
   }
 ];
