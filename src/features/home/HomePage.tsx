@@ -1,11 +1,11 @@
 import './home.css';
 import { Fragment, type ReactNode } from 'react';
+import { useNightSignal } from '../../components/media/NightSignal.tsx';
 import { useCopy } from '../../i18n/locale.tsx';
 import type { SceneArtId } from '../../site/art.ts';
 import { HOME } from './copy.ts';
 import {
   EDIT_READY,
-  INTRO_FILM_READY,
   PLUGINS_READY,
   PREVIEW_WORKS,
   PROMPT_VISUAL,
@@ -46,6 +46,7 @@ function opening(id: Entry[0]): ReactNode {
  */
 export function HomePage() {
   const t = useCopy(HOME);
+  const film = useNightSignal();
   const promptWork = PROMPT_VISUAL?.kind === 'work' ? PROMPT_VISUAL.work : null;
   const takes = TAKES_CAPTURE;
   const scenes: Entry[] = [
@@ -158,9 +159,9 @@ export function HomePage() {
 
   return (
     <>
-      <Hero />
+      <Hero canWatch={film.status === 'ready'} />
       <Directing />
-      {INTRO_FILM_READY ? <FilmScene /> : null}
+      <FilmScene access={film} />
       {shown.map(([id, render], i) => (
         <Fragment key={id}>
           {opening(id)}

@@ -70,13 +70,26 @@ single-line `eslint-disable-next-line` needs a reason after `--`.
 
 ## Night Signal production study
 
-The three localized showcase pages use a hand-drawn railway illustration and an interactive account of the production.
+The three localized showcase pages open with the 23-second film and an interactive account of the production.
+The home player offers five chapter jumps, all tied to the same 24 fps edit.
 The [pipeline diagram](public/data/night-signal-pipeline.svg) follows one reference through conditioning, joint denoising,
 separate video and audio decoders and the final edit. The [JSON](public/data/night-signal.json) records the actual settings,
 timing definitions, all eleven runs, cut ranges and export measurements. The [CSV](public/data/night-signal.csv) contains
 the same run rows for analysis. Frame starts are inclusive and ends exclusive. Stage timings can overlap across batches.
 
-The public build ships diagrams and measurements. The [H3 license](https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/42ed227ee7df40d41602854ae760620d6eb651fe/LICENSE)
+### Film delivery
+
+[The player](src/components/media/NightSignal.tsx) checks availability on the same origin before attaching
+the poster or player. Playback starts on demand. The [media Worker](edge/night-signal.mjs) checks the
+edge country on every request, including direct links, HEAD and byte ranges. A missing location or an
+excluded region returns no media. The page keeps its original railway illustration and production study.
+
+The [route](edge/wrangler.jsonc) covers only `/media/night-signal/*`. Deploy it separately from Pages with
+`wrangler deploy --config edge/wrangler.jsonc`. The private R2 binding serves just
+`films/night-signal.mp4` and `images/home/film-poster.webp`. Keep public bucket URLs, preview URLs and
+the development subdomain disabled. The site never sends the cut through the general media dataset.
+
+The [H3 license](https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/42ed227ee7df40d41602854ae760620d6eb651fe/LICENSE)
 restricts where generated outputs can be displayed. Keep footage, screen recordings containing footage and derived posters
 out of the public checkout. The local review build enables playback when its media and posters are present.
 

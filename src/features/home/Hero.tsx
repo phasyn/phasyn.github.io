@@ -16,7 +16,7 @@ import { artSources } from '../../site/art.ts';
 import { LINKS, pagePath } from '../../site/config.ts';
 import type { Work } from '../../site/works.ts';
 import { HOME } from './copy.ts';
-import { HERO, HERO_PORTRAIT, INTRO_FILM_READY } from './data.ts';
+import { HERO, HERO_PORTRAIT } from './data.ts';
 
 const at = (ms: number): CSSProperties => ({ '--home-at': `${String(ms)}ms` });
 
@@ -24,7 +24,7 @@ const at = (ms: number): CSSProperties => ({ '--home-at': `${String(ms)}ms` });
  * The opening: one sentence, two ways in, and the strongest real picture there is (data.ts): a published work as a
  * full-bleed muted shot (its poster is the first paint), else a still, else the real Shot workspace under the type.
  */
-export function Hero() {
+export function Hero({ canWatch }: { canWatch: boolean }) {
   const fullBleed = HERO.kind === 'illustration' || HERO.kind === 'work' || HERO.kind === 'art';
   return (
     <section
@@ -47,6 +47,7 @@ export function Hero() {
       {fullBleed ? <div aria-hidden className="home-hero-scrim absolute inset-0 -z-10" /> : null}
       <HeroCopy
         fullBleed={fullBleed}
+        canWatch={canWatch}
         badge={HERO.kind === 'work' ? 'h3' : HERO.kind === 'art' ? HERO.image.badge : null}
       />
       {HERO.kind === 'capture' ? <HeroCapture /> : null}
@@ -54,7 +55,15 @@ export function Hero() {
   );
 }
 
-function HeroCopy({ fullBleed, badge }: { fullBleed: boolean; badge: AiBadgeVariant | null }) {
+function HeroCopy({
+  fullBleed,
+  badge,
+  canWatch,
+}: {
+  fullBleed: boolean;
+  badge: AiBadgeVariant | null;
+  canWatch: boolean;
+}) {
   const locale = useLocale();
   const t = useCopy(HOME).hero;
   return (
@@ -110,14 +119,12 @@ function HeroCopy({ fullBleed, badge }: { fullBleed: boolean; badge: AiBadgeVari
             {t.works}
             <ArrowRight aria-hidden />
           </ButtonLink>
-          {INTRO_FILM_READY ? (
-            <a href="#film" className={buttonClass('secondary', 'lg')}>
-              <Play aria-hidden /> {t.watchFilm}
-            </a>
-          ) : null}
           <ButtonLink href={LINKS.studioRepo} variant="secondary" size="lg" icon={<GitHubMark className="size-4" />}>
             {t.github}
           </ButtonLink>
+          <a href="#film" className={cn(buttonClass('secondary', 'lg'), !canWatch && 'invisible')}>
+            <Play aria-hidden /> {t.watchFilm}
+          </a>
         </div>
       </div>
       <a className="release-stat home-in" style={at(340)} href={pagePath(locale, 'showcase') + '#attention'}>

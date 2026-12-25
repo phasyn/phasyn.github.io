@@ -7,11 +7,6 @@ import { HERO_ART, HERO_PORTRAIT_ART, REFERENCE_ART, SCENE_ART, type SceneArtId 
 import type { Work } from '../../site/works.ts';
 import { WORKS } from '../../site/works.gen.ts';
 
-/**
- * Hide the Home film block when the film is unavailable.
- */
-export const INTRO_FILM_READY = hasNightSignal;
-
 // Keep story order in the gallery, independently of the backdrop.
 const LANDSCAPE = rankedWorks(hasNightSignal ? WORKS : []).filter((work) => work.orientation === 'landscape');
 

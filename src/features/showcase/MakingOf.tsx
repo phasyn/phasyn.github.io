@@ -1,5 +1,6 @@
 import { ArrowDown, Download } from 'lucide-react';
 import { useState } from 'react';
+import { NightSignal, useNightSignal } from '../../components/media/NightSignal.tsx';
 import { useLocale, type Copy } from '../../i18n/locale.tsx';
 import { WORKS } from '../../site/works.gen.ts';
 import './making.css';
@@ -28,6 +29,7 @@ function useStudyText() {
 
 export function MakingOf({ withFilm }: { withFilm: boolean }) {
   const t = useStudyText();
+  const film = useNightSignal();
   const Heading = withFilm ? 'h2' : 'h1';
   return (
     <article className="signal-study site-container">
@@ -54,34 +56,23 @@ export function MakingOf({ withFilm }: { withFilm: boolean }) {
             ))}
           </div>
         </div>
-        <figure>
-          <img
-            src="/images/night-signal.svg"
-            width="1600"
-            height="900"
-            alt={t(
-              '極光下，一列紅色夜車穿越雪谷。',
-              'オーロラの下、雪の谷を渡る赤い夜行列車。',
-              'A red night train crosses a snowy valley under the aurora.',
-            )}
-          />
-          <figcaption>
-            {t('原創概念插畫', 'オリジナルコンセプト画', 'Original concept illustration')}
-            {withFilm ? null : (
-              <>
-                {' '}
-                ·{' '}
-                <a href={base + 'blob/' + revision + '/LICENSE'}>
-                  {t(
-                    'H3 授權限制影片公開播放的地區',
-                    'H3 の許諾地域により映像の公開を制限',
-                    'Film availability is restricted by the H3 license',
-                  )}
-                </a>
-              </>
-            )}
-          </figcaption>
-        </figure>
+        {withFilm ? (
+          <figure>
+            <img
+              src="/images/night-signal.svg"
+              width="1600"
+              height="900"
+              alt={t(
+                '極光下，一列紅色夜車穿越雪谷。',
+                'オーロラの下、雪の谷を渡る赤い夜行列車。',
+                'A red night train crosses a snowy valley under the aurora.',
+              )}
+            />
+            <figcaption>{t('原創概念插畫', 'オリジナルコンセプト画', 'Original concept illustration')}</figcaption>
+          </figure>
+        ) : (
+          <NightSignal access={film} title={t('雪夜信號', '雪夜のシグナル', 'Night Signal')} />
+        )}
       </header>
       <section id="pipeline">
         <p className="eyebrow">01 / Ref2VA</p>

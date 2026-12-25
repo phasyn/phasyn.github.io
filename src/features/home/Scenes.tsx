@@ -4,6 +4,7 @@ import { BrandMark } from '../../components/brand/BrandMark.tsx';
 import { GitHubMark } from '../../components/brand/ExternalMarks.tsx';
 import { HudFrame, RevealText } from '../../components/fx/index.ts';
 import { FilmPlayer, type FilmPlayerHandle } from '../../components/media/FilmPlayer.tsx';
+import { NightSignal, type FilmAccess } from '../../components/media/NightSignal.tsx';
 import { WorkCard } from '../../components/media/WorkCard.tsx';
 import { AiBadge } from '../../components/ui/AiBadge.tsx';
 import { ButtonLink } from '../../components/ui/Button.tsx';
@@ -308,7 +309,7 @@ export function CtaScene() {
 // Chapter starts are frame numbers on the shared 24 fps edit.
 const CHAPTERS = [0, 146, 301, 355, 445] as const;
 
-export function FilmScene() {
+export function FilmScene({ access }: { access: FilmAccess }) {
   const t = useCopy(HOME).film;
   const playerRef = useRef<FilmPlayerHandle>(null);
   const [chapter, setChapter] = useState(0);
@@ -316,22 +317,18 @@ export function FilmScene() {
     <section id="film" aria-label={t.videoTitle} className="home-scene relative">
       <figure className="site-container reveal relative mx-auto grid w-full max-w-[60rem] gap-3">
         <HudFrame label="Night Signal">
-          <FilmPlayer
+          <NightSignal
+            access={access}
             ref={playerRef}
-            preload="none"
             onTimeUpdate={(seconds) => {
               // A seek can round down to the previous microsecond at a frame boundary.
               const currentFrame = Math.floor((seconds + 0.000001) * 24);
               setChapter(CHAPTERS.findLastIndex((frame) => frame <= currentFrame));
             }}
-            src="films/night-signal.mp4"
-            aspect="1344 / 768"
-            poster="/images/home/film-poster.webp"
             title={t.videoTitle}
-            badge="h3"
           />
         </HudFrame>
-        <ol className="flex flex-wrap gap-2">
+        <ol className={cn('flex flex-wrap gap-2', access.status !== 'ready' && 'invisible')}>
           {CHAPTERS.map((frame, index) => (
             <li key={frame} className="grow">
               <button
