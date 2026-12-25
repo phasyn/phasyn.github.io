@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1360 650" width="1360" height="650" role="img" aria-labelledby="title">
+<title id="title">H3 attention · RTX 5080 · 1.83×</title>
+<defs>
+<radialGradient id="bg" cx="8%" cy="0" r="112%"><stop stop-color="#103457"/><stop offset=".5" stop-color="#0b172f"/><stop offset="1" stop-color="#060b17"/></radialGradient>
+<linearGradient id="ice" x2="1" y2="0"><stop stop-color="#418cff"/><stop offset="1" stop-color="#77f7f0"/></linearGradient>
+<linearGradient id="nightfall" x2="0" y2="1"><stop stop-color="#040b20" stop-opacity="0"/><stop offset="1" stop-color="#070e1e"/></linearGradient>
+<pattern id="fleck" width="25" height="25" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#99b7ff" opacity=".13"/></pattern>
+</defs>
+<rect width="1360" height="650" rx="0" fill="url(#bg)"/><rect width="1360" height="650" fill="url(#fleck)"/>
+<g font-family="Arial, Noto Sans CJK TC, Noto Sans CJK JP, sans-serif">
+<g transform="translate(54,34) scale(0.93)"><rect x="0" y="12" width="6" height="14" rx="3" fill="#beabff" opacity="1"/>
+<rect x="9" y="3" width="6" height="32" rx="3" fill="#6e93ff" opacity="1"/>
+<rect x="18" y="0" width="6" height="40" rx="3" fill="#56c9ff" opacity="1"/>
+<rect x="27" y="9" width="6" height="22" rx="3" fill="#77f7f0" opacity="1"/>
+<rect x="36" y="15" width="6" height="10" rx="3" fill="#f2f6ff" opacity="1"/>
+</g><text x="112" y="63" text-anchor="start" font-size="27" font-weight="700" letter-spacing="3" fill="#f2f6ff">PHASYN</text>
+<text x="280" y="63" text-anchor="start" font-size="27" font-weight="600" letter-spacing="1" fill="#77f7f0">STUDIO 1.2</text>
+<text x="1304" y="62" text-anchor="end" font-size="23" font-weight="600" letter-spacing="1" fill="#a8c1df">RTX 5080   /   BF16</text>
+<path d="M52 92L1308 92" stroke="#2c4162" stroke-width="1"/>
+<text x="52" y="169" text-anchor="start" font-size="40" font-weight="700" letter-spacing="0" fill="#f2f6ff">H3 attention</text>
+<text x="44" y="306" text-anchor="start" font-size="131" font-weight="700" letter-spacing="-2" fill="#77f7f0">1.83×</text>
+<text x="56" y="360" text-anchor="start" font-size="30" font-weight="600" letter-spacing="0" fill="#f2f6ff">Median speedup</text>
+<path d="M480 127L480 378" stroke="#2c4162" stroke-width="1"/>
+<text x="533" y="155" text-anchor="start" font-size="21" font-weight="500" letter-spacing="0" fill="#a8c1df">Median time · shorter is faster</text>
+<text x="533" y="220" text-anchor="start" font-size="26" font-weight="600" letter-spacing="0" fill="#a8c1df">Dense  ·  Flash SDPA</text>
+<text x="1303" y="220" text-anchor="end" font-size="29" font-weight="700" letter-spacing="0" fill="#f2f6ff">54.44 ms</text>
+<rect x="533" y="240" width="770" height="25" rx="6" fill="#1f2f4b" opacity="1"/>
+<rect x="533" y="240" width="699" height="25" rx="6" fill="#968cda" opacity="1"/>
+<text x="533" y="321" text-anchor="start" font-size="26" font-weight="600" letter-spacing="0" fill="#77f7f0">Phasyn  ·  Native sparse CUDA</text>
+<text x="1303" y="321" text-anchor="end" font-size="29" font-weight="700" letter-spacing="0" fill="#f2f6ff">29.76 ms</text>
+<rect x="533" y="341" width="770" height="25" rx="6" fill="#1f2f4b" opacity="1"/>
+<rect x="533" y="341" width="382" height="25" rx="6" fill="url(#ice)" opacity="1"/>
+<path d="M52 408L1308 408" stroke="#2c4162" stroke-width="1"/>
+<text x="54" y="470" text-anchor="start" font-size="24" font-weight="600" letter-spacing="0" fill="#a8c1df">Speedup by pair</text>
+<text x="54" y="518" text-anchor="start" font-size="31" font-weight="700" letter-spacing="0" fill="#f2f6ff">Faster in all 41 pairs</text>
+<text x="490" y="459" text-anchor="end" font-size="18" font-weight="500" letter-spacing="0" fill="#a8c1df">1.95×</text>
+<text x="490" y="541" text-anchor="end" font-size="18" font-weight="500" letter-spacing="0" fill="#a8c1df">1.60×</text>
+<path d="M512 452L1305 452" stroke="#2c4162" stroke-width="1"/>
+<path d="M512 535L1305 535" stroke="#2c4162" stroke-width="1"/>
+<path d="M520.0 535L520.0 483.0" stroke="#324769" stroke-width="2"/>
+<circle cx="520.0" cy="483.0" r="5" fill="#8baaff"/><path d="M539.4 535L539.4 477.7" stroke="#324769" stroke-width="2"/>
+<circle cx="539.4" cy="477.7" r="5" fill="#8baaff"/><path d="M558.8 535L558.8 486.6" stroke="#324769" stroke-width="2"/>
+<circle cx="558.8" cy="486.6" r="5" fill="#8baaff"/><path d="M578.1 535L578.1 481.2" stroke="#324769" stroke-width="2"/>
+<circle cx="578.1" cy="481.2" r="5" fill="#8baaff"/><path d="M597.5 535L597.5 512.2" stroke="#324769" stroke-width="2"/>
+<circle cx="597.5" cy="512.2" r="5" fill="#8baaff"/><path d="M616.9 535L616.9 493.2" stroke="#324769" stroke-width="2"/>
+<circle cx="616.9" cy="493.2" r="5" fill="#8baaff"/><path d="M636.3 535L636.3 480.3" stroke="#324769" stroke-width="2"/>
+<circle cx="636.3" cy="480.3" r="5" fill="#8baaff"/><path d="M655.6 535L655.6 477.5" stroke="#324769" stroke-width="2"/>
+<circle cx="655.6" cy="477.5" r="5" fill="#8baaff"/><path d="M675.0 535L675.0 488.5" stroke="#324769" stroke-width="2"/>
+<circle cx="675.0" cy="488.5" r="5" fill="#8baaff"/><path d="M694.4 535L694.4 484.1" stroke="#324769" stroke-width="2"/>
+<circle cx="694.4" cy="484.1" r="5" fill="#8baaff"/><path d="M713.8 535L713.8 515.6" stroke="#324769" stroke-width="2"/>
+<circle cx="713.8" cy="515.6" r="5" fill="#8baaff"/><path d="M733.1 535L733.1 491.9" stroke="#324769" stroke-width="2"/>
+<circle cx="733.1" cy="491.9" r="5" fill="#8baaff"/><path d="M752.5 535L752.5 483.7" stroke="#324769" stroke-width="2"/>
+<circle cx="752.5" cy="483.7" r="5" fill="#8baaff"/><path d="M771.9 535L771.9 478.2" stroke="#324769" stroke-width="2"/>
+<circle cx="771.9" cy="478.2" r="5" fill="#8baaff"/><path d="M791.3 535L791.3 490.7" stroke="#324769" stroke-width="2"/>
+<circle cx="791.3" cy="490.7" r="5" fill="#8baaff"/><path d="M810.6 535L810.6 486.4" stroke="#324769" stroke-width="2"/>
+<circle cx="810.6" cy="486.4" r="5" fill="#8baaff"/><path d="M830.0 535L830.0 513.1" stroke="#324769" stroke-width="2"/>
+<circle cx="830.0" cy="513.1" r="5" fill="#8baaff"/><path d="M849.4 535L849.4 495.1" stroke="#324769" stroke-width="2"/>
+<circle cx="849.4" cy="495.1" r="5" fill="#8baaff"/><path d="M868.8 535L868.8 469.1" stroke="#324769" stroke-width="2"/>
+<circle cx="868.8" cy="469.1" r="5" fill="#77f7f0"/><path d="M888.1 535L888.1 464.3" stroke="#324769" stroke-width="2"/>
+<circle cx="888.1" cy="464.3" r="5" fill="#77f7f0"/><path d="M907.5 535L907.5 474.5" stroke="#324769" stroke-width="2"/>
+<circle cx="907.5" cy="474.5" r="5" fill="#77f7f0"/><path d="M926.9 535L926.9 470.9" stroke="#324769" stroke-width="2"/>
+<circle cx="926.9" cy="470.9" r="5" fill="#77f7f0"/><path d="M946.3 535L946.3 502.7" stroke="#324769" stroke-width="2"/>
+<circle cx="946.3" cy="502.7" r="5" fill="#77f7f0"/><path d="M965.6 535L965.6 479.9" stroke="#324769" stroke-width="2"/>
+<circle cx="965.6" cy="479.9" r="5" fill="#77f7f0"/><path d="M985.0 535L985.0 469.1" stroke="#324769" stroke-width="2"/>
+<circle cx="985.0" cy="469.1" r="5" fill="#77f7f0"/><path d="M1004.4 535L1004.4 464.0" stroke="#324769" stroke-width="2"/>
+<circle cx="1004.4" cy="464.0" r="5" fill="#77f7f0"/><path d="M1023.8 535L1023.8 474.4" stroke="#324769" stroke-width="2"/>
+<circle cx="1023.8" cy="474.4" r="5" fill="#77f7f0"/><path d="M1043.1 535L1043.1 471.3" stroke="#324769" stroke-width="2"/>
+<circle cx="1043.1" cy="471.3" r="5" fill="#77f7f0"/><path d="M1062.5 535L1062.5 505.2" stroke="#324769" stroke-width="2"/>
+<circle cx="1062.5" cy="505.2" r="5" fill="#77f7f0"/><path d="M1081.9 535L1081.9 480.2" stroke="#324769" stroke-width="2"/>
+<circle cx="1081.9" cy="480.2" r="5" fill="#77f7f0"/><path d="M1101.3 535L1101.3 470.3" stroke="#324769" stroke-width="2"/>
+<circle cx="1101.3" cy="470.3" r="5" fill="#77f7f0"/><path d="M1120.6 535L1120.6 463.5" stroke="#324769" stroke-width="2"/>
+<circle cx="1120.6" cy="463.5" r="5" fill="#77f7f0"/><path d="M1140.0 535L1140.0 474.8" stroke="#324769" stroke-width="2"/>
+<circle cx="1140.0" cy="474.8" r="5" fill="#77f7f0"/><path d="M1159.4 535L1159.4 471.0" stroke="#324769" stroke-width="2"/>
+<circle cx="1159.4" cy="471.0" r="5" fill="#77f7f0"/><path d="M1178.8 535L1178.8 504.1" stroke="#324769" stroke-width="2"/>
+<circle cx="1178.8" cy="504.1" r="5" fill="#77f7f0"/><path d="M1198.1 535L1198.1 479.9" stroke="#324769" stroke-width="2"/>
+<circle cx="1198.1" cy="479.9" r="5" fill="#77f7f0"/><path d="M1217.5 535L1217.5 471.2" stroke="#324769" stroke-width="2"/>
+<circle cx="1217.5" cy="471.2" r="5" fill="#beabff"/><path d="M1236.9 535L1236.9 467.8" stroke="#324769" stroke-width="2"/>
+<circle cx="1236.9" cy="467.8" r="5" fill="#beabff"/><path d="M1256.3 535L1256.3 479.5" stroke="#324769" stroke-width="2"/>
+<circle cx="1256.3" cy="479.5" r="5" fill="#beabff"/><path d="M1275.6 535L1275.6 507.4" stroke="#324769" stroke-width="2"/>
+<circle cx="1275.6" cy="507.4" r="5" fill="#beabff"/><path d="M1295.0 535L1295.0 508.3" stroke="#324769" stroke-width="2"/>
+<circle cx="1295.0" cy="508.3" r="5" fill="#beabff"/><path d="M52 572L1308 572" stroke="#2c4162" stroke-width="1"/>
+<text x="54" y="618" text-anchor="start" font-size="22" font-weight="500" letter-spacing="0" fill="#a8c1df">3 calibration cases   /   8 heads in one layer   /   Attention only</text>
+<text x="1306" y="618" text-anchor="end" font-size="23" font-weight="600" letter-spacing="0" fill="#77f7f0">phasyn.dev</text>
+
+</g></svg>

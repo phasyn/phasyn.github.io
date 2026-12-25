@@ -2,18 +2,18 @@ import type { Copy } from '../../i18n/locale.tsx';
 
 export const ABOUT_META: Copy<{ title: string; description: string }> = {
   'zh-hant': {
-    title: '關於 — Phasyn Studio',
+    title: '為什麼要自己做？ · 關於 — Phasyn Studio 1.2',
     description:
-      '為什麼要自己做一套 AI 影片系統：受夠了又貴又難用的點數制產品，把工程優化、分散式元件與可量測的流程放在第一位。',
+      'DennySORA 談為什麼想自己決定角色落地的那一格，以及如何在 Phasyn Studio 1.2 用分鏡引導動作，自己寫 CUDA 核心加速 H3 注意力運算。',
   },
   ja: {
-    title: 'このプロジェクトについて — Phasyn Studio',
+    title: 'なぜ自分で作るのか · このプロジェクトについて — Phasyn Studio 1.2',
     description:
-      'なぜ自分で AI 映像システムを作るのか。高くて使いにくいクレジット制サービスへの不満から生まれた Phasyn Studio は、エンジニアリングの最適化、分散コンポーネント、計測できるパイプラインを優先しています。',
+      '着地の瞬間を自分で決めたい。DennySORA が Phasyn Studio 1.2 の絵コンテガイドと、H3 のアテンション計算を高速化する自作 CUDA カーネルについて語ります。',
   },
   en: {
-    title: 'About — Phasyn Studio',
+    title: 'Why Build It Myself? · About — Phasyn Studio 1.2',
     description:
-      'Fed up with costly, credit-based video tools, DennySORA built his own AI filmmaking workbench — engineering, distributed components and measurement first.',
+      'DennySORA on choosing the exact frame for a landing, guiding motion with storyboards and writing a CUDA kernel to speed up H3 attention in Phasyn Studio 1.2.',
   },
 };

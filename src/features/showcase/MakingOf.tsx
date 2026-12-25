@@ -141,15 +141,16 @@ export function MakingOf({ withFilm }: { withFilm: boolean }) {
           </div>
         </div>
       </section>
+      <KernelStudy />
       <section className="signal-split">
         <div>
-          <p className="eyebrow">02 / Attention</p>
+          <p className="eyebrow">02 / H200 · Attention</p>
           <h2>{t('八步裡，哪幾層用稀疏運算？', '8 ステップのどこで疎な計算を使うか', 'Where sparsity kicks in')}</h2>
           <p>
             {t(
-              '前兩步的 50 層都算完整注意力。後六步只保留第 0 層做完整運算，其餘改用 BF16 稀疏運算，每塊 64。每次共 400 次呼叫，稀疏佔 73.5%。這是呼叫占比，沒有測量加速倍數。',
-              '最初の 2 ステップは全 50 層で密に計算。残りは第 0 層だけ密なまま、他はタイル幅 64 の BF16 疎演算へ。全 400 回のうち 73.5% が疎演算です。速度向上率は未計測です。',
-              'All 50 layers use dense attention for the first two steps. Only layer 0 stays dense for the next six. The rest use BF16 sparse attention with a tile size of 64. Sparse calls account for 73.5% of 400 calls per take. Speedup was not measured.',
+              '前兩步的 50 層都算完整注意力。後六步只保留第 0 層做完整運算，其餘改用 BF16 稀疏運算，每塊 64。每次共 400 次呼叫，稀疏佔 73.5%。11 次生成全部啟用自研核心，沒有回退。這個占比只表示呼叫次數。',
+              '最初の 2 ステップは全 50 層で密に計算。残りは第 0 層だけ密なまま、他はタイル幅 64 の BF16 疎演算へ。全 400 回のうち 73.5% が疎演算です。11 テイクすべてで独自カーネルを使い、フォールバックはありませんでした。',
+              'All 50 layers use dense attention for the first two steps. Only layer 0 stays dense for the next six. The rest use BF16 sparse attention with a tile size of 64. Sparse calls account for 73.5% of 400 calls per take. All 11 takes used the native kernel without a fallback.',
             )}
           </p>
         </div>
@@ -205,9 +206,9 @@ function Measurements() {
         </h2>
         <p>
           {t(
-            '在 1,344 × 768、每秒 24 格的設定下，連續六次去噪的中位數為 44.17 秒。把其他批次也算進來，11 次的中位數為 44.53 秒。選一列，查看該次生成的五個階段。',
-            '1,344 × 768、24 fps で連続 6 回のノイズ除去時間の中央値は 44.17 秒。別バッチを含む全 11 回では 44.53 秒です。行を選ぶと 5 工程の内訳を確認できます。',
-            'At 1,344 × 768 and 24 fps, median denoising took 44.17 seconds over six consecutive runs and 44.53 seconds across all 11. Select a row to inspect the five stages.',
+            '《雪夜信號》使用另一張卡 H200，沒有做密集對照。在 1,344 × 768、每秒 24 格的設定下，連續六次去噪的中位數為 44.17 秒。把其他批次也算進來，11 次的中位數為 44.53 秒。選一列，查看該次生成的五個階段。',
+            'この作品は別の GPU、H200 で制作し、密な計算との比較は行っていません。1,344 × 768、24 fps で連続 6 回のノイズ除去時間の中央値は 44.17 秒。別バッチを含む全 11 回では 44.53 秒です。行を選ぶと 5 工程の内訳を確認できます。',
+            'Night Signal ran on a different GPU, an H200, without a dense control. At 1,344 × 768 and 24 fps, median denoising took 44.17 seconds over six consecutive runs and 44.53 seconds across all 11. Select a row to inspect the five stages.',
           )}
         </p>
         <div className="signal-charts">
@@ -343,5 +344,95 @@ function Measurements() {
         </div>
       </section>
     </>
+  );
+}
+
+function KernelStudy() {
+  const locale = useLocale();
+  const t = useStudyText();
+  const chart = t('/data/attention-1.2.zh-Hant.svg', '/data/attention-1.2.ja.svg', '/data/attention-1.2.svg');
+  return (
+    <section id="attention" className="kernel-study" lang={locale}>
+      <p className="eyebrow">Studio 1.2 / CUDA · RTX 5080</p>
+      <h2>
+        {t(
+          '我們重寫了 H3 的注意力核心。',
+          'H3 のアテンションを独自の CUDA カーネルで。',
+          'We wrote a CUDA kernel for H3 attention.',
+        )}
+      </h2>
+      <p>
+        {t(
+          '畫面中哪些地方值得細算？Phasyn 讓每個注意力頭自己選。核心把影像切成區塊，挑出和當前內容最相關的區塊精算，其他區塊用加權摘要保留資訊。文字、聲音與參考素材的查詢仍使用完整注意力。',
+          'どの部分を詳しく計算するかをヘッドごとに選びます。映像をブロックに分け、関連の強い部分を精密に計算し、残りも重み付きの要約として残します。テキスト、音声、参照素材からのクエリは引き続き全体を参照します。',
+          'Each attention head picks which parts of the picture to compute in full. Our kernel ranks video blocks by content and uses weighted summaries for the rest. Text, audio and reference queries still attend to every valid key.',
+        )}
+      </p>
+      <div className="kernel-compare">
+        <a href={chart}>
+          <img
+            src={chart}
+            width="1360"
+            height="650"
+            alt={t(
+              'RTX 5080 逐組速度比中位數 1.83 倍。密集運算耗時中位數 54.44 毫秒，自研稀疏運算 29.76 毫秒。',
+              'RTX 5080 で速度比の中央値は 1.83 倍。処理時間の中央値は密な計算で 54.44 ms、独自の疎演算で 29.76 ms。',
+              'RTX 5080 median speedup 1.83×. Median time was 54.44 ms for dense attention and 29.76 ms for native sparse attention.',
+            )}
+          />
+        </a>
+        <div>
+          <h3>{t('同一份輸入，跑兩種算法', '同じ入力で 2 方式を比較', 'Same input, two kernels')}</h3>
+          <p>
+            {t(
+              '用 Flash SDPA 做密集對照。41 組重測全都更快，逐組耗時降幅的中位數是 45.38%。只量單層八個頭的注意力，整個鏡頭還要算上載入、編碼、其他去噪運算與解碼。',
+              '密な Flash SDPA と比べ、再計測した 41 組すべてで高速化。各組の時間短縮率の中央値は 45.38% です。対象は 1 層の 8 ヘッドのみ。ロード、符号化、ほかのノイズ除去処理、復号は含みません。',
+              'Against dense Flash SDPA, all 41 sets ran faster in the repeat test. Median time saved per pair was 45.38%. We measured eight heads in one layer. Loading, encoding, the rest of denoising and decoding take additional time.',
+            )}
+          </p>
+          <div className="signal-links">
+            <a download href="/data/attention-1.2-replay.csv">
+              <Download size={16} /> {t('重測 CSV', '再計測 CSV', 'Retest CSV')}
+            </a>
+            <a download href="/data/attention-1.2.csv">
+              <Download size={16} /> {t('首次 CSV', '初回 CSV', 'First CSV')}
+            </a>
+          </div>
+        </div>
+      </div>
+      <details>
+        <summary>
+          {t(
+            '檢視測量方法、輸出誤差與啟用條件',
+            '計測方法・出力誤差・利用条件',
+            'Method, output error and kernel selection',
+          )}
+        </summary>
+        <p>
+          {t(
+            '兩輪都從相同三個校準案例取出 41 組 BF16 輸入。每組先暖機一次，兩個核心交替各量三次。先用密集耗時中位數除以稀疏中位數，再取 41 組速度比的中位數。圖上每一點代表一組，三種顏色分別代表 A、B、C 案例。',
+            '両回とも調整に使用した 3 例から同じ BF16 入力を 41 組抽出。各組を 1 回暖機し、両方式を交互に 3 回ずつ計測しました。密な計算の時間中央値を疎演算の中央値で割り、41 組の比の中央値を算出。各点は 1 組で、色は事例 A、B、C を示します。',
+            'Both tests replayed the same 41 BF16 inputs from three calibration cases. After one warm-up per set we alternated the kernels for three timed pairs. We divided the dense median by the sparse median for each set, then took the median of all 41 ratios. Each dot is a set, colored by case A, B or C.',
+          )}
+        </p>
+        <p>
+          {t(
+            '首次用 PyTorch 2.14.1、CUDA 13.0，耗時中位數 53.94 → 30.05 ms，逐組中位加速 1.80 倍。以 PyTorch 2.15.0、CUDA 13.4 重測，分別為 54.44 → 29.76 ms、1.83 倍。兩次環境不同，只比較同一輪裡的兩種算法。',
+            '初回は PyTorch 2.14.1、CUDA 13.0 で 53.94 → 30.05 ms、速度比中央値 1.80 倍。再計測は PyTorch 2.15.0、CUDA 13.4 で 54.44 → 29.76 ms、1.83 倍。環境が異なるため、同じ回の中で 2 方式を比較します。',
+            'First test with PyTorch 2.14.1 and CUDA 13.0, 53.94 → 30.05 ms and 1.80×. Retest with PyTorch 2.15.0 and CUDA 13.4, 54.44 → 29.76 ms and 1.83×. Compare kernels within each test because the environments differ.',
+          )}
+        </p>
+        <p>
+          {t(
+            '相較於密集結果，影像張量最大相對 L2 誤差 4.56%，其他有效列 0.13%。這是中間數值的差異，無法換算成畫質分數。相容的 FP8、PAI 八步近似模式會自動選用內建核心，需有 nvcc。設 ext_attn=false 可做密集對照。',
+            '密な計算に対する最大相対 L2 誤差は映像のテンソルで 4.56%、他の有効行で 0.13%。中間値の差から画質は判定できません。対応する FP8、PAI 8 ステップの近似モードでは自動で選択され、nvcc が必要です。密な計算の指定は ext_attn=false です。',
+            'Maximum relative L2 error against dense output was 4.56% on video tensors and 0.13% on other valid rows. These intermediate errors do not measure picture quality. Compatible FP8 PAI eight-step runs in approximate mode select the kernel automatically and require nvcc. Use ext_attn=false for the dense control.',
+          )}
+        </p>
+        <a href="https://github.com/phasyn/phasyn-studio/tree/v1.2.0/runtimes/h3/src/phasyn_h3/recipe/runtime/native_sparse">
+          {t('讀 CUDA 核心原始碼', 'CUDA カーネルのソース', 'Read the CUDA source')} ↗
+        </a>
+      </details>
+    </section>
   );
 }

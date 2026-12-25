@@ -18,10 +18,10 @@ export type SectionId = (typeof SECTION_IDS)[number];
 /** Decorative wide-tracked Latin labels above each section title (brand EN_LABEL style, `aria-hidden`); same in every locale. */
 export const SECTION_TAGS: Record<SectionId, string> = {
   why: 'Why',
-  built: 'Built',
+  built: 'Native CUDA',
   today: 'Today',
   scale: 'Scale out',
-  editing: 'Prompts',
+  editing: 'Timing',
   contact: 'Contact',
 };
 
@@ -105,45 +105,49 @@ export const ABOUT: Copy<AboutCopy> = {
     hero: {
       eyebrow: 'About · Phasyn Studio',
       title: ['為什麼要自己做？'],
-      standfirst: ['受夠了又爛又貴的影片生成服務，我乾脆自己做了一套。', '這篇寫它為什麼存在，以及現在能做什麼。'],
+      standfirst: ['我只想讓角色晚兩格落地。', '為什麼連運鏡、表情都得再賭一次？'],
       bylineLabel: '作者',
       startReading: '開始閱讀',
     },
     index: { heading: '目錄' },
     status: { testing: '測試中', designGoal: '設計目標', coming: '即將加入', done: '已完成' },
     titles: {
-      why: '又爛又貴',
-      built: '所以，我自己做',
-      today: '現在能做什麼',
-      scale: '為擴充而設計',
-      editing: '編輯與 Prompt',
+      why: '只想改兩格',
+      built: '自己寫 CUDA 核心',
+      today: '從原畫到試拍',
+      scale: '算力怎麼分',
+      editing: '剪在動作那一格',
       contact: '原始碼與聯絡',
     },
     why: {
-      lead: '我真的覺得，市面上生成影片的方案又爛又貴，真是令我厭惡啊。',
+      lead: '我受夠了改一次動作，就要再花一次點數的影片生成服務。',
       body: [
-        '那些生成點數什麼的，根本就是吸人骨髓：每一次都要花很多時間重複生成，出片的速度也沒比較快。',
-        '如果想把影片做得好一點，基本上困難重重，完全不符合真正進入創作階段的需求。',
+        '假設這一鏡的表情很好，運鏡也對了，偏偏腳太早碰到地面。再生一次，腳終於對了，臉跟鏡頭卻一起變了。這很煩啊。',
+        '我想先把落地那張原畫往後挪，再看這一小段怎麼動。前一版也得留著，才知道這次到底有沒有比較好。',
       ],
-      // U+2060 (word joiner) keeps 「粗製濫造」 and 的 together, so the quote sets as three phrases.
-      statement: '我最討厭的，就是這些​「粗製濫造」⁠的商業產品，還必須花錢。',
-      after: ['而在本機執行的工具，基本上完全不考慮真正的操作需求跟加速需求，例如 ComfyUI。'],
+      statement: '哪一格落地，我想自己決定。',
+      after: [
+        '所以我做了 Phasyn Studio。到了 1.2，我把原畫、走位和有聲試拍接在一起，也動手改了 H3 裡面最常反覆計算的部分。',
+      ],
     },
     built: {
-      lead: '因此，我就決定自己開發。',
+      lead: 'H3 每一步去噪都要算注意力。我就從這裡下手。',
       body: [
-        '說到技術，更多是在做工程優化。',
-        '模型的技術方面，我的算力其實不多：一張 RTX 5080，加一張 RTX 3060。現在的配置裡，文字編碼另外放在一台 DGX Spark（GB10）上跑。',
+        '我寫了自己的 CUDA 核心。前兩步和每一步的第 0 層照常完整計算。其餘的影像運算，讓每個注意力頭各自挑出要細算的區塊，其他區塊保留加權摘要。',
+        '我從三個案例取出 41 組 H3 注意力輸入，在 RTX 5080 上用相同資料比較。每一組都比密集計算快，逐組加速倍率的中位數是 1.83 倍。這裡只量注意力，整支影片還要算上其他步驟。',
       ],
       setup: {
-        caption: '目前的分工',
+        caption: '我的本機分工範例',
         roles: { rtx5080: 'DiT、影片 VAE', rtx3060: '音訊 VAE', gb10: '文字編碼、反推' },
-        note: '只要那台機器有對應的執行環境與模型檔，元件就能在已加入的機器之間重新分配；這只是我現在的擺法。',
+        note: '每台機器備好相應的模型和執行環境，就可以重新分配工作。',
       },
-      after: ['我把 Phasyn Studio v1.2.0 的原始碼公開在 GitHub。'],
+      after: [
+        '我把這套核心和 Phasyn Studio 1.2 的程式碼一起放上 GitHub。在相容的 FP8、PAI 8 步近似模式下，Studio 預設就會用它。',
+      ],
     },
     today: {
-      intro: '專案整合了「文字 → 圖片 → 影片」的整套流程。',
+      intro:
+        '回到剛剛那一跳。我可以先在 Image Studio 畫好起跳、騰空、落地和站穩，再到 Video Studio 排每張原畫要停幾格。改原畫時間時，已經排好的機位和走位會保留。',
       pipelineLabel: '從文字到圖片，再到影片',
       pipeline: ['文字', '圖片', '影片'],
       capabilities: {
@@ -152,25 +156,27 @@ export const ABOUT: Copy<AboutCopy> = {
         reverse: { title: '反推', text: '把一張圖片轉換回 Prompt；影片反推已實作，尚未驗證。' },
         swap: { title: '一鍵替換', text: '整支影片自動切段、分批渲染，替換裡面的人物。' },
       },
-      extraIntro: '同時，我也把反推，跟一鍵替換整支影片的功能加了進來。',
+      extraIntro:
+        '有相容的 H3 流程，就能從每秒 24 格的彩色分鏡挑 22、39 或 56 格做有聲試拍。可以只定首尾，也能調整分鏡引導的強度。手上已經有素材的話，還有兩種用法。',
     },
     scale: {
       body: [
-        '它同時有很好的擴充性與可用性：如果你有多台電腦可以用，這個專案能設定讓它們協調。',
-        '我把元件拆分得很細，每個都能放在適合它的機器上執行。',
+        '文字編碼、去噪、解碼，我把它們拆開來跑。這樣手邊的機器可以分工，也看得出來到底是哪一步讓我等那麼久。',
+        '只改試拍提示詞，原畫像素和編碼設定都一樣時，還在執行的影像編碼器就有機會直接重用已經算好的分鏡。',
       ],
       rentalText: [
-        '製作《雪夜信號》時，我租了一張 H200，連續跑了 6 個各 107 格的版本來量去噪時間。成片剪進了 7 個鏡頭。',
+        '做《雪夜信號》時，我租了一張 H200，用 H3 Ref2VA 跑了 11 次，挑出 7 段剪成 23 秒。其中連續 6 次各生成 107 格，去噪時間中位數是 44.17 秒。',
         '這次是我自己部署和管理機器。我希望未來從租用到關機，都能在同一套流程裡完成。',
       ],
       rental: { caption: '按需租用，用完就關', steps: ['部署', '啟動', '處理', '匯出', '關閉'] },
-      diagnostics: '比較專業的人，也能從數據分析出是哪個步驟很慢、是不是資料頻繁搬運等等。',
-      statement: '太專業？看不懂？沒關係，專案附了 Claude Code plugin，直接接入 Agent，讓它幫你優化。',
+      diagnostics:
+        '我把 11 次的各階段耗時都放進製作解析，連最後沒剪進去的 4 次也留著。要估一個鏡頭的成本，這些時間都得算進去。',
+      statement: '我連沒用上的鏡頭，也想知道時間花在哪裡。',
     },
     editing: {
       body: [
-        '再來是編輯的部分。開發的時候，我對 Prompt 推薦做了調整，能夠很好地導入 Prompt 需求。',
-        '剪輯也做了，基本上照 Premiere 的習慣：J/K/L、波紋剪輯、調整圖層、字幕都有，還有為動畫做的頓格、一拍二跟衝擊格，剪完直接匯出 MP4。',
+        '試拍出來，我會把分鏡和結果放在一起，框住腳，看 Studio 估計它在哪一格落地。這是比對畫面相似度，遇到遮擋還是要自己逐格看。',
+        '選好版本就能接著剪。腳碰地那一格加個頓格，聽聽落地聲有沒有跟上。只匯出那一小段看一次，確認節奏再輸出整支 MP4。',
       ],
       artcraft: '其實我參考了 ArtCraft 的相關功能，但目前還沒整合進去。',
     },
@@ -199,8 +205,8 @@ export const ABOUT: Copy<AboutCopy> = {
         },
         models: { title: '擴充模型支援', text: '未來能自己接入第三方的模組與模型，例如整合 Suno 的音樂。' },
         optimize: {
-          title: 'VAE 與 DiT 優化',
-          text: '讓最吃資源的步驟更快。這部分已經做了不少，像影片 VAE 的編碼跟解碼，現在可以串流，12 GB 的顯卡也跑得動；還有幾個實驗在做。',
+          title: '減少重複運算',
+          text: '試拍只改提示詞時，像素與編碼設定都吻合，就有機會重用分鏡的編碼結果。',
         },
       },
       passes: [
@@ -221,49 +227,49 @@ export const ABOUT: Copy<AboutCopy> = {
     hero: {
       eyebrow: 'About · Phasyn Studio',
       title: ['なぜ、', '自分で作るのか。'],
-      standfirst: [
-        '質が悪くて高い動画生成サービスにうんざりして、自分で作ることにしました。',
-        'なぜ作ったのか、そして今なにができるのかを書きます。',
-      ],
+      standfirst: ['着地を 2 コマ遅らせたいだけなのに、', 'なぜ表情もカメラの動きも運任せになるんでしょう？'],
       bylineLabel: '筆者',
       startReading: '読みはじめる',
     },
     index: { heading: '目次' },
     status: { testing: 'テスト中', designGoal: '設計目標', coming: '近日追加予定', done: '完成' },
     titles: {
-      why: 'ひどくて、高い',
-      built: 'だから、自分で作る',
-      today: '今できること',
-      scale: '拡張を前提にした設計',
-      editing: '編集とプロンプト',
+      why: '直したいのは 2 コマ',
+      built: '自作の CUDA カーネル',
+      today: '原画から試し撮りへ',
+      scale: '処理の分担',
+      editing: '着地の瞬間を編集',
       contact: 'ソースコードと連絡先',
     },
     why: {
-      lead: '正直なところ、市販の動画生成サービスはひどいうえに高くて、本当にうんざりしています。',
+      lead: '動きを少し直すたびにクレジットを消費する動画生成サービスには、もううんざりでした。',
       body: [
-        '生成クレジットなんて、骨の髄までしゃぶり尽くす仕組みです。何度も生成し直すたびに時間がかかるのに、仕上がりが速くなるわけでもありません。',
-        '少しでも良い映像を作ろうとすると困難だらけで、本当の意味で創作に入れる状態にはまったくなっていません。',
+        '表情もカメラの動きもいいのに、足が地面に着くのが早すぎる。生成し直すと、今度は着地がうまくいっても顔もカメラも変わってしまう。これが本当に困るんです。',
+        '着地の原画を少し後ろにずらして、そこだけ短く試したい。前のテイクも残して、どちらがいいか見比べたい。',
       ],
-      statement: 'いちばん嫌いなのは、こうした「粗製乱造」の商用サービスに、お金まで払わされることです。',
+      statement: '何コマ目に着地するかは、自分で決めたい。',
       after: [
-        'ローカルで動くツールは、実際の操作や高速化のニーズを、まったくと言っていいほど考えていません。ComfyUI がその一例です。',
+        'それで Phasyn Studio を作りました。1.2 では原画、立ち位置、音声付きの試し撮りをつなぎ、H3 が何度も繰り返す計算にも手を入れました。',
       ],
     },
     built: {
-      lead: 'だから、自分で開発することにしました。',
+      lead: 'H3 はノイズを除去するたびにアテンションを計算します。まずここから取りかかりました。',
       body: [
-        '技術的に言えば、その多くはエンジニアリングの最適化です。',
-        'モデルの面では、手元の計算資源は実はそれほど多くありません。RTX 5080 と RTX 3060 が 1 枚ずつです。今の構成では、テキストエンコードを別の DGX Spark（GB10）で動かしています。',
+        '自分で CUDA カーネルを書きました。最初の 2 ステップと全ステップの第 0 層は従来どおり密に計算します。残りの映像処理では、ヘッドごとに詳しく計算するブロックを選び、ほかのブロックは重み付きで要約します。',
+        '3 例から得た 41 組の H3 アテンション入力を使い、RTX 5080 上で同じデータを比較しました。全組で密な計算より速く、各組の高速化倍率の中央値は 1.83 倍でした。ここで測ったのはアテンションだけで、動画全体にはほかの処理時間もかかります。',
       ],
       setup: {
-        caption: '現在の役割分担',
+        caption: '手元のマシンでの分担例',
         roles: { rtx5080: 'DiT、映像 VAE', rtx3060: '音声 VAE', gb10: 'テキストエンコード、逆引き' },
-        note: '対応する実行環境とモデルファイルがあれば、コンポーネントは参加しているマシンの間で配置を変えられます。これはあくまで今の私の配置です。',
+        note: '必要な実行環境とモデルを用意すれば、各マシンの担当を変えられます。',
       },
-      after: ['Phasyn Studio v1.2.0 のソースコードを GitHub で公開しました。'],
+      after: [
+        'このカーネルを含む Phasyn Studio 1.2 のソースコードを GitHub で公開しました。対応する FP8 と PAI 8 ステップの構成では、近似モードを選ぶと自動的に有効になります。',
+      ],
     },
     today: {
-      intro: 'テキスト → 画像 → 動画の流れ全体を、ひとつにまとめています。',
+      intro:
+        'さっきのジャンプに戻ります。Image Studio で踏み切り、空中、着地、立ち上がりの原画を作り、Video Studio でそれぞれ何コマ見せるか決めます。原画をずらしても、決めたカメラの動きや立ち位置はそのままです。',
       pipelineLabel: 'テキストから画像、そして動画へ',
       pipeline: ['テキスト', '画像', '動画'],
       capabilities: {
@@ -278,27 +284,27 @@ export const ABOUT: Copy<AboutCopy> = {
           text: '動画まるごとを自動で区切って順にレンダリングし、人物を差し替えます。',
         },
       },
-      extraIntro: 'さらに、逆引きと、動画まるごとのワンクリック差し替えも加えました。',
+      extraIntro:
+        '対応する H3 の処理環境があれば、24 fps のカラー絵コンテから 22、39、56 フレームのいずれかを選んで、音声付きで試し撮りできます。最初と最後の絵だけを指定することも、絵コンテガイドの強さを変えることもできます。手元に素材があれば、次の 2 通りの使い方もあります。',
     },
     scale: {
       body: [
-        '拡張性と使いやすさも重視しています。複数のコンピューターがあれば、このプロジェクトで連携させられます。',
-        'コンポーネントはとても細かく分けてあり、それぞれに合ったマシンで動かせます。',
+        'テキストのエンコード、ノイズ除去、デコードを分けました。手元のマシンで分担でき、どの処理で待たされているかもわかります。',
+        '試し撮りでプロンプトだけを変更する場合、原画の画素とエンコード設定が同じなら、起動中の映像エンコーダーが絵コンテのキャッシュを再利用できます。',
       ],
       rentalText: [
-        '『雪夜のシグナル』の制作では H200 を 1 枚借り、107 フレームのテイクを 6 本連続で処理してノイズ除去にかかる時間を測りました。完成版は 7 カットです。',
+        '『雪夜のシグナル』では H200 を 1 基借り、H3 Ref2VA で生成した 11 テイクから 7 カットを選んで 23 秒に編集しました。このうち 107 フレームずつ連続で生成した 6 テイクのノイズ除去時間の中央値は 44.17 秒です。',
         '今回は私がマシンの準備と管理をしました。いずれはレンタルから停止までを一つの流れで済ませたいと思っています。',
       ],
       rental: { caption: '必要なときだけ借りる', steps: ['デプロイ', '起動', '処理', '書き出し', '終了'] },
       diagnostics:
-        '詳しい人なら、どのステップが遅いのか、データを頻繁に移動していないかといったことまで、計測値から分析できます。',
-      statement:
-        '専門的すぎてわからない？ 大丈夫です。付属の Claude Code plugin をエージェントにつなげば、最適化を任せられます。',
+        '制作ノートに全 11 テイクの工程別の時間を掲載しました。1 カットの制作費を考えるとき、採用しなかった 4 テイクの時間も無視できません。',
+      statement: '使わなかったカットも、何に時間がかかったか知りたいんです。',
     },
     editing: {
       body: [
-        '次に編集です。開発の過程でプロンプトの提案機能を調整し、必要な要素をうまく取り込めるようにしました。',
-        '動画の編集も作りました。基本は Premiere と同じ感覚で、J/K/L、リップル編集、調整レイヤー、字幕があり、アニメのためのヒットストップ、2 コマ打ち、インパクトフレームもあります。編集したらそのまま MP4 に書き出せます。',
+        '絵コンテと試し撮りを並べて足を枠で囲み、着地の推定フレームを確認します。画像の類似度を使うので、足が隠れるところは自分でコマ送りして見ます。',
+        'テイクが決まったら編集に移ります。接地の瞬間にヒットストップを入れて、着地音が合うか聴いてみます。その部分だけ書き出してテンポを確かめたら、最後に全体を MP4 にします。',
       ],
       artcraft: '実は ArtCraft の機能も参考にしていますが、まだ統合していません。',
     },
@@ -330,8 +336,8 @@ export const ABOUT: Copy<AboutCopy> = {
           text: 'サードパーティのモジュールやモデルを、自分でつなげられるようにします。たとえば Suno の音楽との統合です。',
         },
         optimize: {
-          title: 'VAE と DiT の最適化',
-          text: 'いちばん重い処理を速くします。ここはかなり進みました。たとえば動画 VAE のエンコードとデコードはストリーミングでき、12 GB の GPU でも動きます。続けている実験もまだあります。',
+          title: '計算の重複を減らす',
+          text: '試し撮りのプロンプトだけを変えたとき、画素と設定が一致すれば絵コンテのエンコード結果を再利用できます。',
         },
       },
       passes: [
@@ -357,8 +363,8 @@ export const ABOUT: Copy<AboutCopy> = {
       eyebrow: 'About · Phasyn Studio',
       title: ['Why Build It Myself?'],
       standfirst: [
-        'I got fed up with bad, overpriced video generators, so I built my own.',
-        'Here’s why it exists and what it does today.',
+        'I just want the character to land two frames later.',
+        'Why gamble on the expression and the camera move all over again?',
       ],
       bylineLabel: 'Written by',
       startReading: 'Start Reading',
@@ -366,39 +372,42 @@ export const ABOUT: Copy<AboutCopy> = {
     index: { heading: 'Contents' },
     status: { testing: 'In testing', designGoal: 'Design goal', coming: 'Coming', done: 'Done' },
     titles: {
-      why: 'Bad and Overpriced',
-      built: 'So I Built It',
-      today: 'What It Does Today',
-      scale: 'Built to Scale Out',
-      editing: 'Editing and Prompts',
+      why: 'Just Two Frames',
+      built: 'My CUDA Kernel',
+      today: 'Drawings to Trials',
+      scale: 'Splitting the Work',
+      editing: 'Cutting on Contact',
       contact: 'Source Code and Contact',
     },
     why: {
-      lead: 'Honestly, the video generation options out there are bad and overpriced. I can’t stand them.',
+      lead: 'I got tired of spending credits every time I needed to fix one movement.',
       body: [
-        'Those generation credits bleed you dry. You burn time regenerating over and over, and finished clips don’t come any faster.',
-        'Making a video even a little better is an uphill battle, and none of it fits what real creative work needs.',
+        'Say the expression is right and the camera move works, but a foot hits the ground too soon. I try again. The landing works this time, but the face and the camera move have both changed. It drives me crazy.',
+        'I want to slide the landing pose a little later, render just that part, and keep the old take around to see if the change helped.',
       ],
-      statement: 'What I hate most are these sloppy commercial products. And you still have to pay for them.',
+      statement: 'I want to choose the frame where the foot lands.',
       after: [
-        'And local tools basically ignore how people actually work and how fast things need to run. ComfyUI is one example.',
+        'That’s why I built Phasyn Studio. In 1.2 I brought drawings, blocking and sound trials together. I also took a fresh look at the work H3 repeats on every shot.',
       ],
     },
     built: {
-      lead: 'So I decided to build it myself.',
+      lead: 'H3 computes attention at every denoising step. That’s where I started.',
       body: [
-        'Technically speaking, most of it is engineering optimization.',
-        'On the model side, my compute is actually modest: one RTX 5080 and one RTX 3060. In the current setup, text encoding runs separately on a DGX Spark (GB10).',
+        'I wrote a CUDA kernel that keeps the first two steps and layer zero of every step dense. For the remaining video calculations, each attention head picks the blocks to examine in detail and keeps weighted summaries of the others.',
+        'I replayed 41 sets of H3 attention inputs from three cases on an RTX 5080. The new kernel beat dense attention on every matched input. The median of the 41 speedup ratios was 1.83×. That measurement covers attention alone. A full shot takes time at other stages too.',
       ],
       setup: {
-        caption: 'Who Runs What Today',
+        caption: 'One Local Setup I’ve Used',
         roles: { rtx5080: 'DiT, video VAE', rtx3060: 'Audio VAE', gb10: 'Text encoding, reverse prompting' },
-        note: 'A component can move to any machine you’ve added that has its runtime and model files. This is just how I’ve placed mine for now.',
+        note: 'You can move work to another machine with the right runtime and model files.',
       },
-      after: ['I published the source code for Phasyn Studio v1.2.0 on GitHub.'],
+      after: [
+        'I published the kernel with the rest of Phasyn Studio 1.2 on GitHub. Eligible FP8 pipelines with the PAI eight-step LoRA use it by default in approximate mode.',
+      ],
     },
     today: {
-      intro: 'The project covers the whole text → image → video pipeline.',
+      intro:
+        'Back to that jump. I can draw the takeoff, flight, landing and recovery in Image Studio and set how long to hold each drawing in Video Studio. Moving the landing keeps the camera and blocking in place.',
       pipelineLabel: 'From text to image to video',
       pipeline: ['Text', 'Image', 'Video'],
       capabilities: {
@@ -416,15 +425,16 @@ export const ABOUT: Copy<AboutCopy> = {
           text: 'Replace the character in a whole video, cut into segments and rendered in batches automatically.',
         },
       },
-      extraIntro: 'I also added reverse prompting and one-click character swaps for whole videos.',
+      extraIntro:
+        'With a compatible H3 pipeline I can choose 22, 39 or 56 frames from a 24 fps color storyboard for a trial with sound. I can give H3 just the first and last frames or adjust how closely the motion should follow the board. I also built two tools for working with existing material.',
     },
     scale: {
       body: [
-        'It also scales well and stays practical: if you have several computers, the project can coordinate them.',
-        'I split the components very finely, so each one can run on whichever machine suits it.',
+        'I split text encoding, denoising and decoding into separate jobs. That lets me share the work across machines and see which step keeps me waiting.',
+        'If I only change the trial prompt, the running video encoder can reuse a cached board when its pixels and encoding settings match.',
       ],
       rentalText: [
-        'While making Night Signal, I rented one H200 and timed denoising across six consecutive 107-frame takes. The finished short has seven shots.',
+        'For Night Signal, I rented one H200 and made 11 takes with H3 Ref2VA. I chose seven for the 23-second cut. Across six consecutive 107-frame takes, median denoising time was 44.17 seconds.',
         'I set up and managed the machine myself. I’d like the studio to handle the whole process from rental to shutdown.',
       ],
       rental: {
@@ -432,14 +442,13 @@ export const ABOUT: Copy<AboutCopy> = {
         steps: ['Deploy', 'Start', 'Process', 'Export', 'Shut Down'],
       },
       diagnostics:
-        'If you’re more technical, the data shows which step is slow, whether data is being moved around too often, and so on.',
-      statement:
-        'Too technical? Can’t make sense of it? No problem. The project ships a Claude Code plugin that plugs straight into an agent, so it can optimize things for you.',
+        'The making-of page lists stage times for all 11 takes. The four that missed the cut still count toward the cost of making a shot.',
+      statement: 'Even when I drop a take, I want to know where the time went.',
     },
     editing: {
       body: [
-        'Then there’s editing. During development I tuned the prompt suggestions so they cover what a prompt actually needs.',
-        'There’s a real editor now too, built around Premiere habits: J/K/L, ripple edits, adjustment layers and captions, plus hit-stops, animating on twos and impact frames made for animation. You export the MP4 straight from it.',
+        'I put the trial next to the storyboard, draw a box around the foot and see which frame Studio picks for the landing. It estimates timing from visual similarity. If something hides the foot, I check the frames myself.',
+        'Once I pick a take, I can add a hit-stop on contact and listen for the landing. I export that short section to check the rhythm before I export the whole film as an MP4.',
       ],
       artcraft: 'I’ve also drawn on ArtCraft’s features for ideas, but they aren’t integrated yet.',
     },
@@ -471,8 +480,8 @@ export const ABOUT: Copy<AboutCopy> = {
           text: 'Plug in third-party modules and models yourself, for example Suno for music.',
         },
         optimize: {
-          title: 'VAE and DiT Optimization',
-          text: 'Make the heaviest steps faster. A lot of this is done: video VAE encoding and decoding can now stream, so they fit on a 12 GB card. A few experiments are still going.',
+          title: 'Reusing Encoded Drawings',
+          text: 'Change only the trial prompt and the encoder can reuse a cached storyboard with matching pixels and settings.',
         },
       },
       passes: [

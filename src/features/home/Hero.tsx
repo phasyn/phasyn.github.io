@@ -5,7 +5,7 @@ import { RevealText } from '../../components/fx/index.ts';
 import { CaptureStage } from '../../components/media/CaptureStage.tsx';
 import { AiBadge, type AiBadgeVariant } from '../../components/ui/AiBadge.tsx';
 import { buttonClass, ButtonLink } from '../../components/ui/Button.tsx';
-import { HelpWanted } from '../../components/ui/HelpWanted.tsx';
+
 import { useCopy, useLocale } from '../../i18n/locale.tsx';
 import type { ArtImage } from '../../lib/assets.ts';
 import { cn } from '../../lib/cn.ts';
@@ -60,55 +60,74 @@ function HeroCopy({ fullBleed, badge }: { fullBleed: boolean; badge: AiBadgeVari
   return (
     <div
       className={cn(
-        'site-container relative grid gap-6',
+        'site-container relative flex flex-wrap items-end justify-between gap-6',
         fullBleed
           ? 'pt-[calc(var(--site-header-h)+3rem)] pb-14 md:pb-20'
-          : 'justify-items-center pt-[clamp(3.5rem,2rem+6vw,7rem)] text-center',
+          : 'pt-[clamp(3.5rem,2rem+6vw,7rem)] text-center',
       )}
     >
-      <div
-        className={cn('home-in grid gap-6', fullBleed ? 'justify-items-start' : 'justify-items-center')}
-        style={at(0)}
-      >
-        <HelpWanted />
-      </div>
-      <RevealText
-        as="h1"
-        id="hero-title"
-        text={t.title}
-        on="load"
-        delay={80}
-        className={cn(
-          'home-hero-title tracking-display text-balance-cjk text-fg',
-          fullBleed ? 'max-w-[14em] text-on-fx' : 'max-w-[13em]',
-        )}
-      />
-      <p className={cn('home-in text-on-fx max-w-[34em] text-lead text-balance-cjk text-fg-secondary')} style={at(160)}>
-        {t.lead}
-      </p>
-      <div className={cn('home-in flex flex-wrap items-center gap-3', !fullBleed && 'justify-center')} style={at(260)}>
-        <ButtonLink
-          to={pagePath(locale, 'showcase')}
-          variant="primary"
-          size="lg"
-          icon={<Workflow aria-hidden />}
-          className="home-cta"
+      <div className={cn('hero-story grid gap-6', !fullBleed && 'justify-items-center')}>
+        <div
+          className={cn('home-in grid gap-6', fullBleed ? 'justify-items-start' : 'justify-items-center')}
+          style={at(0)}
         >
-          {t.study}
-        </ButtonLink>
-        <ButtonLink to={pagePath(locale, 'tour')} variant="secondary" size="lg" icon={null} className="home-cta">
-          {t.works}
-          <ArrowRight aria-hidden />
-        </ButtonLink>
-        {INTRO_FILM_READY ? (
-          <a href="#film" className={buttonClass('secondary', 'lg')}>
-            <Play aria-hidden /> {t.watchFilm}
-          </a>
-        ) : null}
-        <ButtonLink href={LINKS.studioRepo} variant="secondary" size="lg" icon={<GitHubMark className="size-4" />}>
-          {t.github}
-        </ButtonLink>
+          <p className="eyebrow flex gap-3 items-center text-brand-cyan">
+            <span className="home-tag-line" />
+            Phasyn Studio 1.2
+          </p>
+        </div>
+        <RevealText
+          as="h1"
+          id="hero-title"
+          text={t.title}
+          on="load"
+          delay={80}
+          className={cn(
+            'home-hero-title tracking-display text-balance-cjk text-fg',
+            fullBleed ? 'max-w-[10em] text-on-fx' : 'max-w-[13em]',
+          )}
+        />
+        <p
+          className={cn('home-in text-on-fx max-w-[34em] text-lead text-balance-cjk text-fg-secondary')}
+          style={at(160)}
+        >
+          {t.lead}
+        </p>
+        <div
+          className={cn('home-in flex flex-wrap items-center gap-3', !fullBleed && 'justify-center')}
+          style={at(260)}
+        >
+          <ButtonLink
+            to={pagePath(locale, 'showcase') + '#attention'}
+            variant="primary"
+            size="lg"
+            icon={<Workflow aria-hidden />}
+            className="home-cta"
+          >
+            {t.study}
+          </ButtonLink>
+          <ButtonLink to={pagePath(locale, 'tour')} variant="secondary" size="lg" icon={null} className="home-cta">
+            {t.works}
+            <ArrowRight aria-hidden />
+          </ButtonLink>
+          {INTRO_FILM_READY ? (
+            <a href="#film" className={buttonClass('secondary', 'lg')}>
+              <Play aria-hidden /> {t.watchFilm}
+            </a>
+          ) : null}
+          <ButtonLink href={LINKS.studioRepo} variant="secondary" size="lg" icon={<GitHubMark className="size-4" />}>
+            {t.github}
+          </ButtonLink>
+        </div>
       </div>
+      <a className="release-stat home-in" style={at(340)} href={pagePath(locale, 'showcase') + '#attention'}>
+        <span className="eyebrow">{t.metric}</span>
+        <strong>1.83×</strong>
+        <span>{t.measure}</span>
+        <span className="stat-pair">
+          RTX 5080 · BF16 · n = 41 <ArrowRight size={16} aria-hidden />
+        </span>
+      </a>
       {fullBleed && badge ? (
         <p
           className="home-in flex flex-wrap items-center gap-2 text-caption text-fg-secondary md:absolute md:right-(--site-gutter) md:bottom-6 md:justify-end"

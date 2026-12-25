@@ -20,6 +20,8 @@ export interface HomeCopy {
     /** Jump from the opening shot to the short film. */
     watchFilm: string;
     study: string;
+    metric: string;
+    measure: string;
     captureAlt: string;
   };
   /** Accessible name of a scene's step switcher. */
@@ -50,24 +52,26 @@ export interface HomeCopy {
 export const HOME: Copy<HomeCopy> = {
   'zh-hant': {
     hero: {
-      title: '用自己的顯示卡，做出有聲音的動畫。',
-      lead: '寫下鏡頭，挑出最好的版本，在時間軸剪成片。開源，免費。',
+      title: '讓她早四格回頭。',
+      lead: '用自己的顯示卡做有聲動畫。排好走位，試拍一段，再把喜歡的姿勢放到短版原畫的指定格。',
       works: '看操作導覽',
       github: '在 GitHub 取得',
-      study: 'H3 架構與實測',
+      study: '看 41 組實測',
+      metric: '自研 CUDA 核心',
+      measure: 'H3 注意力運算中位加速',
       watchFilm: '看短片《雪夜信號》',
       captureAlt: 'Phasyn Studio 的鏡頭工作區：左邊是鏡頭清單，中間播放生成的 take，右邊寫 Prompt，下面是時間軸。',
     },
     stepsLabel: '看畫面的哪個部分',
     prompt: {
-      title: '用文字描述鏡頭。',
-      lead: '選用 H3，就能從同一段描述生成畫面和聲音。',
+      title: '把動作和聲音寫進同一鏡。',
+      lead: '「車門關上。聽到月台的鐘聲，她才回頭。」H3 從同一段提示詞生成畫面與聲音。',
       alt: '鏡頭工作區：右邊是這個鏡頭的 Prompt，中間是生成出來的 take。',
       steps: ['在這裡寫 Prompt', '生成的 take 在這裡播放'],
       workLabel: '《雪夜信號》片段，畫面和環境聲由 H3 同步生成。',
     },
     reference: {
-      title: '同一個角色，換到任何場景。',
+      title: '讓角色跟著故事走。',
       lead: '用 @ 指定圖片、影片、聲音當參考。',
       stillAlt: '用 Phasyn Studio 生成的同一個角色，在不同的場景裡。',
     },
@@ -81,8 +85,8 @@ export const HOME: Copy<HomeCopy> = {
       compare: '兩個 take 並排比較',
     },
     edit: {
-      title: '在同一個地方剪成片。',
-      lead: '像 Premiere 的時間軸，還有為動畫做的頓格與衝擊格。',
+      title: '剪到鐘聲響起的那一格。',
+      lead: '在時間軸剪開鏡頭、對齊聲音，用頓格或衝擊格強調關鍵動作。',
       alt: '編輯工作區：上面是來源和節目監看器，下面是專案面板、工具列和時間軸。',
       steps: [
         '節目監看器：直接在畫面上縮放、旋轉',
@@ -92,7 +96,7 @@ export const HOME: Copy<HomeCopy> = {
     },
     render: {
       title: '每一次渲染，都留下紀錄。',
-      lead: '佇列裡記著每一次渲染：什麼時候跑、用了哪個 seed、花了多久。好了的版本直接在這裡播放。',
+      lead: '每個版本都能查 seed、耗時和執行狀態。選一筆完成的工作，就能直接播放。',
       alt: '渲染工作區：左邊是渲染佇列，右邊是一次已完成的渲染和它產出的影片。',
       label: '完成的版本，直接播放',
     },
@@ -126,8 +130,8 @@ export const HOME: Copy<HomeCopy> = {
       seeAll: '看作品與製作方式',
     },
     cta: {
-      title: '現在就開始。',
-      lead: '原始碼在 GitHub 上。歡迎一起把它做得更好。',
+      title: '開始做你的第一鏡。',
+      lead: 'Phasyn Studio 1.2 已開源。先看操作導覽，或到 GitHub 取得原始碼與安裝說明。',
       github: '在 GitHub 取得',
       tour: '看操作導覽',
       requirements: 'Linux · NVIDIA 顯示卡 · 實測 RTX 3060、RTX 5080、DGX Spark',
@@ -142,25 +146,27 @@ export const HOME: Copy<HomeCopy> = {
 
   ja: {
     hero: {
-      title: '自分の GPU で、音のあるアニメを。',
-      lead: 'カットを書いて、いちばんいいテイクを選び、タイムラインで仕上げる。オープンソースで無料です。',
+      title: '振り向く瞬間を、4 コマ早く。',
+      lead: '手元の GPU で音のあるアニメを。立ち位置を決めてテスト撮影し、気に入ったポーズを短縮版の原画の好きなコマに置けます。',
       works: '使い方を見る',
       github: 'GitHub で入手',
-      study: 'H3 の構成と実測値',
+      study: '41 組の実測を見る',
+      metric: '独自の CUDA カーネル',
+      measure: 'H3 アテンションの速度比中央値',
       watchFilm: '短編『雪夜のシグナル』を見る',
       captureAlt:
         'Phasyn Studio のショット画面。左にショット一覧、中央に生成したテイク、右にプロンプト、下にタイムラインがあります。',
     },
     stepsLabel: '画面のどこを見るか',
     prompt: {
-      title: '言葉で、カットを描く。',
-      lead: 'H3 を選ぶと、ひとつのプロンプトから映像と音を同時に生成できます。',
+      title: '動きと音を同じカットに。',
+      lead: '「ドアが閉まる。ホームの鐘を聞いて、彼女は振り向く」。H3 はひとつの指示文から映像と音を生成します。',
       alt: 'ショット画面。右にこのショットのプロンプト、中央に生成されたテイクがあります。',
       steps: ['ここにプロンプトを書く', '生成したテイクをここで再生'],
       workLabel: '『雪夜のシグナル』の一場面。H3 で映像と環境音を同時に生成しました。',
     },
     reference: {
-      title: '同じキャラクターを、どんな場面にも。',
+      title: '場面が変わっても、同じキャラクターで。',
       lead: '@ で画像・動画・音声を参照に指定できます。',
       stillAlt: 'Phasyn Studio で生成した同じキャラクターが、別々の場面にいる画像。',
     },
@@ -174,8 +180,8 @@ export const HOME: Copy<HomeCopy> = {
       compare: '2 つのテイクを並べて比較',
     },
     edit: {
-      title: '同じ場所で、作品に仕上げる。',
-      lead: 'Premiere のようなタイムラインに、アニメのためのヒットストップとインパクトフレーム。',
+      title: '鐘が鳴るコマで切る。',
+      lead: 'タイムラインで映像と音を合わせ、ヒットストップやインパクトフレームで動きに強弱をつけます。',
       alt: '編集画面。上にソースモニターとプログラムモニター、下にプロジェクトパネル、ツール、タイムラインがあります。',
       steps: [
         'プログラムモニター：画面の上で拡大・回転',
@@ -219,8 +225,8 @@ export const HOME: Copy<HomeCopy> = {
       seeAll: '作品と制作工程を見る',
     },
     cta: {
-      title: 'さあ、はじめよう。',
-      lead: 'ソースコードは GitHub にあります。いっしょに良くしてくれる人も歓迎です。',
+      title: '最初のカットを作る。',
+      lead: 'Phasyn Studio 1.2 を公開しました。使い方は操作ガイド、ソースコードとインストール手順は GitHub で確認できます。',
       github: 'GitHub で入手',
       tour: '操作ガイドを見る',
       requirements: 'Linux · NVIDIA の GPU · RTX 3060、RTX 5080、DGX Spark で確認済み',
@@ -235,25 +241,27 @@ export const HOME: Copy<HomeCopy> = {
 
   en: {
     hero: {
-      title: 'Animation with sound, made on your own GPU.',
-      lead: 'Write the shot, pick the best take, cut it on a timeline. Open source and free.',
+      title: 'Make her turn four frames earlier.',
+      lead: 'Animate with sound on your own GPU. Block the shot, try a take, then pin the pose you like to a frame in the shorter cut.',
       works: 'Take the Tour',
       github: 'Get It on GitHub',
-      study: 'Explore the H3 pipeline',
+      study: 'See All 41 Tests',
+      metric: 'Our CUDA kernel',
+      measure: 'Median H3 attention speedup',
       watchFilm: 'Watch Night Signal',
       captureAlt:
         'The Phasyn Studio Shot workspace: the shot list on the left, a generated take in the middle, the prompt on the right and the timeline below.',
     },
     stepsLabel: 'Which part of the screen to look at',
     prompt: {
-      title: 'Describe the shot.',
-      lead: 'Choose H3 to generate picture and sound together from the same prompt.',
+      title: 'Write the sound into the shot.',
+      lead: '“The doors close. She hears the station bell and turns.” H3 generates picture and sound from one prompt.',
       alt: 'The Shot workspace: the shot’s prompt on the right, the generated take in the middle.',
       steps: ['Write the prompt here', 'The generated take plays here'],
       workLabel: 'A scene from Night Signal. H3 generated the animation and ambient sound together.',
     },
     reference: {
-      title: 'One character. Any scene.',
+      title: 'Carry the character into the next scene.',
       lead: 'Use @ to point at an image, a video or a sound as a reference.',
       stillAlt: 'The same character, generated with Phasyn Studio, in different scenes.',
     },
@@ -267,8 +275,8 @@ export const HOME: Copy<HomeCopy> = {
       compare: 'Two takes, side by side',
     },
     edit: {
-      title: 'Cut the film in one place.',
-      lead: 'A Premiere-style timeline, plus hit-stops and impact frames made for animation.',
+      title: 'Cut on the bell.',
+      lead: 'Trim the shot, line up the sound and hold an impact frame to give the action weight.',
       alt: 'The Edit workspace: source and program monitors on top, the project panel, tools and timeline below.',
       steps: [
         'Program monitor: scale and rotate right on the picture',
@@ -312,8 +320,8 @@ export const HOME: Copy<HomeCopy> = {
       seeAll: 'Explore the Scenes and Credits',
     },
     cta: {
-      title: 'Start now.',
-      lead: 'The source is on GitHub. Help making it better is always welcome.',
+      title: 'Make your first shot.',
+      lead: 'Phasyn Studio 1.2 is open source. Explore the interface or get the code and installation guide on GitHub.',
       github: 'Get It on GitHub',
       tour: 'Take the Tour',
       requirements: 'Linux · NVIDIA GPU · tested on RTX 3060, RTX 5080, DGX Spark',

@@ -316,3 +316,34 @@
     transparent
   );
 }
+.kernel-compare {
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(16px, 3vw, 48px);
+  align-items: center;
+  margin-block: 32px;
+}
+.kernel-compare > a {
+  flex: 2 1 500px;
+  min-width: 0;
+}
+.kernel-compare > div {
+  flex: 1 1 280px;
+  min-width: 0;
+}
+.kernel-compare img {
+  box-shadow: 0 15px 56px var(--color-brand-soft);
+}
+.kernel-study details {
+  border: 1px solid var(--color-line-strong);
+  border-radius: 16px;
+  padding: 16px 24px;
+  background: var(--color-surface);
+}
+.kernel-study details p {
+  margin: 14px 0;
+}
+.kernel-study summary {
+  color: var(--color-playhead);
+  cursor: pointer;
+}

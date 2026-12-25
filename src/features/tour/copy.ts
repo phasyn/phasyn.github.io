@@ -4,7 +4,7 @@ import type { TourVideoKey } from '../../site/tour-videos.ts';
 
 /*
  * Tour copy: the detailed guide. zh-hant first, short sentences that each match a fact of the current Phasyn Studio
- * (2026-11-16); ja (です・ます) and en follow. Product, model, style-pack and key names are never translated.
+ * v1.2 release. ja (です・ます) and en follow. Product, model, style-pack and key names are never translated.
  */
 
 export const SECTION_IDS = ['shots', 'references', 'edit', 'render', 'export', 'plugins', 'image', 'records'] as const;
@@ -47,38 +47,46 @@ export interface TourCopy {
 export const TOUR: Copy<TourCopy> = {
   'zh-hant': {
     hero: {
-      title: '一步一步，看它怎麼用。',
-      lead: '跟著實際介面截圖，從設定鏡頭、比較 take，一路到時間軸剪輯與匯出。',
+      title: '先排動作，再試拍。',
+      lead: '角色落地太早？在 Phasyn Studio 1.2 把落地的原畫延後兩格，保留原來的運鏡。試拍一小段，逐格看腳在哪一刻碰到地面。',
       screenshots: '點選截圖可放大查看。',
       requirements: '在 Linux 上生成影片需要 NVIDIA 顯示卡，驅動程式須支援 CUDA 13.0（R580 以上）。',
     },
     index: '主題',
     sections: {
       shots: {
-        title: '鏡頭與 take',
-        summary: '一個鏡頭可以有很多 take，挑最好的那個上時間軸。',
+        title: '分鏡與試拍',
+        summary: '在「鏡頭 → 備註 → 構圖預演」先排好動作和機位，再用有聲試拍確認節奏。試拍會另存，保留原先選用的版本。',
         points: [
-          '左邊是鏡頭清單和素材，中間是監看器，右邊寫 Prompt、參考、插件和備註。',
-          '「數量」一次最多渲染 8 個變體：可以混合不同 seed、參考檔和路線。',
-          '每個變體都是同一個鏡頭的 take，會標出它跟鏡頭設定哪裡不同。',
-          '「Use This Take」讓時間軸和匯出改用這個 take；「套用這個 take 的設定」把它的 seed、參考、路線套回鏡頭。',
-          '有兩個可播放的 take 就能逐格比較。連同參考原片，最多同步檢視六個畫面。',
+          '在「原畫軌」排好起跳、騰空、落地、站穩四張圖。延後落地那張，上一張就會多停幾格，機位和走位維持原樣。',
+          '用「走位接鏡」安排最多 8 名角色。兩鏡直接切換時，對照上一鏡末格的位置，看看角色有沒有突然換邊。',
+          '寫下動作與聲音，開啟「H3 有聲試拍」。在每秒 24 格的彩色分鏡上，選 22、39 或 56 格。這一步需要相容的 H3 流程。',
+          '選「只定首尾」，讓 H3 安排中間動作。要讓落地時機跟著原畫走，可以改用「分鏡引導」，把強度設在 1% 到 100% 之間。',
+          '開啟「對照分鏡與試拍」，在落地那張分鏡上框住腳，按「檢查這個姿勢」。Studio 會依相似度估算時間，最後再逐格確認。',
         ],
         faq: [
           {
+            q: '想讓角色提早回頭，要再生成一次嗎？',
+            a: '試拍裡已經有想要的姿勢，就用「動作對拍」選取那一格，指定它在短版裡的新格號，預覽後保存短版原畫。這只重排畫面，原片與聲音都保留。',
+          },
+          {
+            q: '同一鏡能多試幾種拍法嗎？',
+            a: '可以。一般渲染一次最多送出 8 個版本，每個版本叫一個 take。至少有兩個可播放的 take 就能並排比較，含參考原片最多同步看六個畫面。選中的 take 會用在時間軸和匯出。',
+          },
+          {
             q: '怎麼知道 take 有沒有照 Prompt 做？',
-            a: '匯入外部評分後，take 卡片會顯示遵從度；按 R 可以看每一句 Prompt 有沒有做到。',
+            a: '匯入外部評分後，take 卡片會顯示遵從度。按 R 可以看每一句 Prompt 有沒有做到。',
           },
           { q: '可以一次渲染很多鏡頭嗎？', a: '可以。多選鏡頭後選「批次渲染」或「渲染變體…」。' },
         ],
       },
       references: {
-        title: '參考',
-        summary: '用 @ 把圖片、影片、聲音指定成參考。',
+        title: '參考素材',
+        summary: '想讓同一個角色換場景？把角色圖設為參考，另外寫下場景、動作和想聽到的聲音。',
         points: [
           '在 Prompt 裡寫 @Image、@Video、@Audio，對應 H3 自己的標籤。',
-          '參考影片的原聲預設不送，因為嘴型會對不上；需要時可以切換「使用原片聲音當參考」。',
-          '「換參考檔案…」只換背後的檔案，@ 名稱和入出點不變；多選可以一次換。',
+          '預設只取參考影片的畫面。需要原聲時，開啟「使用原片聲音當參考」，再檢查嘴型和聲音是否同步。',
+          '用「換參考檔案…」換一張角色圖，原本的 @ 名稱和入出點都會保留。也能多選一起換。',
           '在「修正與建議」裡檢查 Prompt，預覽可用的修正後再套用。',
           '範本有「完整格式：角色參考＋分鏡＋聲音」和「三鏡分鏡骨架」。',
         ],
@@ -92,7 +100,7 @@ export const TOUR: Copy<TourCopy> = {
       },
       edit: {
         title: '編輯',
-        summary: '像 Premiere 一樣剪：同一條時間軸，從粗剪到字幕。',
+        summary: '在同一條時間軸修剪鏡頭、調整節奏和聲音。要讓落地更有力，可以在接觸那一格加上頓格。',
         groups: [
           {
             title: '兩個監看器',
@@ -121,24 +129,28 @@ export const TOUR: Copy<TourCopy> = {
         ],
       },
       render: {
-        title: '渲染',
-        summary: '每一次渲染都看得到：排到哪、跑到哪一步、花了多久。',
+        title: '渲染與加速',
+        summary: '1.2 在 H3 去噪時用自研 CUDA 核心加速注意力運算。試不同版本時，還能省下部分重複編碼。',
         points: [
-          '渲染佇列分成全部、進行中、完成、未成功。',
-          '每次執行都有詳情：概覽、階段、時間軸、指標。',
-          '《雪夜信號》用 H3 Ref2VA、FP8 精度與 PAI 8 步生成，畫面尺寸為 1344×768，每秒 24 格。',
-          '可以同時跑好幾個（同時執行數 1–4，預設 1）；批次也能分到不同機器上一起跑。',
+          '符合條件的 H3 FP8 權重搭配 PAI 8 步加速 LoRA，在近似模式下預設啟用逐頭稀疏注意力。編譯核心需要本機有 nvcc。',
+          '只改試拍的提示詞時，若原畫像素和編碼設定相同，執行中的影像編碼器可以重用已快取的分鏡。',
+          '只換種子時，符合快取條件的文字編碼可以沿用，新版本仍會重新去噪。',
+          '在渲染佇列打開一筆工作，分開看編碼、去噪和解碼花了多久。批次工作也能分派到不同機器。',
         ],
         faq: [
           {
+            q: '1.83 倍指的是哪一步？',
+            a: '在 RTX 5080 上重播三個案例的 41 組 H3 注意力輸入，與相同輸入的密集運算相比，逐組加速倍率的中位數為 1.83 倍。整鏡耗時還要看載入、編碼、解碼和輸出。',
+          },
+          {
             q: '要等多久？',
-            a: '預估時間是從你自己的紀錄學出來的；某條路線第一次跑之前會顯示「尚無預估」。渲染或匯出完成時會有提示音。',
+            a: 'Studio 會根據過去的執行紀錄估算。新路線沒有紀錄時，會顯示「尚無預估」。',
           },
         ],
       },
       export: {
         title: '匯出與升頻',
-        summary: '把整條時間軸輸出成一支 MP4。',
+        summary: '先用入點和出點框出落地那一小段，檢查聲音和動作。確認後再匯出完整序列。',
         points: [
           'MP4（H.264＋AAC）；範圍可以是完整序列，或入點到出點。',
           '尺寸：與渲染相同、720P、1080P。',
@@ -149,7 +161,7 @@ export const TOUR: Copy<TourCopy> = {
       },
       plugins: {
         title: '插件',
-        summary: '換上別人調好的風格和規則。',
+        summary: '把反覆用到的提示詞規則和生成設定收進一個包，每個鏡頭都能套用。',
         points: [
           '插件是只含資料的包：Prompt 規則和生成設定。',
           '附一個範例插件（depth-staging），照著改就能做自己的規則包。',
@@ -160,7 +172,7 @@ export const TOUR: Copy<TourCopy> = {
       },
       image: {
         title: 'Image Studio',
-        summary: '先把角色圖做好，再拿去做影片。',
+        summary: '先畫出角色的起跳姿勢，再把選好的圖送到 Video Studio，當第一格或角色參考。',
         points: [
           '文生圖、圖生圖（最多 4 張參考圖），也可以畫遮罩只改一部分。',
           '一次最多 8 張。',
@@ -175,15 +187,20 @@ export const TOUR: Copy<TourCopy> = {
         ],
       },
       records: {
-        title: '紀錄',
-        summary: '每次執行都留下紀錄，可以並排比較。',
+        title: '比較執行紀錄',
+        summary: '找出兩次生成的差異。比較速度時，先確認尺寸、格數和模型設定相同。',
         points: [
           '執行紀錄有節點圖和步驟時間軸，看得到每一步在哪裡跑、花多久。',
           '效能紀錄會將沒有數據的項目標為「未量測」，方便區分實際量到的 0。',
           '最多 8 筆紀錄並排比較。',
           '匯出紀錄時可以遮蔽敏感資訊。',
         ],
-        faq: [],
+        faq: [
+          {
+            q: '《雪夜信號》的一個鏡頭要多久？',
+            a: '單張 H200 上，連續六次生成各 107 格、1344×768 的素材，去噪時間中位數為 44.17 秒。製作解析列出全部 11 次生成各階段的耗時。',
+          },
+        ],
       },
     },
     captures: {
@@ -211,29 +228,38 @@ export const TOUR: Copy<TourCopy> = {
     },
     video: { note: '雪夜信號 · v1.2.0 示範專案 · 無聲實錄', playFromStart: '從頭播放' },
     faqTitle: '常見問題',
-    closing: { title: '從操作到成片', showcase: '看《雪夜信號》圖解與數據', about: '為什麼要做它' },
+    closing: { title: '七個鏡頭，怎麼剪成 23 秒？', showcase: '看《雪夜信號》圖解與數據', about: '為什麼要做它' },
   },
 
   ja: {
     hero: {
-      title: '一歩ずつ、使い方を見る。',
-      lead: '実際の操作画面を見ながら、ショットの設定、テイクの比較、タイムラインでの編集、書き出しまでをたどります。',
+      title: '動きを決めて、試し撮り。',
+      lead: '着地が早すぎたら、カメラの動きはそのままに、着地の原画だけを 2 コマ後ろへ。Phasyn Studio 1.2 で短く試し撮りし、足が地面に着く瞬間を確かめます。',
       screenshots: '画像をクリックすると拡大できます。',
       requirements: 'Linux で動画を生成するには、NVIDIA GPU と CUDA 13.0 対応のドライバー（R580 以降）が必要です。',
     },
     index: 'テーマ',
     sections: {
       shots: {
-        title: 'ショットとテイク',
-        summary: '1 つのショットにテイクをいくつも作り、いちばんいいものをタイムラインに使います。',
+        title: '絵コンテと試し撮り',
+        summary:
+          '「ショット → 備考 → ショットのプレビズ」で動きとカメラ位置を決め、音声付きで試し撮りします。試し撮りは別に保存され、選択中のテイクはそのまま残ります。',
         points: [
-          '左にショット一覧と素材、中央にモニター、右にプロンプト・参照・プラグイン・メモがあります。',
-          '「数」で一度に最大 8 つのバリエーションをレンダリング。seed、参照ファイル、ルートを混ぜられます。',
-          'バリエーションはどれも同じショットのテイクで、ショットの設定との違いが表示されます。',
-          '「Use This Take」でタイムラインと書き出しがそのテイクに切り替わります。「このテイクの設定を適用」で seed・参照・ルートをショットに戻せます。',
-          '再生できるテイクが 2 つあれば、フレーム単位で比較できます。参照元の映像を含めて最大 6 画面を同期できます。',
+          '「原画トラック」に踏み切り、空中、着地、立ち上がりの 4 枚を並べます。着地の原画を後ろにずらすと、その分だけ空中のポーズが長くなり、カメラや立ち位置は変わりません。',
+          '「立ち位置」で最大 8 人を配置できます。カットを直接つなぐときは、直前のカットの最後の位置と見比べて、人物の左右が入れ替わっていないか確認します。',
+          '動きと音を文章で指定し、「H3 音声付きテスト撮影」をオンにします。24 fps のカラー絵コンテから 22、39、56 フレームのいずれかを選びます。対応する H3 の処理環境が必要です。',
+          '「最初と最後の絵だけを指定」を選ぶと、中間の動きは H3 に任せられます。原画のタイミングに近づけたいときは「絵コンテガイド」の強さを 1〜100% で調整します。',
+          '「絵コンテと試し撮りを比較」で着地の絵コンテの足を枠で囲み、「ポーズを確認」を押します。画像の類似度から推定した着地の前後を、コマ送りで確かめます。',
         ],
         faq: [
+          {
+            q: '振り向く瞬間を早めるには、生成し直す必要がありますか？',
+            a: '試し撮りに使いたいポーズがあれば、「動作のタイミング」でそのフレームを選び、短縮版での位置を指定します。プレビューして短縮版の原画を保存しても、元の映像と音声はそのまま残ります。',
+          },
+          {
+            q: '同じショットで何パターンか試せますか？',
+            a: '通常のレンダリングでは一度に最大 8 テイクを指定できます。再生できるテイクが 2 本あれば、元の参照映像を含め最大 6 画面で同期再生できます。選んだテイクがタイムラインと書き出しに使われます。',
+          },
           {
             q: 'テイクがプロンプトどおりか、どうやってわかりますか？',
             a: '外部の評価を取り込むと、テイクのカードに遵守率が出ます。R キーでプロンプトの 1 文ごとの結果を確認できます。',
@@ -245,11 +271,12 @@ export const TOUR: Copy<TourCopy> = {
         ],
       },
       references: {
-        title: '参照',
-        summary: '@ で画像・動画・音声を参照に指定します。',
+        title: '参照素材',
+        summary:
+          '同じキャラクターを別の場面に登場させるには、設定画を参照に指定して、背景と動き、聞こえてほしい音を書きます。',
         points: [
           'プロンプトに @Image、@Video、@Audio と書きます。H3 自身のタグに対応しています。',
-          '参照動画の元の音は、口の動きが合わなくなるので既定では送りません。必要なら「元の音声を参照に使う」に切り替えられます。',
+          '参照動画は既定で映像だけを使います。元の音声を使いたいときは「元の音声を参照に使う」をオンにし、生成後に口の動きと音が合っているか確認します。',
           '「参照ファイルを差し替え…」は中身のファイルだけを替え、@ の名前とイン・アウト点はそのまま。複数選択でまとめて替えられます。',
           '「修正と提案」でプロンプトを確認し、修正案をプレビューしてから適用できます。',
           'テンプレートは「完全な形式：キャラクター参照＋絵コンテ＋音」と「3 カット絵コンテの骨組み」。',
@@ -267,7 +294,8 @@ export const TOUR: Copy<TourCopy> = {
       },
       edit: {
         title: '編集',
-        summary: 'Premiere のように編集します。1 本のタイムラインで、ラフ編集から字幕まで。',
+        summary:
+          '同じタイムラインでカットの長さ、テンポ、音を調整します。着地に重みを出したいときは、接地の瞬間にヒットストップを入れてみてください。',
         groups: [
           {
             title: '2 つのモニター',
@@ -311,15 +339,20 @@ export const TOUR: Copy<TourCopy> = {
         ],
       },
       render: {
-        title: 'レンダリング',
-        summary: 'どこまで進んだか、どのステップにどれだけかかったかが見えます。',
+        title: '生成と高速化',
+        summary:
+          '1.2 では独自の CUDA カーネルで H3 のノイズ除去中のアテンション計算を高速化しました。別のテイクを試すときは一部のエンコード結果も再利用できます。',
         points: [
-          'キューは「All・In Progress・Done・Unsuccessful」のタブに分かれています。',
-          '実行ごとに詳細があります：概要、段階、タイムライン、指標。',
-          '『雪夜のシグナル』では H3 Ref2VA を FP8 精度、PAI 8 ステップで使用し、1344×768、24 fps で生成しました。',
-          'いくつか同時に動かせます（同時実行数 1〜4、既定は 1）。一括レンダリングを別のマシンに分けることもできます。',
+          '対応する H3 の FP8 重みと PAI 8 ステップ高速化 LoRA を近似モードで使うと、既定でヘッドごとにスパースアテンションが働きます。コンパイルにはローカルの nvcc が必要です。',
+          '試し撮りでプロンプトだけを変えた場合、原画の画素とエンコード設定が同じなら、起動中の映像エンコーダーが絵コンテのキャッシュを再利用できます。',
+          'シードだけを変える場合は、条件が合えばテキストのエンコード結果を再利用できます。ノイズ除去はテイクごとに行います。',
+          'キューでジョブを開くと、エンコード、ノイズ除去、デコードの時間を個別に確認できます。バッチを複数のマシンに分けることもできます。',
         ],
         faq: [
+          {
+            q: 'どの処理が 1.83 倍になったのですか？',
+            a: '3 例から得た 41 組の H3 アテンション入力を RTX 5080 で再計算し、同じ入力の密な計算と比較しました。各組の高速化倍率の中央値は 1.83 倍です。ショット全体にはロード、エンコード、デコード、出力の時間もかかります。',
+          },
           {
             q: 'どれくらい待ちますか？',
             a: '予測時間はあなた自身の記録から学習します。そのルートを初めて動かす前は「予測なし」と表示されます。レンダリングや書き出しが終わると通知音が鳴ります。',
@@ -328,7 +361,8 @@ export const TOUR: Copy<TourCopy> = {
       },
       export: {
         title: '書き出しとアップスケール',
-        summary: 'タイムライン全体を 1 本の MP4 に書き出します。',
+        summary:
+          'まず着地の前後にイン点とアウト点を付け、その範囲だけ書き出して動きと音を確認します。仕上がったらシーケンス全体を書き出します。',
         points: [
           'MP4（H.264＋AAC）。範囲はシーケンス全体か、イン点からアウト点まで。',
           'サイズ：レンダリングと同じ、720P、1080P。',
@@ -344,7 +378,7 @@ export const TOUR: Copy<TourCopy> = {
       },
       plugins: {
         title: 'プラグイン',
-        summary: '誰かが調整したスタイルとルールを、そのまま使えます。',
+        summary: '何度も使うプロンプトのルールと生成設定をひとつのパックにまとめ、各ショットで使えます。',
         points: [
           'プラグインはデータだけのパックです：プロンプトのルールと生成設定。',
           'サンプルのプラグイン（depth-staging）が付属しています。これを元に自分のルールパックを作れます。',
@@ -357,7 +391,8 @@ export const TOUR: Copy<TourCopy> = {
       },
       image: {
         title: 'Image Studio',
-        summary: '先にキャラクターの画像を作って、それを動画に使います。',
+        summary:
+          'キャラクターが踏み切る瞬間を描き、選んだ絵を Video Studio に送って最初のフレームや参照画像に使います。',
         points: [
           'テキストから画像、画像から画像（参照は最大 4 枚）。マスクで一部だけ描き直すこともできます。',
           '一度に最大 8 枚。',
@@ -372,15 +407,21 @@ export const TOUR: Copy<TourCopy> = {
         ],
       },
       records: {
-        title: '記録',
-        summary: '実行のたびに記録が残り、並べて比べられます。',
+        title: '実行記録の比較',
+        summary:
+          '2 回の生成の違いを調べます。速度を比較するときは、まず解像度、フレーム数、モデルの設定が一致するか確認します。',
         points: [
           '実行の記録にはノードグラフとステップのタイムラインがあり、どこで動いて何秒かかったかがわかります。',
           '性能の記録では、測定値のない項目に「未計測」と表示し、実測値の 0 と区別します。',
           '最大 8 件を並べて比較できます。',
           '書き出すときに機密情報を伏せられます。',
         ],
-        faq: [],
+        faq: [
+          {
+            q: '『雪夜のシグナル』の 1 カットにどれくらいかかりましたか？',
+            a: 'H200 1 基で 1344×768、107 フレームのテイクを 6 本連続で生成した際、ノイズ除去時間の中央値は 44.17 秒でした。制作ノートに全 11 テイクの工程別の実測値を掲載しています。',
+          },
+        ],
       },
     },
     captures: {
@@ -411,13 +452,17 @@ export const TOUR: Copy<TourCopy> = {
       playFromStart: 'はじめから再生',
     },
     faqTitle: 'よくある質問',
-    closing: { title: '操作から作品へ', showcase: '『雪夜のシグナル』の図解と実測値', about: 'なぜ作ったのか' },
+    closing: {
+      title: '7 カットを 23 秒にまとめる',
+      showcase: '『雪夜のシグナル』の図解と実測値',
+      about: 'なぜ作ったのか',
+    },
   },
 
   en: {
     hero: {
-      title: 'See how it works, step by step.',
-      lead: 'Follow screenshots from the studio as you set up shots, compare takes, edit a sequence on the timeline and export it.',
+      title: 'Time the jump.',
+      lead: 'Landing too early? Move one drawing two frames later in Phasyn Studio 1.2. Keep the camera move, render a short trial and step through it to see when the foot hits the ground.',
       screenshots: 'Click any screenshot to enlarge it.',
       requirements:
         'Generating video on Linux requires an NVIDIA GPU and a CUDA 13.0-compatible driver (R580 or later).',
@@ -425,19 +470,28 @@ export const TOUR: Copy<TourCopy> = {
     index: 'Topics',
     sections: {
       shots: {
-        title: 'Shots and Takes',
-        summary: 'A shot can have many takes. The best one goes on the timeline.',
+        title: 'Boards and Trials',
+        summary:
+          'Open Shot → Notes → Shot previsualization. Plan the action and camera move, then try the shot with sound. Studio saves the trial separately and keeps your selected take.',
         points: [
-          'Shot list and assets on the left, the viewer in the middle, prompt, references, plugins and notes on the right.',
-          'Count renders up to 8 variants at once, mixing seeds, reference files and routes.',
-          'Every variant is a take of the same shot, marked with how it differs from the shot’s settings.',
-          'Use This Take switches the timeline and export to that take. Apply This Take’s Settings copies its seed, references and route back to the shot.',
-          'With two playable takes, you can compare them frame by frame. Sync up to six views, including the optional reference clip.',
+          'Place four poses on the Drawing track for takeoff, flight, landing and recovery. Move the landing later to hold the airborne pose longer. The camera and blocking stay in place.',
+          'Use Blocking to place up to eight characters. At a straight cut, compare their positions with the last frame of the previous shot to catch anyone switching sides.',
+          'Describe the action and sound, then turn on H3 sound trial. Choose 22, 39 or 56 frames from a 24 fps color storyboard. This requires a compatible H3 pipeline.',
+          'Select Use first and last frames only to let H3 fill in the motion. For more control over when the landing happens, set Storyboard guidance between 1% and 100%.',
+          'Open Compare storyboard and trial, draw a box around the foot on the landing drawing and click Check pose. Studio estimates the timing from visual similarity. Step through the frames to check the match.',
         ],
         faq: [
           {
+            q: 'Can I move a head turn earlier without generating another take?',
+            a: 'If the trial has the pose you want, use Time the action to pin it to a frame in a shorter cut. Preview and save the drawings. This retimes the pictures and preserves the original clip and audio.',
+          },
+          {
+            q: 'Can I try different versions of a shot?',
+            a: 'A regular render can produce up to eight versions, called takes. Once two are playable, compare up to six synchronized views including a reference clip. The selected take goes on the timeline and into the export.',
+          },
+          {
             q: 'How do I know a take followed the prompt?',
-            a: 'Import an external review and each take card shows its adherence; press R to see which prompt lines it got right.',
+            a: 'Import an external review to see an adherence score on each take card. Press R to see which lines it followed.',
           },
           {
             q: 'Can I render many shots at once?',
@@ -447,13 +501,14 @@ export const TOUR: Copy<TourCopy> = {
       },
       references: {
         title: 'References',
-        summary: 'Use @ to make an image, a video or a sound a reference.',
+        summary:
+          'Moving a character to a new setting? Use the design as a reference and describe the new scene, action and sounds.',
         points: [
-          'Write @Image, @Video or @Audio in the prompt; they map to H3’s own tags.',
-          'A reference video’s own sound isn’t sent by default, because lips won’t match. Switch on Use Original Audio as Reference when you need it.',
+          'Write @Image, @Video or @Audio in the prompt to use H3’s reference tags.',
+          'A reference video supplies only its picture by default. To include its soundtrack, turn on Use Original Audio as Reference and check lip sync after rendering.',
           'Replace Reference File… swaps the file behind it and keeps the @ name and in and out points. Select several to swap them together.',
           'Open Fixes & Suggestions to check the prompt and preview suggested changes before applying them.',
-          'Templates include Full Format: Character Reference + Storyboard + Sound and a three-shot storyboard skeleton.',
+          'Start with a template for character references, storyboards and sound, or use the three-shot outline.',
         ],
         faq: [
           {
@@ -468,7 +523,8 @@ export const TOUR: Copy<TourCopy> = {
       },
       edit: {
         title: 'Editing',
-        summary: 'Edit like in Premiere: one timeline, from rough cut to captions.',
+        summary:
+          'Trim shots and adjust timing and sound on one timeline. To give the landing more weight, try a hit-stop on the frame where the foot makes contact.',
         groups: [
           {
             title: 'Two Monitors',
@@ -480,7 +536,7 @@ export const TOUR: Copy<TourCopy> = {
           },
           {
             title: 'Tools',
-            text: 'Selection, ripple edit, rolling edit, razor, slip, slide and text. J/K/L, I/O and Ctrl/⌘+K to add an edit point; clips snap.',
+            text: 'Use J/K/L for playback, I/O to mark a range and Ctrl/⌘+K to cut. Refine the edit with ripple, roll, slip or slide.',
           },
           { title: 'Tracks', text: 'Mute, solo, lock, sync lock and target tracks.' },
           {
@@ -512,28 +568,34 @@ export const TOUR: Copy<TourCopy> = {
         ],
       },
       render: {
-        title: 'Rendering',
-        summary: 'See every render: where it is in the queue, which step it’s on, how long each took.',
+        title: 'Faster Rendering',
+        summary:
+          'In 1.2, a custom CUDA kernel speeds up attention during H3 denoising. Studio can also reuse some encoding work across takes.',
         points: [
-          'The queue splits into All, In Progress, Done and Unsuccessful.',
-          'Every run has a detail view: overview, stages, timeline and metrics.',
-          'For Night Signal, I used H3 Ref2VA with FP8 precision and 8 PAI steps to generate shots at 1344×768 and 24 fps.',
-          'Run several at once (concurrency 1–4, default 1); a batch can spread across machines.',
+          'Eligible H3 pipelines using FP8 weights and the PAI eight-step LoRA in approximate mode default to per-head sparse attention. Compiling the kernel requires a local copy of nvcc.',
+          'Change just the trial prompt and the running video encoder can reuse cached storyboard frames when the pixels and encoding settings match.',
+          'Change just the seed and eligible text encoding results can carry over. Studio still denoises each new take.',
+          'Open a job in the render queue to see encoding, denoising and decoding times separately. You can also split a batch across machines.',
         ],
         faq: [
           {
+            q: 'Which part ran 1.83× as fast?',
+            a: 'We replayed 41 sets of H3 attention inputs from three cases on an RTX 5080. The median speedup over dense attention on matching inputs was 1.83×. A full shot also takes time to load, encode, decode and save.',
+          },
+          {
             q: 'How long will it take?',
-            a: 'Estimates are learned from your own records; before a route’s first run it shows No Estimate Yet. A sound plays when a render or export finishes.',
+            a: 'Studio estimates the time from past runs. Before a route’s first run, it shows No Estimate Yet.',
           },
         ],
       },
       export: {
         title: 'Export and Upscale',
-        summary: 'The whole timeline out as one MP4.',
+        summary:
+          'Set in and out points around the landing. Export just that section to check sound and movement before exporting the full sequence.',
         points: [
           'MP4 (H.264 + AAC), of the entire sequence or in to out.',
-          'Size: same as render, 720P or 1080P.',
-          'Quality: High, Standard or Small File (CRF 18 / 23 / 28). Advanced adds scaling, encode speed and audio bitrate.',
+          'Keep the render size or choose 720p or 1080p.',
+          'Select High, Standard or Small File (CRF 18, 23 or 28). Advanced controls cover scaling, encoding speed and audio bitrate.',
           'Install the Anime4K pipeline to upscale by 2×. Night Signal keeps the original 1344×768 resolution.',
         ],
         faq: [
@@ -545,18 +607,18 @@ export const TOUR: Copy<TourCopy> = {
       },
       plugins: {
         title: 'Plugins',
-        summary: 'Use styles and rules someone else already tuned.',
+        summary: 'Package the prompt rules and generation settings you use often, then apply them to individual shots.',
         points: [
-          'A plugin is a data-only pack: prompt rules and generation settings.',
-          'An example plugin (depth-staging) is included; copy it to make your own rule pack.',
+          'Copy the included depth-staging plugin to make your own rule pack.',
           'Rule packs join Fixes & Suggestions and check the prompt alongside the built-in rules.',
-          'Turn them on and off in the plugin manager; every shot’s inspector has a Plugins tab too.',
+          'Turn rules on and off in the plugin manager or use the Plugins tab in the shot inspector.',
         ],
         faq: [{ q: 'Are plugins safe?', a: 'Plugins can’t run code. They only hold settings and rules.' }],
       },
       image: {
         title: 'Image Studio',
-        summary: 'Make the character image first, then take it to video.',
+        summary:
+          'Draw the takeoff pose, then send the image to Video Studio as the first frame or a character reference.',
         points: [
           'Text to image, image to image (up to 4 reference images) and masks to redo just one part.',
           'Up to 8 images at a time.',
@@ -571,15 +633,21 @@ export const TOUR: Copy<TourCopy> = {
         ],
       },
       records: {
-        title: 'Records',
-        summary: 'Every run leaves a record you can compare side by side.',
+        title: 'Compare Runs',
+        summary:
+          'Look for differences between two renders. To compare speed, start with the same resolution, frame count and model settings.',
         points: [
-          'Run records show the node graph and a step timeline: where each step ran and how long it took.',
+          'The node graph and timeline show where each step ran and how long it took.',
           'Performance records label missing measurements as Not Measured to distinguish them from a measured zero.',
           'Compare up to 8 records side by side.',
           'Exports can mask sensitive details.',
         ],
-        faq: [],
+        faq: [
+          {
+            q: 'How long did a shot of Night Signal take?',
+            a: 'Across six consecutive 107-frame takes at 1344×768 on one H200, median denoising time was 44.17 seconds. The making-of page lists stage times for all 11 takes.',
+          },
+        ],
       },
     },
     captures: {
@@ -612,7 +680,7 @@ export const TOUR: Copy<TourCopy> = {
     },
     faqTitle: 'Questions',
     closing: {
-      title: 'From Setup to Final Cut',
+      title: 'Seven Shots in 23 Seconds',
       showcase: 'Night Signal Diagrams and Timings',
       about: 'Why I Built It',
     },

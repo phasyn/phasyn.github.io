@@ -78,7 +78,7 @@ export function Wordmark({
       </svg>
       {tagline ? (
         <span
-          className="text-[10px] font-medium tracking-[0.42em] whitespace-nowrap text-fg-tertiary uppercase"
+          className="text-[12px] font-medium tracking-[0.24em] whitespace-nowrap text-fg-tertiary uppercase"
           lang="en"
         >
           AI-Native Filmmaking Platform

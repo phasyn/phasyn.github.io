@@ -15,6 +15,7 @@ import {
   UPSCALE_PAIR,
   sceneArt,
 } from './data.ts';
+import { Directing } from './Directing.tsx';
 import { Hero } from './Hero.tsx';
 import { CaptureScene } from './Scene.tsx';
 import { SceneArt } from './SceneArt.tsx';
@@ -158,6 +159,7 @@ export function HomePage() {
   return (
     <>
       <Hero />
+      <Directing />
       {INTRO_FILM_READY ? <FilmScene /> : null}
       {shown.map(([id, render], i) => (
         <Fragment key={id}>

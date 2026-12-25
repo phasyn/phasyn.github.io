@@ -36,7 +36,7 @@ single-line `eslint-disable-next-line` needs a reason after `--`.
 | `src/styles/tokens.css` | Brand token owner — unchanged copy of the brand system's `tokens.tailwind.css`. Never edit. |
 | `src/styles/site.css` | Site layer: `text-hero/display/headline/lead`, `tracking-display`, `text-balance-cjk`, `site-container`, `site-section`, `eyebrow`, `reveal` (fixed 240 px range), `text-on-fx` (scrim for solid-colour copy over FX), `fx-orbit` (always-on loops rotate with `fx-rotate`; `fx-spin`/`--fx-angle` only for hover effects), `film-range`, `grain`, `glow-backdrop` |
 | `public/brand/` | Brand assets from the brand system (`mark-*.webp`, `icon-*`, `areas/`, `illustrations/`, `backgrounds/`, `og-1200x630.jpg`) |
-| `public/og/`, `scripts/og/` | Social cards `<page>-<locale>.jpg` (1200×630). For now every page uses `/brand/og-1200x630.jpg` (see the TODO in `scripts/og/render.mjs`); cards are rendered from `card.html` with real media: `PLAYWRIGHT=<playwright/index.mjs> node scripts/og/render.mjs [--sheet <file>]` on a Mac (CJK system fonts); the run fails if a card's copy or badge no longer matches the site |
+| `public/og/`, `scripts/og/` | Social cards `<page>-<locale>.jpg` (1200×630). Studio 1.2 uses localized `studio-1.2-<locale>.png` cards on Home. Other pages use `/brand/og-1200x630.jpg` (see the TODO in `scripts/og/render.mjs`); cards are rendered from `card.html` with real media: `PLAYWRIGHT=<playwright/index.mjs> node scripts/og/render.mjs [--sheet <file>]` on a Mac (CJK system fonts); the run fails if a card's copy or badge no longer matches the site |
 | `src/site/works.ts`, `works.gen.ts`, `scripts/import-works.ts` | Showcase works and Home cards. `node scripts/import-works.ts [--source <dir>] [--force] [--dry-run]` validates each `<slug>.json` + `<slug>.mp4` master (scripts/works-validate.ts), writes `public/media/works/<slug>.{web,hd}.mp4` (local preview only), posters in `public/images/works/` and `works.gen.ts`. Slate placeholders and labels: `src/i18n/works.ts`; card: `components/media/WorkCard.tsx` |
 | `public/media/` | Review-only large media (git-ignored, removed from the build): `works/` from the importer, `tour/night-<key>.mp4` screen recordings (`src/site/tour-videos.ts`; shown when `public/images/tour/<key>-poster.webp` + `-poster-960.webp` exist) and `films/night-signal.mp4` (the Home short, one shared 1344×768 cut). Use a media origin and site deployment that respect the model license, including geographic restrictions on generated footage and posters |
 | `scripts/serve.ts`, `scripts/static-files.ts` | The preview server and its request-to-file mapping and byte ranges (never outside build/client or public/media) |
@@ -79,3 +79,12 @@ the same run rows for analysis. Frame starts are inclusive and ends exclusive. S
 The public build ships diagrams and measurements. The [H3 license](https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/42ed227ee7df40d41602854ae760620d6eb651fe/LICENSE)
 restricts where generated outputs can be displayed. Keep footage, screen recordings containing footage and derived posters
 out of the public checkout. The local review build enables playback when its media and posters are present.
+
+## Studio 1.2 performance comparison
+
+The [RTX 5080 retest](public/data/attention-1.2-replay.csv) and [initial run](public/data/attention-1.2.csv) each contain
+41 matched BF16 inputs from three calibration cases. Each row covers eight heads in a single H3 attention layer.
+Indices are zero-based, including both endpoints of the head range. Timings are in milliseconds. Relative L2 errors
+are fractions. After a warm-up, both kernels ran three times in alternating order. The published speedup is the
+median of the 41 per-row median ratios. Compare within a file, as the runtime versions differ. The localized
+charts show the retest. The H200 film measurements describe a separate production with no dense control.

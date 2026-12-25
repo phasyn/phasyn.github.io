@@ -8,8 +8,8 @@ interface PageMeta {
   title: string;
   description: string;
   /**
-   * Site-relative image path (1200×630). Every page uses the brand card for now: the per-page cards that scripts/og renders
-   * still show the retired character and UI (TODO in scripts/og/render.mjs).
+   * Site-relative image path (1200×630). Home has a localized Studio 1.2 card. Older cards
+   * use retired assets and are not served.
    */
   image?: string;
 }
@@ -38,7 +38,7 @@ export function pageMeta({
   page,
   title,
   description,
-  image = '/brand/og-1200x630.jpg',
+  image = page === 'home' ? '/og/studio-1.2-' + locale + '.png' : '/brand/og-1200x630.jpg',
 }: PageMeta): MetaDescriptor[] {
   const url = pageUrl(locale, page);
   const imageUrl = `${SITE_URL}${image}`;
